@@ -48,4 +48,6 @@ jobs:
         with:
           persist-credentials: false
       - name: Verify isolated SQLite constraints and rollback
-        run: python3 tests/profile-relations-rollback-sqlite.py
+        run: |
+          python3 tests/profile-relations-rollback-sqlite.py
+          python3 tests/sync-transaction-sqlite.py
