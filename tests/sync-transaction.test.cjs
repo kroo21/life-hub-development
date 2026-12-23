@@ -1,0 +1,5 @@
+const {test}=require('node:test');const assert=require('node:assert/strict');const ts=require('typescript'),fs=require('node:fs'),Module=require('node:module');
+const m=new Module('sync-transaction');m._compile(ts.transpileModule(fs.readFileSync('src/database/sync-transaction.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,'sync-transaction.cjs');
+const {wrapSyncTransaction}=m.exports;
+test('sync guard binds exact source JSON and expected revisions',()=>{const json='{\"tasks\":[{\"id\":\"x\"}]}';const changes=[{sql:'SELECT 1',params:[]}];const plan=wrapSyncTransaction('fresh',5,6,json,changes);assert.equal(plan.length,5);assert.deepEqual(plan[1].params,['fresh',5,'fresh',6,json]);assert.match(plan[1].sql,/state_json=\?/);assert.deepEqual(plan[2],changes[0]);assert.match(plan[3].sql,/UPDATE lh_sync_revisions/);});
+test('rejects stale, skipped, invalid revisions and empty snapshots',()=>{for(const args of [['fresh',5,5,'{}',[]],['fresh',5,7,'{}',[]],['fresh',0,1,'{}',[]],['fresh',1.5,2.5,'{}',[]],['wrong',5,6,'{}',[]],['fresh',5,6,'',[]]])assert.throws(()=>wrapSyncTransaction(...args));});
