@@ -24,7 +24,20 @@ jobs:
             echo 'Potentially private files are tracked.' >&2
             exit 1
           fi
-          if git grep -nEI -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}' -- ':!*.md' ':!.github/workflows/public-checks.yml'; then
+          if git grep -nEI -e '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}' -- ':!*.md' ':!.github/workflows/public-checks.yml'; then
             echo 'Potential credential found; review and rotate if real.' >&2
             exit 1
           fi
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned test dependency
+        run: npm install --ignore-scripts --no-audit --no-fund
+      - name: Run isolated normalization tests
+        run: npm test
