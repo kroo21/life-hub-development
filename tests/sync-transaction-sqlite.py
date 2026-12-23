@@ -13,6 +13,7 @@ c.commit()
 def batch(previous,next_revision,expected_json,fail=False):
  try:
   with c:
+   c.execute('BEGIN')
    c.execute('CREATE TABLE lh_sync_guard(ok INTEGER NOT NULL CHECK(ok=1))')
    c.execute('INSERT INTO lh_sync_guard(ok) SELECT CASE WHEN EXISTS(SELECT 1 FROM lh_sync_revisions WHERE profile_id=? AND source_revision=?) AND EXISTS(SELECT 1 FROM lifehub_state WHERE id=? AND revision=? AND state_json=?) THEN 1 ELSE 0 END',('fresh',previous,'fresh',next_revision,expected_json))
    c.execute("INSERT INTO lh_databases(id,name,created_at,updated_at,profile_id) VALUES ('test','Test','now','now','fresh')")
