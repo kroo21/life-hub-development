@@ -1,0 +1,30 @@
+name: Public safety checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+concurrency:
+  group: public-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+jobs:
+  repository-hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Reject obvious private artifacts and credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git ls-files | grep -Ei '(^|/)(\.env($|\.)|.*(backup|export).*\.(sql|sqlite|db)$|.*\.(pem|p12|pfx|dump)$)' ; then
+            echo 'Potentially private files are tracked.' >&2
+            exit 1
+          fi
+          if git grep -nEI -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}' -- ':!*.md'; then
+            echo 'Potential credential found; review and rotate if real.' >&2
+            exit 1
+          fi
