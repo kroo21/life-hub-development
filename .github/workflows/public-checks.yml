@@ -24,7 +24,7 @@ jobs:
             echo 'Potentially private files are tracked.' >&2
             exit 1
           fi
-          if git grep -nEI -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}' -- ':!*.md'; then
+          if git grep -nEI -- '-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}' -- ':!*.md' ':!.github/workflows/public-checks.yml'; then
             echo 'Potential credential found; review and rotate if real.' >&2
             exit 1
           fi
