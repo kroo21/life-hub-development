@@ -41,3 +41,11 @@ jobs:
         run: npm install --ignore-scripts --no-audit --no-fund
       - name: Run isolated normalization tests
         run: npm test
+  sqlite-integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify isolated SQLite constraints and rollback
+        run: python3 tests/profile-relations-rollback-sqlite.py
