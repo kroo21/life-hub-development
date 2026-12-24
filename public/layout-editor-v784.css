@@ -86,3 +86,6 @@ html body #main .lhSettingsV696:has(.lh785-studio-layout) .lhSettingsMainV696{di
 .lh785-editor .lh784-tile:hover .lh785-size-pills,.lh785-editor .lh785-selected .lh785-size-pills,.lh785-editor .lh784-tile:focus-within .lh785-size-pills{opacity:1}
 .lh785-size-pill{border:0;background:transparent;color:var(--lh785-muted,#736b64);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;cursor:pointer;line-height:1}
 .lh785-size-pill.active{background:var(--lh785-accent,#588879);color:var(--ds-on-accent,#fff)}
+
+.lh785-size-pills{flex-wrap:wrap;max-width:calc(100% - 52px)}
+.lh785-size-pill{padding:3px 6px;font-size:10px}
