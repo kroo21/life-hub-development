@@ -39,7 +39,9 @@ jobs:
           node-version: '22'
       - name: Install pinned test dependency
         run: npm install --ignore-scripts --no-audit --no-fund
-      - name: Run isolated normalization tests
+      - name: TypeScript typecheck
+        run: npm run typecheck
+      - name: Run isolated database and normalization tests
         run: npm test
   sqlite-integrity:
     runs-on: ubuntu-latest
