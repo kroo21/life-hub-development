@@ -180,7 +180,7 @@ function intent(e){
   for(const candidate of grid.children){if(candidate.dataset.layoutId===drag.id)continue;const r=candidate.getBoundingClientRect(),dx=Math.max(r.left-e.clientX,0,e.clientX-r.right),dy=Math.max(r.top-e.clientY,0,e.clientY-r.bottom),dist=Math.hypot(dx,dy);if(dist<best){best=dist;n=candidate;}}
  }
  if(!n)return hit===grid?{node:grid,side:'end'}:null;
- const allowSide=cols(d)>1&&n.dataset.layoutId!=='banner'&&drag.id!=='banner';
+ const r=n.getBoundingClientRect(),ny=(e.clientY-r.top)/Math.max(1,r.height);const allowSide=cols(d)>1&&n.dataset.layoutId!=='banner'&&drag.id!=='banner'&&ny>=0.25&&ny<=0.75;
  return {node:n,id:n.dataset.layoutId,side:M.dropSide(n.getBoundingClientRect(),e.clientX,e.clientY,allowSide)};
 }
 function showIntent(e){
