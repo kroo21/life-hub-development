@@ -51,7 +51,7 @@ function packGrid(grid,items,d,gap,pairs=[]){
  for(const item of items){item.n.style.setProperty('grid-column','span '+Math.min(count,item.w),'important');item.n.style.removeProperty('grid-row');}
  if(count===1)return;
  // Track sizes use layout pixels, not the visually scaled preview pixels.
- let obs;const fit=()=>{if(!grid.isConnected){obs?.disconnect();return;}const active=items.filter(i=>i.n.parentElement===grid&&!i.n.hidden&&getComputedStyle(i.n).display!=='none');const positions=M.pack(active.map(i=>({id:i.id,w:i.w,height:i.n.offsetHeight+1})),count,gap,4,pairs);
+ let obs;const fit=()=>{if(!grid.isConnected){obs?.disconnect();return;}const active=items.filter(i=>i.n.parentElement===grid&&!i.n.hidden&&getComputedStyle(i.n).display!=='none');const positions=M.pack(active.map(i=>({id:i.id,w:i.w,col:i.col,height:i.n.offsetHeight+1})),count,gap,4,pairs);
  for(const p of positions){const n=active.find(i=>i.id===p.id).n,col=p.col+' / span '+p.w,row=p.row+' / span '+p.h;if(n.style.getPropertyValue('grid-column')!==col)n.style.setProperty('grid-column',col,'important');if(n.style.getPropertyValue('grid-row')!==row)n.style.setProperty('grid-row',row,'important');}};
  fit();requestAnimationFrame(fit);if(typeof ResizeObserver!=='undefined'){obs=new ResizeObserver(fit);packing.set(grid,obs);obs.observe(grid);for(const i of items)obs.observe(i.n);}
 }
@@ -75,7 +75,7 @@ function apply(){
  const signature=JSON.stringify([l,activeImages]);if(host.dataset.lh786Applied===signature)return;
  host.dataset.lh786Applied=signature;host.classList.add('lh784-live-grid');
  const items=[];
- for(const id of l.order){const c=cards.find(x=>x.id===id);if(!c)continue;const n=c.node;if(c.id.startsWith('image-')){n.style.setProperty('height',l.sizes[id].h*46+'px','important');n.style.setProperty('min-height',l.sizes[id].h*46+'px','important');}if(page==='home'&&id==='banner'&&l.hidden.includes(id)){const actions=n.querySelector('.iosHomeTopActions');if(actions){actions.classList.add('lh786-banner-actions');host.prepend(actions);}}n.classList.add('lh784-live-card');n.style.setProperty('--lh784-span',l.sizes[id].w);n.style.setProperty('--lh784-min',id.startsWith('image-')||l.sizes[id].h!==c.h?l.sizes[id].h*46+'px':'0px');n.hidden=l.hidden.includes(id);host.append(n);items.push({id,n,w:l.sizes[id].w});}
+ for(const id of l.order){const c=cards.find(x=>x.id===id);if(!c)continue;const n=c.node;if(c.id.startsWith('image-')){n.style.setProperty('height',l.sizes[id].h*46+'px','important');n.style.setProperty('min-height',l.sizes[id].h*46+'px','important');}if(page==='home'&&id==='banner'&&l.hidden.includes(id)){const actions=n.querySelector('.iosHomeTopActions');if(actions){actions.classList.add('lh786-banner-actions');host.prepend(actions);}}n.classList.add('lh784-live-card');n.style.setProperty('--lh784-span',l.sizes[id].w);n.style.setProperty('--lh784-min',id.startsWith('image-')||l.sizes[id].h!==c.h?l.sizes[id].h*46+'px':'0px');n.hidden=l.hidden.includes(id);host.append(n);items.push({id,n,w:l.sizes[id].w,col:l.sizes[id].col});}
  for(const q of ['.iosHomeLeft','.iosHomeRight','.iosHomeGrid','.lhc-side']){const n=host.querySelector(q);if(n&&!n.querySelector('section,button,[data-home-card]'))n.hidden=true;}
  // Keep headers and any unrelated content in their original order, at full width.
  const other=[...host.children].filter(n=>!items.some(i=>i.n===n)&&!n.hidden).map((n,i)=>({id:'other-'+i,n,w:cols(d)}));
@@ -221,7 +221,7 @@ function end(e){
  if(g.type==='move'&&t){
   if(t.side==='hide')next=M.hide(value,g.id,cards,cols(d));
   else if(t.side==='left'||t.side==='right')next=M.placeBeside(value,g.id,t.id,t.side,cards,cols(d));
-  else if(t.side==='before'||t.side==='after'||t.side==='end')next=M.move(value,g.id,t.id,t.side!=='before',cards,cols(d));
+  else if(t.side==='before'||t.side==='after'||t.side==='end'){next=M.move(value,g.id,t.id,t.side!=='before',cards,cols(d));if(t.node&&t.id&&next.sizes[g.id]){const tc=parseInt(t.node.style.getPropertyValue('grid-column'),10);if(Number.isInteger(tc)&&tc>=1)next.sizes[g.id].col=tc-1;}}
  }
  clean();if(next)change(next);else paint();
 }
@@ -280,7 +280,7 @@ function paint(){measureObserver?.disconnect();shell.replaceChildren();const bar
  // Match the live content viewport instead of stretching the overlay canvas
  // to its full width; this keeps narrow/standard/wide previews meaningful.
  if(!embedded&&source){const liveHost=hostFor(page,source)||source;const liveWidth=Math.round(liveHost.getBoundingClientRect().width);if(liveWidth>0){gridHost.style.width='100%';gridHost.style.maxWidth=liveWidth+'px';gridHost.style.marginInline='auto';}}
- packGrid(grid,[...grid.children].map(n=>({id:n.dataset.layoutId,n,w:value.sizes[n.dataset.layoutId].w})),d,value.gap,value.pairs);const gap=el('div','lh784-gap','↔ Drag to adjust spacing · '+value.gap+' px');gap.onpointerdown=e=>{if(!e.target.closest('select'))begin(e,'gap')};
+ packGrid(grid,[...grid.children].map(n=>({id:n.dataset.layoutId,n,w:value.sizes[n.dataset.layoutId].w,col:value.sizes[n.dataset.layoutId].col})),d,value.gap,value.pairs);const gap=el('div','lh784-gap','↔ Drag to adjust spacing · '+value.gap+' px');gap.onpointerdown=e=>{if(!e.target.closest('select'))begin(e,'gap')};
 const spacing=el('select');spacing.setAttribute('aria-label','Card spacing');
 for(const size of [4,8,12,16,24,32,48,64]){const option=el('option','',size+' px');option.value=size;spacing.append(option);}
 spacing.value=value.gap;spacing.onchange=()=>{change({...value,gap:Number(spacing.value)});shell.querySelector('[aria-label="Card spacing"]')?.focus();};
