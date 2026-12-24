@@ -149,3 +149,5 @@
 main.main{background:var(--lh-page-canvas,var(--bg));min-height:100dvh;}
 #main[data-full-bleed=true]{background:transparent!important;border:0!important;box-shadow:none!important;}
 #main[data-full-bleed=true] :is(.lhCalV698,.iosHome,#spaceBody.lhe-root,#spaceBody .lhk-shell,#spaceBody .lhcw-shell,#spaceBody.lhp-v641,#spaceBody.v630-school,.tp-root,#lhSpacesGlassV736){background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;}
+
+.btn.primary,.btn-primary,button.primary{color:#fff!important}
