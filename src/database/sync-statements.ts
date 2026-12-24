@@ -1,22 +1,34 @@
 import {buildLegacySyncPlan} from './legacy-sync-plan';
 import {buildImportPlan,type ImportStatement} from './legacy-persistence';
-import type {Profile} from './normalize-legacy';
-/** Reconcile legacy-owned records only. Custom records and views are preserved.
- * Must run inside a revision-checked atomic transaction.
+import {historicalLegacySource} from './historical-import-ids';
+import {normalizeLegacy,type Profile} from './normalize-legacy';
+
+/** Reconcile only changed legacy-owned records. Custom records, fields and views survive.
+ * This plan MUST execute inside wrapSyncTransaction's source/revision-checked atomic batch.
  */
 export function buildSyncStatements(profile:Profile,previous:unknown,next:unknown,stamp:string){
  const delta=buildLegacySyncPlan(profile,previous,next);
- const plan=buildImportPlan(profile,next,stamp);
+ const touched=[...delta.added,...delta.changed];
+ const priorById=new Map(normalizeLegacy(profile,previous).records.map(r=>[r.id,r]));
+ const plan=buildImportPlan(profile,next,stamp,new Set(touched.map(r=>r.id)));
  const statements:ImportStatement[]=[];
  const add=(sql:string,...params:unknown[])=>statements.push({sql,params});
- // Refresh generated values only for records present in the next snapshot.
- for(const s of plan.statements){
-  if(!s.sql.startsWith('INSERT INTO lh_records'))continue;
-  const id=s.params[0];
-  add("DELETE FROM lh_relations WHERE source_record_id=? AND property_id IN (SELECT p.id FROM lh_properties p JOIN lh_databases d ON d.id=p.database_id WHERE d.profile_id=? AND substr(p.id,1,1)='[') AND EXISTS(SELECT 1 FROM lh_records r JOIN lh_databases d ON d.id=r.database_id WHERE r.id=? AND d.profile_id=? AND r.legacy_source IS NOT NULL)",id,profile,id,profile);
-  add("DELETE FROM lh_property_values WHERE record_id=? AND property_id IN (SELECT p.id FROM lh_properties p JOIN lh_databases d ON d.id=p.database_id WHERE d.profile_id=? AND substr(p.id,1,1)='[') AND EXISTS(SELECT 1 FROM lh_records r JOIN lh_databases d ON d.id=r.database_id WHERE r.id=? AND d.profile_id=? AND r.legacy_source IS NOT NULL)",id,profile,id,profile);
+ for(const record of touched){
+  const prior=priorById.get(record.id);
+  if(prior && prior.databaseId!==record.databaseId){
+   // Moving a record must not strand user-defined properties or relations in the old database.
+   // A CHECK failure aborts the whole atomic batch, including the legacy JSON write.
+   add("INSERT INTO lh_sync_guard(ok) SELECT CASE WHEN EXISTS(SELECT 1 FROM lh_property_values v JOIN lh_properties p ON p.id=v.property_id WHERE v.record_id=? AND p.database_id=? AND p.id<>? AND substr(p.id,1,length(?)+7)<>?||':field:') OR EXISTS(SELECT 1 FROM lh_relations rel LEFT JOIN lh_properties p ON p.id=rel.property_id WHERE rel.source_record_id=? AND (p.id IS NULL OR substr(p.id,1,length(?)+10)<>?||':relation:')) THEN 0 ELSE 1 END",
+     record.id,prior.databaseId,prior.databaseId+':raw',prior.databaseId,prior.databaseId,record.id,prior.databaseId,prior.databaseId);
+  }
+  const source=historicalLegacySource(profile,record.collection);
+  // Generated relation fields belong to the old database for a moved record.
+  add("DELETE FROM lh_relations WHERE source_record_id=? AND property_id IN (SELECT p.id FROM lh_properties p JOIN lh_records r ON r.id=? WHERE p.database_id=r.database_id AND substr(p.id,1,length(r.database_id)+10)=r.database_id||':relation:') AND EXISTS(SELECT 1 FROM lh_records r JOIN lh_databases d ON d.id=r.database_id WHERE r.id=? AND d.profile_id=? AND r.legacy_source=?)",record.id,record.id,record.id,profile,source);
+  // Only legacy-generated values are refreshed; user-created properties are untouched.
+  add("DELETE FROM lh_property_values WHERE record_id=? AND property_id IN (SELECT p.id FROM lh_properties p JOIN lh_records r ON r.id=? WHERE p.database_id=r.database_id AND (p.id=r.database_id||':raw' OR substr(p.id,1,length(r.database_id)+7)=r.database_id||':field:')) AND EXISTS(SELECT 1 FROM lh_records r JOIN lh_databases d ON d.id=r.database_id WHERE r.id=? AND d.profile_id=? AND r.legacy_source=?)",record.id,record.id,record.id,profile,source);
  }
- for(const r of delta.removed)add('UPDATE lh_records SET archived_at=?,updated_at=? WHERE id=? AND legacy_source=? AND database_id IN (SELECT id FROM lh_databases WHERE profile_id=?)',stamp,stamp,r.id,JSON.stringify([profile,r.collection]),profile);
+ for(const record of delta.removed)
+  add('UPDATE lh_records SET archived_at=?,updated_at=? WHERE id=? AND legacy_source=? AND database_id IN (SELECT id FROM lh_databases WHERE profile_id=?)',stamp,stamp,record.id,historicalLegacySource(profile,record.collection),profile);
  for(const s of plan.statements){
   let sql=s.sql;
   if(sql.startsWith('INSERT INTO lh_databases'))sql+=' ON CONFLICT(id) DO NOTHING';

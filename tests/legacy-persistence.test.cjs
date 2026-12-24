@@ -4,7 +4,7 @@ const ts=require('typescript');
 const fs=require('node:fs');
 const Module=require('node:module');
 const {spawnSync}=require('node:child_process');
-function load(name){const m=new Module(name);const original=m.require.bind(m);m.require=(p)=>p==='./normalize-legacy'?load('normalize-legacy'):original(p);m._compile(ts.transpileModule(fs.readFileSync('src/database/'+name+'.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,name+'.cjs');return m.exports;}
+function load(name){const m=new Module(name);const original=m.require.bind(m);m.require=(p)=>p.startsWith('./')?load(p.slice(2)):original(p);m._compile(ts.transpileModule(fs.readFileSync('src/database/'+name+'.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,name+'.cjs');return m.exports;}
 const {buildImportPlan}=load('legacy-persistence');
 const state={tasks:[{id:'same',title:"O'Brien",attachments:[{id:'file'}],priority:'high'}],orgTasks:[],workProjects:[],personalProjects:[],orgInitiatives:[],events:[]};
 test('actual schema accepts both profiles and preserves payload; duplicate import rolls back',()=>{
@@ -32,7 +32,7 @@ assert not c.execute('pragma foreign_key_check').fetchall()
 `],{input:JSON.stringify(plans),encoding:'utf8'});
  assert.equal(result.status,0,result.stderr);
 });
-test('invalid input fails closed',()=>{assert.throws(()=>buildImportPlan('fresh',{},'2026-01-01'));assert.throws(()=>buildImportPlan('fresh',state,'bad'));});
+test('invalid input fails closed',()=>{assert.throws(()=>buildImportPlan('fresh',{...state,tasks:{}},'2026-01-01'));assert.throws(()=>buildImportPlan('fresh',state,'bad'));});
 
 test('relationship targets are profile scoped and missing targets fail closed',()=>{
  const s={...state,tasks:[{id:'t',title:'Task',projectId:'p'}],workProjects:[{id:'p',name:'Project'}]};
@@ -40,8 +40,8 @@ test('relationship targets are profile scoped and missing targets fail closed',(
   const plan=buildImportPlan(profile,s,'2026-01-01');
   const links=plan.statements.filter(s=>s.sql.startsWith('INSERT INTO lh_relations'));
   assert.equal(links.length,1);
-  assert.deepEqual(JSON.parse(links[0].params[1]),[profile,'tasks','t']);
-  assert.deepEqual(JSON.parse(links[0].params[2]),[profile,'workProjects','p']);
+  assert.equal(links[0].params[1],profile+':tasks:74');
+  assert.equal(links[0].params[2],profile+':workProjects:70');
  }
  assert.throws(()=>buildImportPlan('fresh',{...s,workProjects:[]},'2026-01-01'),/Unresolved/);
 });
