@@ -1,0 +1,234 @@
+/* Life Hub Personal V6.4.2 — approved connected Figma design.
+ * Extends the existing v641 Personal stylesheet and native editor structure.
+ */
+#spaceBody.lhp-v642 .lhp-rec-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+#spaceBody.lhp-v642 .lhp-rec-metrics .lhp-metric strong{font-size:24px}
+#spaceBody.lhp-v642 .lhp-rec-list,#spaceBody.lhp-v642 .lhp-rec-history{min-height:0}
+#spaceBody.lhp-v642 .lhp-recurring-row{display:flex;align-items:center;gap:12px;padding:9px 10px;
+  border-radius:11px;background:#f9f7fa;margin:8px 0;min-width:0;min-height:63px}
+#spaceBody.lhp-v642 .lhp-recurring-row:nth-of-type(3n+2){background:#f8f5f9}
+#spaceBody.lhp-v642 .lhp-rec-icon{background:color-mix(in srgb,var(--lhp-accent) 15%,white);
+  border:0;color:var(--lhp-accent);border-radius:10px;min-width:39px;width:39px;height:39px;font-size:22px}
+#spaceBody.lhp-v642 .lhp-recurring-row .lhp-item-main{min-width:0;flex:1}
+#spaceBody.lhp-v642 .lhp-recurring-row .lhp-due-chip{background:#deece1;color:#507e66;min-width:79px}
+#spaceBody.lhp-v642 .lhp-recurring-row .lhp-complete-action{min-width:90px;background:var(--lh-soft,var(--accentSoft));color:var(--lhp-accent)}
+#spaceBody.lhp-v642 .lhp-recurring-row button[disabled]{opacity:.5;cursor:not-allowed}
+#spaceBody.lhp-v642 .lhp-recent-row{display:flex;align-items:center;gap:11px;min-height:55px;
+  border-radius:10px;background:#deece1;padding:9px 12px;margin:7px 0}
+#spaceBody.lhp-v642 .lhp-recent-row:nth-child(even){background:#f9f7fa}
+#spaceBody.lhp-v642 .lhp-recent-check{width:24px;height:24px;border-radius:50%;background:#d2e8d9;
+  color:#507e66;display:grid;place-items:center;flex:none;font-weight:800}
+#spaceBody.lhp-v642 .lhp-recent-row .lhp-item-main{min-width:0;text-align:left}
+#spaceBody.lhp-v642 .lhp-admin-linked{background:color-mix(in srgb,var(--lhp-accent) 13%,white);padding:17px 20px}
+#spaceBody.lhp-v642 .lhp-connected{display:flex;flex-direction:column;gap:7px;font-size:12px}
+#spaceBody.lhp-v642 .lhp-connected strong{font-size:15px}
+#spaceBody.lhp-v642 .lhp-connected p{color:#8b8090;margin:0;line-height:1.5}
+#spaceBody.lhp-v642 .lhp-connected .lhp-btn{align-self:flex-start;background:#deece1;color:#507e66}
+#spaceBody.lhp-v642 .lhp-personal-task-preview .lhp-week-row{border-bottom:1px solid #f2edf3}
+#spaceBody.lhp-v642 .lhp-review-needed{border:1px solid #efe1cf}
+#spaceBody.lhp-v642 .lhp-review-needed h2{font-size:15px}
+#spaceBody.lhp-v642 .lhp-review-needed>p{font-size:11px;color:#8b8090}
+#spaceBody.lhp-v642 .lhp-review-row{padding:9px 0;border-bottom:1px solid #f3edf0;
+ display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px}
+#spaceBody.lhp-v642 .lhp-review-row:last-child{border:0}
+#spaceBody.lhp-v642 .lhp-recent-row .lhp-btn{background:#fff;color:#507e66}
+#spaceBody.lhp-v642 .lhp-tabs{overflow-x:auto;scrollbar-width:thin}
+#spaceBody.lhp-v642 .lhp-tabs button[data-lhp-tab="routines"]{font-size:10px;min-width:150px}
+#spaceBody.lhp-v642 button:focus-visible{outline:2px solid var(--lhp-accent);outline-offset:2px}
+.lhp-receipt-choice{display:flex;align-items:center;gap:10px;padding:9px 10px;background:#f9f7fa;border-radius:10px;margin:7px 0;cursor:pointer;font-size:11px;color:#382e3e}
+.lhp-receipt-choice input{accent-color:#507e66;width:17px;height:17px}
+/* Personal completion, history and customization panels */
+#lhp-drawer.lhp-connected-drawer .lhp-drawer-panel{width:min(520px,100vw)}
+#lhp-drawer.lhp-connected-drawer .lhp-drawer-scroll{padding:22px 25px 32px}
+#lhp-drawer.lhp-connected-drawer .lhp-detail-card{padding-bottom:17px;margin-bottom:17px}
+#lhp-drawer.lhp-connected-drawer .lhp-detail-card button{margin:6px 7px 3px 0}
+#lhp-drawer.lhp-connected-drawer .lhp-smart-summary{background:#deece1;border-radius:13px;
+ padding:17px;margin:12px 0;color:#382e3e;font-size:12px;line-height:1.45}
+#lhp-drawer.lhp-connected-drawer .lhp-smart-summary p{margin-top:8px;color:#507e66}
+#lhp-drawer.lhp-connected-drawer .lhp-panel-explain{color:#8b8090;font-size:11px;line-height:1.6}
+#lhp-drawer.lhp-connected-drawer .lhp-input-label{display:block;font-size:10px;color:#8b8090;
+ font-weight:800;margin:13px 0 8px}
+#lhp-drawer.lhp-connected-drawer input[type="date"],
+#lhp-drawer.lhp-connected-drawer textarea{width:100%;border:1px solid #ebe5ed;border-radius:11px;
+ background:#f9f7fa;color:#382e3e;font-family:inherit;padding:12px;font-size:12px}
+#lhp-drawer.lhp-connected-drawer textarea{resize:vertical;min-height:86px}
+#lhp-drawer.lhp-connected-drawer .lhp-history-entry{background:#f9f7fa;border-radius:12px;
+ padding:14px;margin:10px 0;font-size:12px;line-height:1.5}
+#lhp-drawer.lhp-connected-drawer .lhp-history-entry strong{color:#382e3e}
+#lhp-drawer.lhp-connected-drawer .lhp-history-entry p{color:#8b8090;margin:5px 0}
+#lhp-drawer.lhp-connected-drawer .lhp-chooser-options{display:grid;gap:11px;margin-top:14px}
+#lhp-drawer.lhp-connected-drawer .lhp-chooser-options .lhp-btn{text-align:left;min-height:52px;
+ background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent));font-size:13px;margin:0}
+#lhp-drawer.lhp-connected-drawer .lhp-chooser-options .lhp-btn:nth-of-type(2){
+ background:#deece1;color:#507e66}
+#lhp-drawer.lhp-connected-drawer .lhp-chooser-options p{margin:-6px 0 4px;padding-left:4px}
+#lhp-drawer.lhp-connected-drawer .lhp-personal-preview{margin-top:17px;background:#f9f7fa;
+ border-radius:13px;padding:13px;display:flex;flex-direction:column;gap:9px}
+#lhp-drawer.lhp-connected-drawer .lhp-personal-preview small{font-size:10px;color:#507e66;font-weight:800}
+#lhp-drawer.lhp-connected-drawer .lhp-personal-preview-hero{border-radius:11px;
+ padding:16px;background:var(--lh-soft,var(--accentSoft));display:flex;flex-direction:column;gap:5px;color:#382e3e}
+#lhp-drawer.lhp-connected-drawer .lhp-personal-preview-hero strong{font-size:15px}
+#lhp-drawer.lhp-connected-drawer .lhp-personal-preview-hero p{font-size:11px;margin:0}
+#lhp-drawer.lhp-connected-drawer .lhp-preview-metrics{display:flex;gap:9px}
+#lhp-drawer.lhp-connected-drawer .lhp-preview-metrics span{flex:1;background:#fff;border-radius:9px;
+ padding:9px;font-size:10px;color:#382e3e}
+#lhp-drawer.lhp-connected-drawer .lhp-order-row{display:flex;align-items:center;justify-content:space-between;
+ gap:8px;background:#f9f7fa;border-radius:10px;padding:7px 11px;margin:7px 0;font-size:11px;min-height:45px}
+#lhp-drawer.lhp-connected-drawer .lhp-order-row .lhp-btn{font-size:13px;padding:5px 9px;min-height:27px}
+#lhp-drawer.lhp-connected-drawer .lhp-btn.lhp-primary{background:#deece1;color:#507e66}
+#lhp-drawer.lhp-connected-drawer .lhp-btn.lhp-small{background:#f9f7fa;color:#716779}
+#lhp-drawer.lhp-connected-drawer .lhp-swatch-row{display:flex;gap:15px;margin:15px 0}
+#lhp-drawer.lhp-connected-drawer .lhp-swatch-row input:focus-visible+span{outline:2px solid #382e3e;outline-offset:4px}
+#lhp-drawer.lhp-connected-drawer .lhp-drawer-panel>footer{gap:9px}
+/* Every Life Hub legacy entity editor becomes a right-side drawer.
+   Existing Task/Organization Task drawer remains authoritative. */
+#editorBack.lhp-universal-editor.show{display:flex!important;align-items:stretch!important;
+ justify-content:flex-end!important;padding:0!important;background:rgba(37,29,45,.33);z-index:100}
+#editorBack.lhp-universal-editor>.modal{width:min(520px,100vw)!important;max-width:100vw!important;
+ height:100vh!important;height:100dvh!important;max-height:none!important;min-height:0!important;
+ margin:0!important;border:0!important;border-radius:0!important;padding:0!important;overflow:hidden!important;
+ background:#fff!important;color:#382e3e;box-shadow:-20px 0 70px rgba(40,32,50,.14);
+ display:flex!important;flex-direction:column;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+#editorBack.lhp-universal-editor .lhp-universal-heading{flex:0 0 auto;align-items:flex-start!important;
+ border-bottom:1px solid #eee8ee;padding:23px 25px 18px;margin:0;background:#fff}
+#editorBack.lhp-universal-editor #editorEyebrow{color:var(--lhp-edit-accent,var(--lh-accent,var(--accent)));
+ font-size:10px;letter-spacing:.07em;font-weight:800;margin:0 0 9px}
+#editorBack.lhp-universal-editor #editorTitle{font-size:22px;line-height:1.3;margin:0;
+ font-family:Inter,system-ui,sans-serif;color:#382e3e;font-weight:800;overflow-wrap:anywhere}
+#editorBack.lhp-universal-editor .lhp-universal-subtitle{font-size:11px;color:#8b8090;
+ line-height:1.5;margin:8px 0 0}
+#editorBack.lhp-universal-editor .lhp-universal-heading>.iconBtn{background:#f9f7fa;border:0;
+ width:38px;height:38px;border-radius:10px;color:#695e71;box-shadow:none;font-size:19px}
+#editorBack.lhp-universal-editor #editorForm{display:flex;flex:1;min-height:0;flex-direction:column;margin:0}
+#editorBack.lhp-universal-editor .lhp-universal-scroll{flex:1;min-height:0;overflow-y:auto;
+ overscroll-behavior:contain;padding:20px 24px 34px;scrollbar-gutter:stable}
+#editorBack.lhp-universal-editor .lhp-universal-fields{display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 12px;align-content:start;
+ margin:0!important;padding:0!important}
+#editorBack.lhp-universal-editor .lhp-universal-fields>.field{margin:0;min-width:0}
+#editorBack.lhp-universal-editor .lhp-universal-fields>.field.full{grid-column:1/-1}
+#editorBack.lhp-universal-editor .field label{font-size:11px;color:#504552;font-weight:700;
+ display:block;margin:0 0 7px}
+#editorBack.lhp-universal-editor .field input:not([type=checkbox]),
+#editorBack.lhp-universal-editor .field select,
+#editorBack.lhp-universal-editor .field textarea{
+ width:100%;min-width:0;background:#f9f7fa;border:1px solid #eee8ee;border-radius:10px;
+ color:#382e3e;min-height:42px;font:400 12px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;padding:10px 11px}
+#editorBack.lhp-universal-editor .field input[type=checkbox]{accent-color:var(--lhp-edit-accent,var(--lh-accent,var(--accent)))}
+#editorBack.lhp-universal-editor .field textarea{min-height:93px;resize:vertical}
+#editorBack.lhp-universal-editor .lhp-legacy-field-hidden{display:none!important}
+#editorBack.lhp-universal-editor .lhp-universal-footer{margin-top:0!important;flex:0 0 auto;
+ border-top:1px solid #eee8ee;padding:15px 23px max(17px,env(safe-area-inset-bottom));
+ background:#fff;align-items:center;gap:12px}
+#editorBack.lhp-universal-editor .lhp-universal-footer .btn.primary{background:#deece1!important;
+ color:#507e66!important;border-color:#deece1!important}
+#editorBack.lhp-universal-editor #editorAttachments{margin-top:21px!important;
+ border-top:1px solid #eee8ee;padding-top:18px}
+#editorBack.lhp-universal-editor .lhp-editor-recurring{border-top:1px solid #eee8ee;margin-top:22px;
+ padding-top:18px;display:flex;flex-direction:column;gap:13px}
+#editorBack.lhp-universal-editor .lhp-editor-recurring h3{font-size:15px;color:#382e3e;margin:0}
+#editorBack.lhp-universal-editor .lhp-editor-recurring>p{font-size:11px;color:#8b8090;margin:0;line-height:1.5}
+#editorBack.lhp-universal-editor .lhp-recur-controls{background:#f9f7fa;border-radius:13px;padding:15px;
+ display:flex;flex-direction:column;gap:12px}
+#editorBack.lhp-universal-editor .lhp-recur-controls[hidden]{display:none!important}
+#editorBack.lhp-universal-editor .lhp-recur-duo{display:grid;grid-template-columns:100px minmax(0,1fr);gap:12px}
+#editorBack.lhp-universal-editor .lhp-recur-field{display:flex;flex-direction:column;
+ font-size:10px;color:#8b8090;font-weight:700;gap:7px}
+#editorBack.lhp-universal-editor .lhp-recur-field input,
+#editorBack.lhp-universal-editor .lhp-recur-field select{
+ display:block;width:100%;background:#fff;min-height:42px;border:1px solid #ece6ed;
+ border-radius:10px;color:#382e3e;font-size:12px;padding:10px;font-family:inherit}
+#editorBack.lhp-universal-editor .lhp-recur-help{font-size:11px;color:#8b8090;line-height:1.55;margin:0}
+#editorBack.lhp-universal-editor .lhp-rec-toggle{display:flex;align-items:center;
+ justify-content:space-between;gap:12px;padding:8px 0;font-size:12px;color:#382e3e}
+#editorBack.lhp-universal-editor .lhp-rec-toggle span{display:flex;flex-direction:column;gap:5px}
+#editorBack.lhp-universal-editor .lhp-rec-toggle small{font-size:10px;color:#8b8090;font-weight:400}
+#editorBack.lhp-universal-editor .lhp-rec-toggle input{width:18px;height:18px;
+ accent-color:#507e66;flex:none}
+#editorBack.lhp-universal-editor .lhp-legacy-warning{border-radius:10px;background:#fff1df;
+ color:#805e43!important;padding:12px;font-size:11px}
+#editorBack.lhp-universal-editor button:focus-visible,
+#editorBack.lhp-universal-editor input:focus-visible,
+#editorBack.lhp-universal-editor select:focus-visible,
+#editorBack.lhp-universal-editor textarea:focus-visible{outline:2px solid var(--lhp-edit-accent);outline-offset:2px}
+@media(max-width:900px){
+ #spaceBody.lhp-v642 .lhp-rec-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #spaceBody.lhp-v642 .lhp-recurring-row{flex-wrap:wrap}
+ #spaceBody.lhp-v642 .lhp-recurring-row .lhp-item-main{flex-basis:calc(100% - 58px)}
+ #spaceBody.lhp-v642 .lhp-recurring-row .lhp-due-chip{margin-left:51px}
+}
+@media(max-width:650px){
+ #spaceBody.lhp-v642 .lhp-rec-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #spaceBody.lhp-v642 .lhp-recurring-row{padding:10px;gap:8px}
+ #spaceBody.lhp-v642 .lhp-recurring-row .lhp-due-chip{margin-left:48px}
+ #lhp-drawer.lhp-connected-drawer .lhp-drawer-panel{width:100vw;height:100dvh}
+ #lhp-drawer.lhp-connected-drawer .lhp-drawer-scroll{padding:16px}
+ #editorBack.lhp-universal-editor>.modal{width:100vw!important}
+ #editorBack.lhp-universal-editor .lhp-universal-heading{padding:17px 18px}
+ #editorBack.lhp-universal-editor .lhp-universal-scroll{padding:18px 16px 28px}
+ #editorBack.lhp-universal-editor .lhp-universal-fields{grid-template-columns:1fr}
+ #editorBack.lhp-universal-editor .lhp-universal-footer{padding:12px 15px max(16px,env(safe-area-inset-bottom))}
+}
+
+/* Attachment management is an editor subflow, so it also opens on the right.
+   Its higher stack level keeps native document/file actions accessible. */
+#attachmentBack.modalBack.show{display:flex!important;align-items:stretch!important;
+ justify-content:flex-end!important;padding:0!important;z-index:112}
+#attachmentBack.modalBack.show>.modal{width:min(520px,100vw)!important;
+ max-width:100vw!important;max-height:none!important;height:100vh!important;height:100dvh!important;
+ margin:0!important;border-radius:0!important;overflow-y:auto!important;
+ background:#fff!important;padding:24px!important}
+@media(max-width:650px){#attachmentBack.modalBack.show>.modal{width:100vw!important;padding:17px!important}}
+
+
+/* v653: The shared non-task editor has one internal scroll region and
+   a permanently visible Save/Cancel row. This is important when opening
+   Organization records after the Task drawer has been used. */
+body:has(#editorBack.lhp-universal-editor.show){overflow:hidden}
+#editorBack.lhp-universal-editor{overscroll-behavior:contain}
+#editorBack.lhp-universal-editor>.modal{
+  min-width:0!important;overflow:hidden!important;
+}
+#editorBack.lhp-universal-editor #editorForm{
+  min-height:0!important;min-width:0;overflow:hidden;
+  flex:1 1 auto;display:flex!important;flex-direction:column;
+}
+#editorBack.lhp-universal-editor #editorForm>.lhp-universal-scroll{
+  flex:1 1 auto;min-height:0;width:100%;max-width:100%;min-width:0;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  overscroll-behavior:contain;scrollbar-gutter:stable;
+  padding:20px 24px 32px;
+}
+#editorBack.lhp-universal-editor .lhp-universal-fields{
+  min-width:0;width:100%;max-width:100%;
+}
+#editorBack.lhp-universal-editor .lhp-universal-fields>.field{
+  min-width:0;max-width:100%;overflow-wrap:anywhere;
+}
+#editorBack.lhp-universal-editor .lhp-universal-fields>.field :is(input,select,textarea){
+  min-width:0;max-width:100%;text-overflow:ellipsis;
+}
+#editorBack.lhp-universal-editor #editorForm>.lhp-universal-footer{
+  position:relative;z-index:1;flex:0 0 auto;
+  min-height:68px;max-width:100%;margin:0!important;
+  padding:13px 24px max(16px,env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;background:#fff;border-top:1px solid #eee8ee;
+}
+#editorBack.lhp-universal-editor .lhp-universal-footer>.row{
+  margin-left:auto;flex-wrap:wrap;justify-content:flex-end;
+}
+#editorBack.lhp-universal-editor .lhp-universal-footer .btn{
+  min-height:40px;
+}
+#editorBack.lhp-universal-editor .lhp-universal-heading{
+  min-width:0;overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  #editorBack.lhp-universal-editor #editorForm>.lhp-universal-scroll{
+    padding:17px 17px 28px;
+  }
+  #editorBack.lhp-universal-editor #editorForm>.lhp-universal-footer{
+    padding:12px 17px max(15px,env(safe-area-inset-bottom));
+  }
+}

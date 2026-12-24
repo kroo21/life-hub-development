@@ -1,0 +1,115 @@
+/* v780: One Design Studio theme for every navigation and School overview surface.
+   Inherits global appearance tokens; does not rewrite saved course-specific colors. */
+:root{
+  --lh780-nav-bg:var(--uc-paper,var(--paper,#fffdfa));
+  --lh780-nav-text:var(--uc-ink,var(--ink,#211e1a));
+  --lh780-nav-muted:var(--uc-muted,var(--muted,#766f67));
+  --lh780-nav-line:var(--uc-line,var(--line,#e2dbd2));
+  --lh780-nav-accent:var(--uc-accent,var(--accent,#505D68));
+  --lh780-nav-soft:var(--uc-soft,var(--accentSoft));
+}
+html body .side{
+  background:var(--lh780-nav-bg)!important;
+  color:var(--lh780-nav-text)!important;
+  border-right:1px solid var(--lh780-nav-line)!important;
+  box-shadow:8px 0 24px color-mix(in srgb,var(--lh780-nav-text) 5%,transparent)!important;
+}
+html body .side .brand,html body .side #hubBrand{color:var(--lh780-nav-text)!important}
+html body .side .brand:before{
+  background:var(--lh780-nav-accent)!important;
+  color:var(--uc-on-accent,#fff)!important;
+  box-shadow:none!important;
+}
+html body .side :is(.brand small,.sideFoot){color:var(--lh780-nav-muted)!important}
+html body .side .globalSearchBtn{
+  background:var(--lh780-nav-bg)!important;
+  border:1px solid var(--lh780-nav-line)!important;
+  color:var(--lh780-nav-muted)!important;
+  box-shadow:none!important;
+}
+html body .side .globalSearchBtn kbd{
+  background:var(--lh780-nav-soft)!important;
+  color:var(--lh780-nav-text)!important;
+  border-color:var(--lh780-nav-line)!important;
+}
+html body .side .nav button{
+  color:var(--lh780-nav-muted)!important;
+  background:transparent!important;
+}
+html body .side .nav button:is(:hover,.active,[aria-current=page]){
+  color:var(--lh780-nav-text)!important;
+  background:var(--lh780-nav-soft)!important;
+}
+html body .side .nav button.active{
+  box-shadow:inset 3px 0 0 var(--lh780-nav-accent);
+  font-weight:800;
+}
+html body .side .nav button:focus-visible,
+html body .side .globalSearchBtn:focus-visible{
+  outline:2px solid var(--lh780-nav-accent)!important;outline-offset:2px;
+}
+@media(max-width:720px){
+  html body .mobileBar{background:var(--lh780-nav-bg)!important;border-color:var(--lh780-nav-line)!important}
+  html body .mobileBar button{color:var(--lh780-nav-muted)!important}
+  html body .mobileBar button.active{background:var(--lh780-nav-soft)!important;color:var(--lh780-nav-text)!important}
+}
+/* School week-at-a-glance: the former beige/lavender/blue variants now
+   use the actual selected global palette. */
+#spaceBody.schoolDesignV530 .v530-weekday{
+  background:color-mix(in srgb,var(--lh-panel,var(--uc-paper,var(--paper))) 90%,var(--lh-accent,var(--accent)))!important;
+  border-color:var(--lh-line,var(--line))!important;
+}
+#spaceBody.schoolDesignV530 .v530-weekday.current{
+  background:var(--lh-soft,var(--accentSoft))!important;
+  border-color:var(--lh-accent,var(--accent))!important;
+}
+#spaceBody.schoolDesignV530 .v530-weekday :is(small,strong),
+#spaceBody.schoolDesignV530 .v530-cat-label,
+#spaceBody.schoolDesignV530 .v530-cat-label strong{
+  color:var(--lh-ink,var(--ink))!important;
+}
+#spaceBody.schoolDesignV530 .v530-day-status{
+  background:var(--lh-soft,var(--accentSoft))!important;
+  color:var(--lh-ink,var(--ink))!important;
+}
+#spaceBody.schoolDesignV530 .v530-weekday.current .v530-day-status{
+  background:var(--lh-accent,var(--accent))!important;
+  color:var(--uc-on-accent,#fff)!important;
+}
+#spaceBody.schoolDesignV530 .v530-cat-track{background:var(--lh-soft,var(--accentSoft))!important}
+#spaceBody.schoolDesignV530 .v530-cat-fill{background:var(--lh-accent,var(--accent))!important}
+#spaceBody.schoolDesignV530 .v530-metric:is(.green,.lavender,.blue),
+#spaceBody.schoolDesignV530 .v530-date:is(.orange,.lavender,.neutral),
+#spaceBody.schoolDesignV530 .v530-resource:is(.peach,.lavender,.blue,.green,.amber){
+  background:var(--lh-soft,var(--accentSoft))!important;
+  color:var(--lh-ink,var(--ink))!important;
+}
+/* School-wide chart and summary colors are not a second fixed palette. */
+#spaceBody.v630-school .v708-metric{
+  background:var(--v630-accent-soft,var(--lh-soft,var(--accentSoft)))!important;
+}
+#spaceBody.v630-school .v708-metric :is(strong,span){
+  color:var(--lh-ink,var(--ink))!important;
+}
+#spaceBody.v630-school .v708-metric small{color:var(--lh-muted,var(--muted))!important}
+#spaceBody.v630-school .v708-controls button{
+  background:var(--v630-accent-soft,var(--lh-soft,var(--accentSoft)))!important;
+  color:var(--lh-ink,var(--ink))!important;
+}
+
+/* Actual School > Assignments "Your week at a glance" widget (hybrid task system). */
+#main .lhh-school-page #lhh-task-metrics span:nth-child(n){background:var(--lh-soft,var(--accentSoft))!important;color:var(--lh-muted,var(--muted))!important}
+#main .lhh-school-page #lhh-task-metrics strong{color:var(--lh-ink,var(--ink))!important}
+#main .lhh-school-page .lhh-side .v630-card{background:var(--lh-panel,var(--paper))!important;border-color:var(--lh-line,var(--line))!important}
+#main .lhh-school-page .lhh-side h2{color:var(--lh-ink,var(--ink))!important}
+#main .lhh-school-page .lhh-side p{color:var(--lh-muted,var(--muted))!important}
+
+/* Release follow-up: school surfaces inherit the active global theme, including dark mode. */
+#spaceBody.v630-school{--v630-paper:var(--lh-panel,var(--uc-paper,var(--paper)))!important;--v630-ink:var(--lh-ink,var(--uc-ink,var(--ink)))!important;--v630-muted:var(--lh-muted,var(--uc-muted,var(--muted)))!important;--v630-background:var(--lh-bg,var(--uc-bg,var(--bg)))!important;background:var(--v630-background)!important;color:var(--v630-ink)!important}
+#spaceBody.v630-school :is(.v630-card,.schoolHubNav){background:var(--v630-paper)!important;color:var(--v630-ink)!important;border-color:var(--lh-line,var(--uc-line,var(--line)))!important}
+#spaceBody.v630-school .v630-welcome{background:linear-gradient(105deg,var(--lh-soft,var(--accentSoft)) 0%,var(--v630-paper) 100%)!important;color:var(--v630-ink)!important}
+#spaceBody.v630-school :is(.v630-welcome p,.v630-course-open small,.v630-degree-grid small,.v630-calendar-grid>b){color:var(--v630-muted)!important}
+#spaceBody.v630-school :is(.v630-course-open,.v630-day,.schoolHubNav button){color:var(--v630-ink)!important}
+#spaceBody.v630-school :is(.v630-due-row,.v630-edit-small,.v630-course-card,.v630-degree-grid>div){border-color:var(--lh-line,var(--line))!important}
+#spaceBody.v630-school :is(.v630-due-row:hover,.schoolHubNav button:hover,.v630-day:hover){background:var(--lh-soft,var(--accentSoft))!important}
+#spaceBody.v630-school :is(button,input,select,textarea):focus-visible{outline:2px solid var(--lh-accent,var(--accent))!important;outline-offset:2px}

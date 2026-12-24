@@ -1,0 +1,66 @@
+/* v720: Photo-forward Kitchen direct edit. All selectors are Kitchen-only. */
+#editorBack.lhk-direct-v720.show{display:flex!important;align-items:center!important;justify-content:center!important;padding:20px!important;z-index:110;background:rgba(35,28,43,.30)}
+#editorBack.lhk-direct-v720>.modal{width:min(936px,100%)!important;max-width:936px!important;height:auto!important;max-height:calc(100dvh - 40px)!important;min-height:0!important;margin:0!important;padding:0!important;border-radius:24px!important;border:1px solid #eae4ed!important;background:#fffdfc!important;color:#322d39;display:flex!important;flex-direction:column;overflow:hidden!important;font-family:Inter,system-ui,sans-serif;box-shadow:0 18px 65px rgba(35,28,43,.16)}
+#editorBack.lhk-direct-v720:not([data-lhk-direct-kind=recipe])>.modal{max-width:680px!important}
+#editorBack.lhk-direct-v720>.modal>.row.between{background:#fffdfc;border:0;padding:16px 24px 8px;flex:0 0 auto;margin:0}
+#editorBack.lhk-direct-v720 #editorEyebrow{color:var(--lhk-direct-accent);font:750 10px Inter,system-ui,sans-serif;letter-spacing:.07em;margin:0 0 5px}
+#editorBack.lhk-direct-v720 #editorTitle{font:650 14px Inter,system-ui,sans-serif;color:#81788a;margin:0}
+#editorBack.lhk-direct-v720 .lhp-universal-subtitle{display:none}
+#editorBack.lhk-direct-v720 #editorForm{display:flex!important;flex:1 1 auto;flex-direction:column;overflow:hidden;min-height:0!important;margin:0}
+#editorBack.lhk-direct-v720 #editorForm>.lhp-universal-scroll{overflow-y:auto!important;overflow-x:hidden!important;min-height:0;padding:6px 24px 24px;flex:1 1 auto;scrollbar-gutter:auto}
+#editorBack.lhk-direct-v720 #editorFields{display:flex!important;flex-direction:column;gap:16px;margin:0!important;padding:0!important;overflow:visible!important;flex:none;min-width:0}
+#editorBack.lhk-direct-v720 .lhk720-title{border-left:4px solid var(--lhk-direct-accent);padding-left:12px;margin:0}
+#editorBack.lhk-direct-v720 .lhk720-title .field{margin:0}
+#editorBack.lhk-direct-v720 .lhk720-title .field>label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#editorBack.lhk-direct-v720 .lhk720-title input{width:100%;font:750 26px/1.25 Inter,system-ui,sans-serif!important;border:0!important;background:transparent!important;padding:7px 0!important;color:#322d39!important}
+#editorBack.lhk-direct-v720 .lhk-cover-editor{display:grid!important;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:0;align-items:stretch;border-radius:16px;background:#f2f5ef;padding:0!important;overflow:hidden;min-width:0;margin:0}
+#editorBack.lhk-direct-v720 .lhk-editor-image{height:100%;min-height:216px;position:relative;border-radius:12px;overflow:hidden;background:#e7ebe3;display:grid;place-items:center}
+#editorBack.lhk-direct-v720 .lhk-editor-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#editorBack.lhk-direct-v720 .lhk720-photo-controls{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:9px;padding:18px 24px;color:#40594a}
+#editorBack.lhk-direct-v720 .lhk720-photo-kicker{font:650 10px Inter,system-ui,sans-serif;letter-spacing:.05em}
+#editorBack.lhk-direct-v720 .lhk720-photo-lead{font:650 23px/1.25 Inter,system-ui,sans-serif;color:#40594a;margin:0}
+#editorBack.lhk-direct-v720 .lhk-cover-editor p{color:#40594a;font-size:12px;line-height:1.45;margin:0}
+#editorBack.lhk-direct-v720 .lhk-photo-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#editorBack.lhk-direct-v720 .lhk-photo-actions .lhk-outline{background:#dce9df;border:0;border-radius:10px;color:#40594a;font:650 13px Inter,system-ui,sans-serif;padding:11px 14px;min-height:40px;margin:0;cursor:pointer}
+#editorBack.lhk-direct-v720 #lhk-remove-photo{background:#fff}
+#editorBack.lhk-direct-v720 #lhk-photo-url{background:#fffdfc;border:1px solid #dce4da;border-radius:9px;padding:8px 10px;min-height:38px}
+#editorBack.lhk-direct-v720 .lhk720-photo-controls .lhk-photo-url-label{margin:0;color:#40594a}
+#editorBack.lhk-direct-v720 .lhk-cover-empty{color:#637969;font-size:16px;padding:14px;text-align:center}
+#editorBack.lhk-direct-v720 .lhk720-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding-bottom:10px;border-bottom:1px solid #eae4ed}
+#editorBack.lhk-direct-v720 .lhk720-tiles>.field{background:#f4f0ec;border-radius:12px;padding:12px 14px;min-height:74px;margin:0;min-width:0}
+#editorBack.lhk-direct-v720 .lhk720-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#editorBack.lhk-direct-v720 .lhk720-column{display:grid;gap:14px;min-width:0;align-content:start}
+#editorBack.lhk-direct-v720 .lhk720-compact{grid-template-columns:1fr}
+#editorBack.lhk-direct-v720 .lhk720-compact>.lhk720-column:empty{display:none}
+#editorBack.lhk-direct-v720 .lhk720-card{border:1px solid #eae4ed;background:#fffdfc;border-radius:16px;padding:17px 18px;display:grid;gap:10px;min-width:0}
+#editorBack.lhk-direct-v720 .lhk720-card h3{margin:0;color:#322d39;font:750 17px/1.3 Inter,system-ui,sans-serif}
+#editorBack.lhk-direct-v720 .lhk720-card>.field{min-width:0;margin:0;padding:4px 0 8px;border-bottom:1px solid #eae4ed}
+#editorBack.lhk-direct-v720 :is(.lhk720-card,.lhk720-tiles) .field>label{font:500 11px Inter,system-ui,sans-serif;color:#81788a;margin:0 0 4px}
+#editorBack.lhk-direct-v720 :is(.lhk720-card,.lhk720-tiles) .field>[data-field]:not(textarea):not([type=checkbox]){background:transparent!important;border:0!important;color:#322d39;font:500 14px Inter,system-ui,sans-serif;width:100%;min-width:0;padding:7px 0;min-height:34px}
+#editorBack.lhk-direct-v720 .lhk720-tiles .field>[data-field]{font-weight:650}
+#editorBack.lhk-direct-v720 .lhk720-card textarea{width:100%;min-height:100px;padding:12px;border:1px solid #eae4ed;border-radius:9px;background:#f7f5f2;color:#322d39;font:13px/1.5 Inter,system-ui,sans-serif;resize:vertical}
+#editorBack.lhk-direct-v720 .lhk720-card .lhk-ingredient-editor{padding:12px 0 0;border-bottom:0}
+#editorBack.lhk-direct-v720 .lhk-structured-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2fr) 32px}
+#editorBack.lhk-direct-v720 .lhk-structured-row input{padding:8px 5px;font-size:12px}
+#editorBack.lhk-direct-v720 .lhk720-pantry-review{justify-self:start;background:#f2f5ef;color:#40594a;border:1px solid #dce9df;padding:10px 12px}
+#editorBack.lhk-direct-v720 .lhk720-help{margin:0;color:#766f67;font-size:13px}
+#editorBack.lhk-direct-v720 #editorAttachments{margin:0!important;padding:0!important;border:0;max-height:none;overflow:visible}
+#editorBack.lhk-direct-v720 #editorAttachments .editorAttachmentBox{margin:0;padding:0;border:0;background:transparent;box-shadow:none}
+#editorBack.lhk-direct-v720 #editorForm>.row.between{background:#fffdfc;border-top:1px solid #eae4ed;flex:0 0 auto;padding:12px 24px max(16px,env(safe-area-inset-bottom));margin:0!important}
+#editorBack.lhk-direct-v720 #editorForm>.row.between .btn.primary{background:var(--lhk-direct-accent)!important;color:white!important;border-color:var(--lhk-direct-accent)!important}
+#editorBack.lhk-direct-v720 :is(input,textarea,select,button):focus-visible{outline:2px solid var(--lhk-direct-accent);outline-offset:2px}
+@media(max-width:700px){
+ #editorBack.lhk-direct-v720.show{padding:6px!important}
+ #editorBack.lhk-direct-v720>.modal{width:100%!important;max-height:calc(100dvh - 12px)!important;border-radius:18px!important}
+ #editorBack.lhk-direct-v720>.modal>.row.between{padding:12px 16px 8px}
+ #editorBack.lhk-direct-v720 #editorForm>.lhp-universal-scroll{padding:6px 15px 18px}
+ #editorBack.lhk-direct-v720 .lhk-cover-editor{grid-template-columns:1fr}
+ #editorBack.lhk-direct-v720 .lhk-editor-image{height:220px;min-height:180px}
+ #editorBack.lhk-direct-v720 .lhk720-photo-controls{padding:14px 16px}
+ #editorBack.lhk-direct-v720 .lhk720-photo-lead{font-size:20px}
+ #editorBack.lhk-direct-v720 .lhk720-title input{font-size:22px!important}
+ #editorBack.lhk-direct-v720 .lhk720-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #editorBack.lhk-direct-v720 .lhk720-grid{grid-template-columns:1fr}
+ #editorBack.lhk-direct-v720 .lhk720-card{padding:14px}
+ #editorBack.lhk-direct-v720 #editorForm>.row.between{padding:10px 12px max(12px,env(safe-area-inset-bottom))}
+}

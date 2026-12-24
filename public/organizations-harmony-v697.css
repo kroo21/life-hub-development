@@ -1,0 +1,294 @@
+/* Life Hub Organizations visual harmony v697.
+   Scoped appearance layer: no changes to data, event bindings, navigation or art. */
+body:has(#spaceBody.lhe-root) .main{padding:16px clamp(12px,2vw,24px) 70px!important}
+body:has(#spaceBody.lhe-root) .wrap{max-width:1560px!important;margin:0 auto!important}
+#spaceBody.lhe-root{
+ --lhe-ink:#342f3d;--lhe-body:#595264;--lhe-muted:#81788a;
+ --lhe-line:#eae4ed;--lhe-paper:#f8f6f9;--lhe-side:#fcfafc;
+ --lhe-tint:color-mix(in srgb,var(--lhe-accent) 12%,white);
+ background:#f8f6f9;color:var(--lhe-ink);
+ font-family:var(--font-body,Inter,ui-sans-serif,system-ui,sans-serif);
+ border:1px solid #ece7ef;border-radius:24px;
+ box-shadow:0 10px 36px rgba(49,36,59,.035);min-height:0;overflow:visible
+}
+#spaceBody.lhe-root .lhe-layout{grid-template-columns:232px minmax(0,1fr);min-height:720px;align-items:stretch}
+#spaceBody.lhe-root .lhe-rail{
+ position:sticky;top:16px;height:auto;min-height:0;max-height:calc(100dvh - 32px);
+ padding:24px 14px;overflow-y:auto;background:var(--lhe-side);
+ border-right:1px solid var(--lhe-line);border-radius:24px 0 0 24px
+}
+#spaceBody.lhe-root .lhe-work{background:transparent;padding:29px clamp(19px,2.7vw,43px) 64px}
+#spaceBody.lhe-root .lhe-inner{max-width:1180px}
+#spaceBody.lhe-root .lhe-rail-exit{margin:0 7px 22px;padding-bottom:17px}
+#spaceBody.lhe-root .lhe-rail .lhe-back-spaces{font-size:12px;padding:7px 3px;font-weight:750}
+#spaceBody.lhe-root .lhe-rail-label{
+ margin:0 10px 9px;color:var(--lhe-accent);letter-spacing:.105em;
+ font-size:10px;font-weight:800
+}
+#spaceBody.lhe-root .lhe-org-toggle{
+ min-height:46px;padding:8px 10px;border-radius:12px;background:#fff;
+ border:1px solid var(--lhe-line);text-align:left
+}
+#spaceBody.lhe-root .lhe-org-toggle:hover{border-color:color-mix(in srgb,var(--lhe-accent) 38%,#e8e1eb)}
+#spaceBody.lhe-root .lhe-org-toggle strong{
+ font-size:17px;line-height:1.25;letter-spacing:-.027em;overflow-wrap:anywhere
+}
+#spaceBody.lhe-root .lhe-org-role{font-size:11px;margin:8px 10px 21px}
+#spaceBody.lhe-root .lhe-org-switch{border-radius:13px;box-shadow:0 6px 18px rgba(49,36,59,.045)}
+#spaceBody.lhe-root .lhe-rail-rule{margin:14px 7px}
+#spaceBody.lhe-root .lhe-nav{gap:5px}
+#spaceBody.lhe-root .lhe-nav button,#spaceBody.lhe-root .lhe-initiative-item{
+ border-radius:11px;min-height:40px;padding:10px 12px;font-size:12px;font-weight:640
+}
+#spaceBody.lhe-root .lhe-nav button.active,#spaceBody.lhe-root .lhe-initiative-item.active{
+ background:var(--lhe-tint);box-shadow:inset 3px 0 0 var(--lhe-accent);
+ color:var(--lhe-accent);font-weight:780
+}
+#spaceBody.lhe-root .lhe-section-label{margin:27px 9px 9px;font-size:10px;letter-spacing:.08em;font-weight:800}
+#spaceBody.lhe-root .lhe-initiative-list{gap:4px}
+#spaceBody.lhe-root .lhe-initiative-item{line-height:1.4;font-weight:600}
+#spaceBody.lhe-root .lhe-rail-link{margin:12px 9px 0;padding:5px 0;font-weight:750}
+#spaceBody.lhe-root .lhe-rail-tail{margin:30px 7px 0;padding-top:15px;display:grid;gap:4px}
+#spaceBody.lhe-root .lhe-rail-tail button{
+ min-height:35px;width:100%;text-align:left;padding:7px 9px;
+ border-radius:9px;color:var(--lhe-body);font-weight:650
+}
+#spaceBody.lhe-root .lhe-rail-tail button:hover{background:var(--lhe-tint);color:var(--lhe-accent)}
+#spaceBody.lhe-root .lhe-rail-tail .lhe-import-links{display:grid;gap:2px}
+
+/* Rounded page headers and content panels match the School and Today rhythm. */
+#spaceBody.lhe-root .lhe-head{
+ border:1px solid #ece6f0;border-radius:21px;
+ background:linear-gradient(114deg,#f1eaf5 0%,#f8f3f7 62%,#f8f3ed 100%);
+ padding:24px clamp(20px,2.5vw,31px);margin-bottom:20px
+}
+#spaceBody.lhe-root .lhe-eyebrow{font-size:10px;letter-spacing:.10em;margin-bottom:9px;font-weight:800}
+#spaceBody.lhe-root .lhe-h1{
+ font:790 clamp(26px,2.5vw,34px)/1.16 var(--font-body,Inter,system-ui,sans-serif);
+ letter-spacing:-.035em
+}
+#spaceBody.lhe-root .lhe-subtitle{margin-top:9px;font-size:12px;line-height:1.6}
+#spaceBody.lhe-root .lhe-section{
+ background:#fff;border:1px solid #ede8ef;border-radius:18px;
+ padding:19px clamp(16px,2vw,22px);margin:0 0 17px;
+ box-shadow:0 5px 22px rgba(54,40,68,.025)
+}
+#spaceBody.lhe-root .lhe-section-title{font-size:17px;letter-spacing:-.02em;font-weight:780}
+#spaceBody.lhe-root .lhe-section-help{font-size:12px;margin:7px 0 12px}
+#spaceBody.lhe-root .lhe-split-title{min-height:27px;margin-bottom:8px}
+#spaceBody.lhe-root .lhe-row{
+ padding:13px 7px;min-height:58px;border-color:#f0ebf1;border-radius:8px
+}
+#spaceBody.lhe-root .lhe-row:last-child{border-bottom-color:transparent}
+#spaceBody.lhe-root button.lhe-row:hover,#spaceBody.lhe-root .lhe-task-row:hover{background:#faf7fc}
+#spaceBody.lhe-root .lhe-row-title{font-size:13px;font-weight:690}
+#spaceBody.lhe-root .lhe-row-meta{color:var(--lhe-muted);font-size:11px}
+#spaceBody.lhe-root .lhe-empty{padding:17px 8px}
+#spaceBody.lhe-root .lhe-action,#spaceBody.lhe-root .lhv-primary-action{
+ border-radius:11px;font-weight:750;min-height:41px;padding:10px 15px
+}
+#spaceBody.lhe-root .lhe-action.secondary{
+ border:1px solid color-mix(in srgb,var(--lhe-accent) 14%,#eee8f1)
+}
+#spaceBody.lhe-root .lhe-link{font-weight:750;font-size:12px}
+#spaceBody.lhe-root .lhe-tabs{
+ display:flex;gap:5px;margin:14px 0 20px;padding:6px;
+ border:1px solid #eae4ee;background:#fff;border-radius:14px
+}
+#spaceBody.lhe-root .lhe-tabs button{
+ border:0;padding:10px 15px;min-height:39px;border-radius:10px;
+ font-size:12px;font-weight:700
+}
+#spaceBody.lhe-root .lhe-tabs button.active{
+ border:0;background:var(--lhe-tint);color:var(--lhe-accent);font-weight:800
+}
+#spaceBody.lhe-root .lhe-field-section{
+ background:#fff;border:1px solid var(--lhe-line);border-radius:16px;
+ margin:0 0 14px;padding:19px 20px
+}
+#spaceBody.lhe-root .lhe-field-section h2{
+ font-family:var(--font-body,Inter,sans-serif);font-size:16px;margin-bottom:10px
+}
+#spaceBody.lhe-root .lhe-field-section p{line-height:1.65}
+#spaceBody.lhe-root .lhe-inline-control,#spaceBody.lhe-root .lhe-quick-input,
+#spaceBody.lhe-root .lhe-chip{border-radius:10px}
+#spaceBody.lhe-root .lhe-task-group{
+ background:#fff;border:1px solid var(--lhe-line);border-radius:17px;
+ padding:17px 19px;margin:0 0 17px
+}
+#spaceBody.lhe-root .lhe-task-row{border-color:#f0ebf1;border-radius:8px}
+#spaceBody.lhe-root .lhe-task-group h2{font-size:16px}
+#spaceBody.lhe-root .lhe-template-strip,#spaceBody.lhe-root .lhe-soft{
+ border:1px solid var(--lhe-line);border-radius:13px;background:#fcfafd
+}
+#spaceBody.lhe-root .lhe-note-body{
+ border:1px solid #ebe5ee;border-radius:12px;padding:14px;min-height:220px
+}
+#spaceBody.lhe-root .lhe-status-row{margin:13px 0 21px}
+#spaceBody.lhe-root .lhe-undo-row{margin-top:19px}
+
+/* Keep Figma artwork, every header theme and saved accent choice intact. */
+#spaceBody.lhe-root .lhv-hero{
+ border:1px solid color-mix(in srgb,var(--lhe-accent) 12%,#eee7f0);
+ border-radius:23px;margin-bottom:18px;min-height:210px;
+ box-shadow:0 7px 24px rgba(43,32,52,.035)
+}
+#spaceBody.lhe-root .lhv-hero-title{
+ font-family:var(--font-body,Inter,system-ui,sans-serif);
+ font-size:clamp(26px,2.5vw,34px);font-weight:800
+}
+#spaceBody.lhe-root .lhv-home-grid{
+ grid-template-columns:minmax(0,1.46fr) minmax(225px,.86fr);gap:17px
+}
+#spaceBody.lhe-root .lhv-home-primary .lhe-section{margin:0 0 17px}
+#spaceBody.lhe-root .lhv-home-primary .lhe-section:first-child{margin-top:0}
+#spaceBody.lhe-root .lhv-home-aside .lhv-aside-block{
+ border:1px solid #eee7ef;border-radius:18px;padding:21px;
+ min-height:0;margin:0 0 17px;background:#fff;
+ box-shadow:0 5px 22px rgba(54,40,68,.025)
+}
+#spaceBody.lhe-root .lhv-home-aside .lhv-aside-block.lhv-aside-warm{
+ background:#fff6eb;border-color:#f1e6d9
+}
+#spaceBody.lhe-root .lhv-aside-block .lhv-aside-heading{font-size:16px;font-weight:780}
+#spaceBody.lhe-root .lhv-initiative-tile{
+ border-radius:15px;border:1px solid rgba(76,66,86,.055);
+ min-height:95px;margin-bottom:10px;box-shadow:0 3px 14px rgba(43,32,52,.025)
+}
+#spaceBody.lhe-root .lhv-initiative-tile:hover{
+ box-shadow:0 9px 22px rgba(43,32,52,.075);transform:translateY(-1px)
+}
+#spaceBody.lhe-root .lhv-empty-library{border:1px solid #eee7ef;border-radius:19px}
+#spaceBody.lhe-root .lhi-results>div{
+ border-radius:14px;border:1px solid rgba(76,66,86,.06)
+}
+#spaceBody.lhe-root .lhi-doc-row{border-color:#ece7ee}
+#spaceBody.lhe-root .lhi-doc-row:hover{background:#faf7fc}
+#spaceBody.lhe-root .lhi-work .lhv-hero{margin-bottom:18px}
+
+/* Organization-only drawers retain existing controls and data wiring. */
+#lhe-overlay .lhe-drawer,#lhv-appearance-overlay .lhv-drawer{background:#fffefc}
+#lhe-overlay .lhe-drawer-head,#lhv-appearance-overlay .lhv-drawer-head{background:#faf7fc}
+#lhe-overlay .lhe-action{border-radius:11px}
+#lhe-overlay .lhe-drawer-body .lhe-form input,
+#lhe-overlay .lhe-drawer-body .lhe-form select,
+#lhe-overlay .lhe-drawer-body .lhe-form textarea{border-radius:11px}
+@media(max-width:1100px){
+ #spaceBody.lhe-root .lhe-layout{grid-template-columns:210px minmax(0,1fr)}
+ #spaceBody.lhe-root .lhe-rail{padding:20px 10px}
+ #spaceBody.lhe-root .lhe-work{padding:23px 20px 55px}
+ #spaceBody.lhe-root .lhv-home-grid{
+   grid-template-columns:minmax(0,1.24fr) minmax(205px,.88fr);gap:13px
+ }
+}
+@media(max-width:760px){
+ body:has(#spaceBody.lhe-root) .main{padding:10px 10px 56px!important}
+ #spaceBody.lhe-root{border-radius:18px}
+ #spaceBody.lhe-root .lhe-layout{display:block;min-height:0}
+ #spaceBody.lhe-root .lhe-mobile-top{
+   display:flex;background:#fff;border-bottom:1px solid var(--lhe-line);
+   border-radius:18px 18px 0 0;padding:12px
+ }
+ #spaceBody.lhe-root .lhe-rail{
+   position:fixed;left:0;top:0;z-index:121;width:min(295px,88vw);
+   height:100dvh;min-height:0;max-height:100dvh;overflow-y:auto;
+   border-radius:0 20px 20px 0;padding:22px 14px 36px
+ }
+ #spaceBody.lhe-root .lhe-work{padding:16px 13px 44px}
+ #spaceBody.lhe-root .lhe-inner{max-width:100%}
+ #spaceBody.lhe-root .lhe-head{
+   padding:20px 17px;border-radius:17px;margin-bottom:14px
+ }
+ #spaceBody.lhe-root .lhe-h1{font-size:26px}
+ #spaceBody.lhe-root .lhe-section{
+   border-radius:15px;padding:16px 13px;margin-bottom:12px
+ }
+ #spaceBody.lhe-root .lhv-hero{
+   min-height:160px;margin-bottom:13px;border-radius:17px
+ }
+ #spaceBody.lhe-root .lhv-hero-title{font-size:clamp(21px,5vw,27px)}
+ #spaceBody.lhe-root .lhv-home-grid{grid-template-columns:1fr;gap:0}
+ #spaceBody.lhe-root .lhv-home-aside .lhv-aside-block{
+   border-radius:15px;padding:17px 15px;margin-bottom:12px
+ }
+ #spaceBody.lhe-root .lhe-tabs{gap:3px;margin:12px 0 15px;padding:4px}
+ #spaceBody.lhe-root .lhe-tabs button{font-size:11px;padding:9px 12px;min-height:37px}
+ #spaceBody.lhe-root .lhe-field-section,#spaceBody.lhe-root .lhe-task-group{
+   border-radius:15px;padding:15px 13px;margin-bottom:12px
+ }
+}
+@media(max-width:390px){
+ #spaceBody.lhe-root .lhe-tabs button{padding:8px 9px}
+ #spaceBody.lhe-root .lhv-hero{padding:13px}
+ #spaceBody.lhe-root .lhe-action{padding:9px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+ #spaceBody.lhe-root .lhv-initiative-tile{transform:none!important}
+}
+
+/* Initiative lists: typography and status carry the information; no decorative pictures. */
+#spaceBody.lhe-root .lhv-initiative-tile{
+  grid-template-columns:minmax(0,1fr);
+  min-height:84px;
+  padding:16px 20px;
+}
+#spaceBody.lhe-root .lhv-initiative-tile.lhv-no-art{
+  grid-template-columns:minmax(0,1fr);
+  min-height:84px;
+}
+#spaceBody.lhe-root .lhv-initiative-tile .lhv-tile-art{
+  display:none;
+}
+#spaceBody.lhe-root .lhv-initiative-tile .lhv-tile-text{
+  gap:7px;
+}
+#spaceBody.lhe-root .lhv-initiative-tile .lhv-tile-text strong{
+  font-size:14px;
+  line-height:1.4;
+}
+#spaceBody.lhe-root .lhv-initiative-tile .lhv-tile-text small{
+  font-size:12px;
+  line-height:1.45;
+}
+@media(max-width:760px){
+  #spaceBody.lhe-root .lhv-initiative-tile{
+    min-height:78px;
+    padding:13px 15px;
+  }
+  #spaceBody.lhe-root .lhv-initiative-tile.lhv-no-art{
+    min-height:78px;
+  }
+}
+
+/* Match Home's restrained upcoming rows: neutral initiative cards with one slim
+   persistent accent line on the left. The stored initiative color wins when set. */
+#spaceBody.lhe-root button.lhv-initiative-tile[class*="lhv-tile-"]{
+  background:#fff;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #eae4ed;
+  box-shadow:0 3px 14px rgba(43,32,52,.025);
+  padding-left:22px;
+}
+#spaceBody.lhe-root button.lhv-initiative-tile[class*="lhv-tile-"]::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  width:5px;
+  background:var(--lhv-tile-accent,var(--lhe-accent));
+  pointer-events:none;
+}
+#spaceBody.lhe-root button.lhv-initiative-tile[class*="lhv-tile-"]:hover{
+  background:#fbfafc;
+  box-shadow:0 6px 18px rgba(43,32,52,.06);
+}
+@media(max-width:760px){
+  #spaceBody.lhe-root button.lhv-initiative-tile[class*="lhv-tile-"]{
+    padding-left:19px;
+  }
+  #spaceBody.lhe-root button.lhv-initiative-tile[class*="lhv-tile-"]::before{
+    width:4px;
+  }
+}

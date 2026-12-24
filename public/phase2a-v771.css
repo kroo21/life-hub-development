@@ -1,0 +1,39 @@
+/* Phase 2A: shared design tokens. Explicit workspace/card colors continue to win. */
+:root{--lh-heading-size:clamp(32px,4vw,44px);--lh-heading-weight:800;--lh-heading-tracking:-.045em;--lh-page-top:22px;--lh-page-gap:18px;--lh-accent:var(--uc-accent,var(--accent,#505D68));--lh-panel:var(--uc-paper,var(--paper,#fff));--lh-ink:var(--uc-ink,var(--ink,#343A40));--lh-muted:var(--uc-muted,var(--muted,#616970));--lh-line:var(--uc-line,var(--line,#E0E0E0));--lh-soft:color-mix(in srgb,var(--lh-accent) 10%,var(--lh-panel));--lh-text-scale:1}
+:root[data-uc-text-size=small]{--lh-text-scale:.88}
+:root[data-uc-text-size=large]{--lh-text-scale:1.14}
+body .main{padding-top:var(--lh-page-top)!important}
+body:has(#spaceBody.lhe-root) .main{padding-top:var(--lh-page-top)!important}
+#main :is(.topbar,.tp-header,.sg-head,.lhcw-header,.lhp-header,.lhk-heading,.lhSettingsCategoryHeadingV696,.lh744-heading){margin-top:0;padding-top:0;min-height:0}
+#main :is(.topbar h1,.tp-header h1,.sg-head h1,.lhcw-header h1,.lhp-header h1,.lhk-heading h2,.lhSettingsCategoryHeadingV696 h1,.lh744-heading h1){font-family:var(--font-body,Inter,system-ui,sans-serif)!important;font-size:calc(var(--lh-heading-size) * var(--lh-text-scale))!important;line-height:1.1!important;font-weight:var(--lh-heading-weight)!important;letter-spacing:var(--lh-heading-tracking)!important;margin-top:0!important}
+#main :is(.topbar,.tp-header,.sg-head,.lhcw-header,.lhp-header,.lhk-heading) p{font-family:var(--font-body,Inter,system-ui,sans-serif);font-size:calc(13px * var(--lh-text-scale));line-height:1.45}
+#main :is(.lhcw-shell,.lhk-shell,.lhp-shell){padding-top:0}
+#main .lhc-source-apple{--lhc-source:var(--lh-accent);--lhc-source-bg:var(--lh-soft)}
+/* Shared editor position: the old specialty stylesheet translated an already centered flex child. */
+html body #lhcw-drawer.lhcw-drawer{position:fixed!important;inset:0!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:2147483001!important;box-sizing:border-box;padding:16px!important;font-family:var(--font-body,Inter,system-ui,sans-serif);color:var(--lh-ink)}
+html body #lhcw-drawer .lhcw-editor,html body #lhcw-drawer.lh-v719-career .lhcw-editor{position:relative!important;inset:auto!important;transform:none!important;translate:none!important;margin:0!important;width:min(936px,100%)!important;max-width:100%!important;max-height:calc(100dvh - 32px)!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;background:var(--lh-panel)!important;color:var(--lh-ink)!important;border-color:var(--lh-line)!important;overflow:hidden!important}
+#lhcw-drawer .lhcw-editor-form{min-height:0;flex:1;overflow:hidden}
+#lhcw-drawer .lhcw-editor-body{min-height:0;overflow:auto;overscroll-behavior:contain;flex:1}
+#lhcw-drawer :is(.lhcw-editor-head,.lhcw-editor-foot){flex:none;border-color:var(--lh-line);background:var(--lh-panel)!important}
+#lhcw-drawer :is(.lh-v719-card,.lh-v719-tiles>label){background:var(--lh-panel);border-color:var(--lh-line)}
+#lhcw-drawer :is(input,select,textarea){font-family:var(--font-body)!important;color:var(--lh-ink);background:var(--lh-panel);border-color:var(--lh-line)}
+#lhcw-drawer .lhcw-editor-head small,#lhcw-drawer .lhcw-field span{color:var(--lh-muted)}
+#lhcw-drawer .lhcw-primary{background:var(--lhcw-accent,var(--lh-accent))!important;color:#fff!important}
+#main .lhcw-root .lhcw-primary{background:var(--lhcw-accent,var(--lh-accent));color:#fff!important}
+#main .lhcw-root{--lhcw-lav:color-mix(in srgb,var(--lhcw-accent,var(--lh-accent)) 12%,var(--lh-panel));--lhcw-ink:var(--lh-ink);--lhcw-muted:var(--lh-muted);--lhcw-line:var(--lh-line);--lhcw-soft:var(--lh-soft)}
+#main .lhp-v641{--lhp-lav:var(--lh-soft);--lhp-ink:var(--lh-ink);--lhp-muted:var(--lh-muted);--lhp-line:var(--lh-line);--lhp-soft:var(--lh-soft)}
+#main .lhk-v644{--lhk-lav:var(--lh-soft);--lhk-ink:var(--lh-ink);--lhk-muted:var(--lh-muted);--lhk-line:var(--lh-line)}
+#main .lhe-root{--lhe-ink:var(--lh-ink);--lhe-body:var(--lh-ink);--lhe-muted:var(--lh-muted);--lhe-line:var(--lh-line)}
+/* Legacy record editors and dialogs should follow system fonts, not their old fixed Inter. */
+html body :is(#editorBack,#lhcw-drawer,#lhp-drawer,#lhk-drawer,#lhorg-overlay,#lhe-overlay,.lhp768-dialog,.tp-dialog,#uc-overlay){font-family:var(--font-body,Inter,system-ui,sans-serif)}
+html body :is(#editorBack,#lhcw-drawer,#lhp-drawer,#lhk-drawer,#lhorg-overlay,#lhe-overlay,.lhp768-dialog,.tp-dialog,#uc-overlay) :is(h1,h2,h3,button,input,select,textarea){font-family:var(--font-body,Inter,system-ui,sans-serif)!important}
+html body :is(#editorBack,.lhp768-dialog) :is(.v718-card,.v718-tiles>.field){background:var(--lh-panel)!important;border-color:var(--lh-line)!important;color:var(--lh-ink)!important}
+html body :is(.btn.primary,.tp-primary,.lhcw-primary,.ds748-tab.active,.ds748-primary,.lhc-toolbar button.is-active,.lhc-source-filters button.is-active,[role=tab][aria-selected=true]){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body :is(.btn.primary,.tp-primary,.lhcw-primary,.ds748-tab.active,.ds748-primary,.lhc-toolbar button.is-active,.lhc-source-filters button.is-active,[role=tab][aria-selected=true]) :is(span,strong,small,b){color:inherit!important;-webkit-text-fill-color:inherit!important}
+@media(max-width:720px){:root{--lh-page-top:14px;--lh-heading-size:30px}html body #lhcw-drawer.lhcw-drawer{padding:8px!important}html body #lhcw-drawer .lhcw-editor,html body #lhcw-drawer.lh-v719-career .lhcw-editor{max-height:calc(100dvh - 16px)!important;border-radius:18px!important}}
+
+/* Page-local roles inherit the user's saved page overrides instead of replacing them. */
+#main{--lh-accent:var(--uc-page-accent,var(--accent,#505D68));--lh-panel:var(--uc-page-paper,var(--paper,#fff));--lh-ink:var(--uc-page-ink,var(--ink,#343A40));--lh-muted:var(--uc-page-muted,var(--muted,#616970));--lh-line:var(--uc-page-line,var(--line,#E0E0E0));--lh-soft:color-mix(in srgb,var(--lh-accent) 10%,var(--lh-panel))}
+#main :is(.lhcw-shell,.lhp-v641,.lhk-shell,.lhe-root){font-family:var(--font-body,Inter,system-ui,sans-serif)}
+#main :is(.lhcw-root,.lhp-v641,.lhk-v644,.lhe-root) :is(h1,h2,h3,h4,button,input,select,textarea){font-family:var(--font-body,Inter,system-ui,sans-serif)!important}
+#main .lhc-toolbar button.is-active,#main .lhc-source-filters button.is-active{background:var(--lhc-plum,var(--lh-accent))!important;color:#fff!important}

@@ -1,0 +1,181 @@
+/* Settings v746 — inline Design Studio and compact typography */
+#main .lh744-fidelity #settingsBody .lh746-studio-inline{
+  display:block!important;
+  grid-column:1/-1!important;
+  order:1!important;
+  min-width:0!important;
+  min-height:0!important;
+  padding:22px 22px 16px!important;
+}
+#main .lh744-fidelity .lh746-studio-inline .lh746-description{
+  margin:5px 0 16px;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--lh744-muted,var(--muted));
+}
+#main .lh744-fidelity #lh746-inline-mount{width:100%;min-width:0;display:block;}
+/* Reuse the working studio rather than rendering a screenshot or substitute UI. */
+#main .lh744-fidelity #uc-overlay.uc-inline{
+  position:relative!important;
+  inset:auto!important;
+  z-index:auto!important;
+  width:100%!important;
+  height:auto!important;
+  overflow:visible!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  font-size:13px;
+  color:var(--lh744-text,var(--ink));
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-backdrop{display:none!important}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-panel,
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-panel.uc-full{
+  position:relative!important;
+  inset:auto!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  max-height:none!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:visible!important;
+  border:1px solid var(--lh744-border,var(--line));
+  border-radius:14px;
+  box-shadow:none!important;
+  background:var(--lh744-surface,var(--paper));
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-head{
+  padding:14px 18px 10px;
+  background:var(--lh744-surface,var(--paper));
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-head h2{font-size:18px;line-height:1.3}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-head p{font-size:11px}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-close{display:none!important}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-tabs{padding:8px 16px;gap:8px;flex-wrap:wrap}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-tabs button{flex:1 1 105px;min-height:35px;padding:6px 10px;font-size:12px}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-body{
+  width:100%;min-width:0;
+  height:auto!important;
+  max-height:none!important;
+  overflow:visible!important;
+  padding:15px 16px!important;
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-studio-grid,
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-editor-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:16px;
+  min-width:0;
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-studio-grid>div,
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-editor-grid>div{min-width:0}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-section{
+  min-width:0;
+  padding:13px!important;
+  margin-bottom:10px!important;
+  border-radius:11px;
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-section h3{font-size:14px}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-section button{min-height:34px}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-footer{
+  position:relative!important;
+  inset:auto!important;
+  padding:12px 16px!important;
+  background:var(--lh744-surface,var(--paper));
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+}
+#main .lh744-fidelity #uc-overlay.uc-inline .uc-footer button{
+  min-height:36px;
+  padding:7px 11px;
+}
+#main .lh744-fidelity #settingsBody .lh746-typography{
+  grid-column:1/-1!important;
+  order:2!important;
+  min-height:0!important;
+  min-width:0!important;
+  padding:18px 20px!important;
+}
+#main .lh744-fidelity .lh746-typography>.lh743-picker{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) minmax(245px,320px)!important;
+  grid-template-areas:"tiles preview" "sizes preview"!important;
+  gap:10px 16px!important;
+  align-items:start!important;
+  min-width:0!important;
+  width:100%!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-font-grid{
+  grid-area:tiles!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:8px!important;
+  min-width:0!important;
+  width:100%!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-font{
+  width:100%!important;
+  min-width:0!important;
+  min-height:54px!important;
+  overflow:hidden!important;
+  padding:7px!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-font strong{font-size:11px!important}
+#main .lh744-fidelity .lh746-typography .lh743-font small{font-size:9px!important}
+#main .lh744-fidelity .lh746-typography .lh743-font-preview{
+  grid-area:preview!important;
+  min-width:0!important;
+  width:100%!important;
+  max-width:320px!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:190px!important;
+  align-self:start!important;
+  overflow:hidden!important;
+  margin:0!important;
+  padding:12px 13px!important;
+  border-radius:11px!important;
+  font-size:13px!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-font-preview h3{
+  margin:0 0 3px!important;
+  line-height:1.15!important;
+  font-size:clamp(19px,2vw,24px)!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-font-preview p{
+  margin:3px 0!important;
+  font-size:11px!important;
+  line-height:1.35!important;
+}
+#main .lh744-fidelity .lh746-typography .lh743-size{
+  grid-area:sizes!important;
+  margin-top:0!important;
+  min-width:0!important;
+}
+#main .lh744-fidelity .lh746-typography>button,
+#main .lh744-fidelity .lh746-typography .btn.primary{
+  margin-top:9px!important;
+}
+@media(max-width:1190px){
+ #main .lh744-fidelity .lh746-typography>.lh743-picker{
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-template-areas:"tiles" "preview" "sizes"!important;
+ }
+ #main .lh744-fidelity .lh746-typography .lh743-font-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ }
+ #main .lh744-fidelity .lh746-typography .lh743-font-preview{max-width:420px!important}
+}
+@media(max-width:800px){
+ #main .lh744-fidelity #uc-overlay.uc-inline .uc-studio-grid,
+ #main .lh744-fidelity #uc-overlay.uc-inline .uc-editor-grid{
+  grid-template-columns:minmax(0,1fr);
+ }
+ #main .lh744-fidelity .lh746-typography .lh743-font-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
+ #main .lh744-fidelity #uc-overlay.uc-inline .uc-footer{align-items:flex-start;flex-direction:column}
+}

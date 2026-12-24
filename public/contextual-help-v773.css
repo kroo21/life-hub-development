@@ -1,0 +1,17 @@
+/* Phase 2B: approved 480px contextual overlay, existing page layout untouched. */
+.lh773-help-trigger{display:inline-flex;align-items:center;gap:6px;flex:none;background:transparent;border:0;border-radius:8px;padding:6px 8px;color:var(--lh-muted,var(--muted));font:600 12px var(--font-body,system-ui,sans-serif);white-space:nowrap;cursor:pointer}
+.lh773-help-trigger:hover{background:var(--lh-soft,var(--accentSoft));color:var(--lh-ink,var(--ink))}
+.lh773-help-icon{display:inline-grid;place-items:center;width:14px;height:14px;border:1px solid currentColor;border-radius:50%;font-size:10px;line-height:1}
+.lh773-help-trigger:focus-visible,.lh773-help-close:focus-visible{outline:2px solid var(--lh-accent,var(--accent));outline-offset:2px}
+.lhSettingsCategoryHeadingV696:has(>.lh773-help-trigger){display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.lh773-help-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:calc(100dvh - 32px);padding:24px;border:1px solid var(--lh-line,var(--line));border-radius:16px;background:var(--lh-panel,var(--paper));color:var(--lh-ink,var(--ink));font-family:var(--font-body,system-ui,sans-serif);overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 42px #0002}
+.lh773-help-dialog::backdrop{background:rgba(31,31,31,.30)}
+.lh773-help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}
+.lh773-help-head h2{margin:0;font:700 21px/1.3 var(--font-body,system-ui,sans-serif);color:inherit}
+.lh773-help-close{border:0;background:transparent;color:var(--lh-muted,var(--muted));font-size:22px;cursor:pointer;min-width:36px;min-height:36px}
+.lh773-help-body{display:grid;gap:22px}
+.lh773-help-section h3{margin:0 0 5px;font:600 14px/1.4 var(--font-body,system-ui,sans-serif);color:inherit}
+.lh773-help-section p{margin:0;font:400 13px/1.6 var(--font-body,system-ui,sans-serif);color:var(--lh-muted,var(--muted))}
+.lh773-help-foot{display:flex;justify-content:flex-end;margin-top:22px}
+.lh773-help-foot .btn.primary{background:var(--lh-accent,var(--accent));color:#fff;border-radius:9px;padding:11px 16px}
+@media(max-width:600px){.lh773-help-dialog{width:calc(100% - 24px);padding:20px;max-height:calc(100dvh - 24px)}.lh773-help-trigger{min-height:36px}}

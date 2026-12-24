@@ -1,0 +1,94 @@
+/* Independent light/dark/system appearance. Palette selection remains separate. */
+html[data-lh-appearance="dark"]{
+ color-scheme:dark;
+ --bg:#15191e;--paper:#222831;--ink:#f1f3f6;--muted:#b5bec9;--line:#39424c;--soft:#303943;--accentSoft:#343f49;
+ --lh-bg:#15191e;--lh-panel:#222831;--lh-ink:#f1f3f6;--lh-muted:#b5bec9;--lh-line:#39424c;
+ --uc-page-bg:#15191e;--uc-page-surface:#222831;--uc-page-text:#f1f3f6;--uc-page-muted:#b5bec9;
+}
+html[data-lh-appearance="dark"] body,
+html[data-lh-appearance="dark"] #main,
+html[data-lh-appearance="dark"] .main{background:var(--bg);color:var(--ink)}
+html[data-lh-appearance="dark"] :is(.surface,.card,.btn:not(.primary),.tabs,.side,.lhcw-panel,.lhk-panel,.lhp-panel){color:var(--ink)}
+html[data-lh-appearance="dark"] :is(input,textarea,select){background:var(--paper);color:var(--ink);border-color:var(--line)}
+html[data-lh-appearance="dark"] :is(input,textarea)::placeholder{color:var(--muted)}
+html[data-lh-appearance="dark"] :is(.pill.good,.pill.warn,.pill.bad){color:var(--ink);background:var(--soft)}
+html[data-lh-appearance="dark"] :is(.surface,.card,.side,.lhcw-panel,.lhk-panel,.lhp-panel){background-color:var(--paper);border-color:var(--line)}
+html[data-lh-appearance="dark"] :is(.muted,.small.muted){color:var(--muted)}
+#lh-appearance-control{position:fixed;left:17px;bottom:14px;z-index:55;display:flex;gap:5px;align-items:center;flex-wrap:wrap;padding:5px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+#lh-appearance-control label{font-size:11px;color:var(--muted)}
+#lh-appearance-control select{min-width:92px;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink)}
+
+/* The desktop sidebar is collapsed on phones; keep appearance accessible. */
+@media(max-width:720px){
+ #lh-appearance-control{position:fixed;left:auto;right:12px;bottom:12px;z-index:55;display:flex!important;align-items:center;gap:5px;padding:5px 7px;border:1px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:0 4px 18px rgba(0,0,0,.12)}
+ #lh-appearance-control select{min-width:75px;padding:4px;font-size:12px}
+}
+
+/* Enforce readable canvas foreground/background even when legacy theme rules override body colors. */
+html[data-lh-appearance="dark"] body{background-color:#15191e!important;color:#f1f3f6!important}
+html[data-lh-appearance="light"] body{background-color:#f6f3ee!important;color:#211e1a!important}
+
+/* P0 manual QA: apply dark appearance to the complete workspace, not only edit forms. */
+html[data-lh-appearance="dark"] :is(#spaceBody,#readingBody,.workspace,.workspace-main,.main-content,.page-content,.dashboard,.dashboard-content,.content-area){background-color:var(--bg)!important;color:var(--ink)!important}
+html[data-lh-appearance="dark"] :is(.surface,.card,.metric,.item,.panel,.widget,.tile,.section,.modal,.dialog,.popover,.dropdown-menu,.tab-content,.lh784-tile,.lh785-direct){background-color:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-lh-appearance="dark"] :is(.surface,.card,.metric,.item,.panel,.widget,.tile,.section,.modal,.dialog,.tab-content) :is(h1,h2,h3,h4,h5,h6,p,label,strong,span){color:inherit}
+html[data-lh-appearance="dark"] :is(.small.muted,.muted,.subtitle,.helper-text){color:var(--muted)!important}
+html[data-lh-appearance="dark"] :is(.tabs button,.tab,.segmented button,.segmented-control button,[role="tab"],.btn){border-color:var(--line)}
+html[data-lh-appearance="dark"] :is(.tabs button.active,.tab.active,.segmented button.active,[role="tab"][aria-selected="true"]){background:var(--accent)!important;color:#fff!important}
+html[data-lh-appearance="dark"] :is(.tabs button.active,.tab.active,.segmented button.active,[role="tab"][aria-selected="true"]) *{color:inherit!important}
+html[data-lh-appearance="dark"] :is(.btn.primary,button.primary){color:#fff!important}
+html[data-lh-appearance="dark"] :is(input,textarea,select,option){background-color:var(--paper)!important;color:var(--ink)!important}
+html[data-lh-appearance="light"] :is(.tabs button.active,.tab.active,.segmented button.active,[role="tab"][aria-selected="true"],.btn.primary,button.primary){color:#fff!important}
+html[data-lh-appearance="light"] :is(.tabs button.active,.tab.active,.segmented button.active,[role="tab"][aria-selected="true"]) *{color:inherit!important}
+.lh-reading-cover-fallback{display:flex;align-items:center;justify-content:center;width:52px;min-width:52px;height:76px;padding:5px;border-radius:8px;background:var(--accentSoft);color:var(--ink);font-size:10px;text-align:center;overflow:hidden}
+.lh-reading-cover-fallback[hidden]{display:none!important}
+.lh-reading-stats-books{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:12px}
+.lh-reading-stats-book{display:flex;align-items:center;gap:12px;min-width:0}
+
+/* iPhone manual QA: preserve the bottom navigation hit area. */
+@media(max-width:720px){
+ #lh-appearance-control{bottom:calc(92px + env(safe-area-inset-bottom,0px))!important;right:12px!important;left:auto!important;max-width:calc(100vw - 24px);z-index:45}
+ #lh-appearance-control select{max-width:110px}
+ #main :is(.grid2,.grid3,.grid4,.dashboard-grid,.card-grid,.widget-grid,.lhp-grid){grid-template-columns:minmax(0,1fr)!important}
+ #main :is(.grid2,.grid3,.grid4,.dashboard-grid,.card-grid,.widget-grid,.lhp-grid)>*{min-width:0;max-width:100%;width:auto}
+ #main :is(.surface,.card,.metric,.panel){min-width:0}
+ #main :is(.tabs,.tab-list,[role="tablist"]){max-width:100%;overflow-x:auto;scrollbar-width:none}
+ #main :is(.tabs,.tab-list,[role="tablist"])::-webkit-scrollbar{display:none}
+ #main :is(.toolbar,.filters,.filter-row){max-width:100%;flex-wrap:wrap}
+ #main :is(input,select,textarea){max-width:100%;min-width:0}
+}
+html[data-lh-appearance="dark"] dialog,
+html[data-lh-appearance="dark"] dialog[open],
+html[data-lh-appearance="dark"] :is(.modal-content,.editor-modal,.edit-modal,[role="dialog"]){background-color:var(--paper)!important;color:var(--ink)!important}
+html[data-lh-appearance="dark"] :is(dialog,[role="dialog"]) :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select){background-color:#303943!important;color:#f1f3f6!important;border:1px solid #526071!important;border-radius:8px}
+html[data-lh-appearance="dark"] :is(dialog,[role="dialog"]) :is(label,.field-label){color:#d7dee8!important}
+html[data-lh-appearance="dark"] :is(dialog,[role="dialog"]) input[type="file"]{color:#f1f3f6!important}
+
+/* Mobile QA follow-up: appearance is an in-flow toolbar, never a floating obstruction. */
+@media(max-width:720px){
+ .main > #lh-appearance-control{position:relative!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;z-index:1!important;display:flex!important;width:max-content;max-width:100%;margin:0 0 12px auto;box-shadow:none!important}
+ :is(input,select,textarea){font-size:16px!important}
+ :is(dialog,[role="dialog"],.modal,.editor-modal,.edit-modal){max-width:calc(100vw - 20px)!important;box-sizing:border-box;overflow-x:hidden}
+ :is(dialog,[role="dialog"],.modal,.editor-modal,.edit-modal) :is(input,select,textarea){width:100%;max-width:100%;min-width:0}
+ #spaceBody :is(.personalHero,.personalSection,.hqCard,.projectRow,.personalProjects,.personalProject,.projectCard){width:100%;max-width:100%;min-width:0}
+ #spaceBody :is(.personalStats,.personalProjects,.personalProjectGrid,.personalGrid,.projectGrid){grid-template-columns:minmax(0,1fr)!important}
+ #spaceBody .personalHero{padding:14px!important}
+ #spaceBody .personalHero h2{font-size:clamp(20px,5vw,27px)!important}
+ #spaceBody .personalHero .row.between{flex-wrap:wrap}
+}
+/* Dark appearance must override legacy page-specific backgrounds, not only editor panels. */
+html[data-lh-appearance="dark"]{--bg:#15191e!important;--paper:#222831!important;--ink:#f1f3f6!important;--muted:#b5bec9!important;--line:#39424c!important;--soft:#303943!important;--accentSoft:#343f49!important}
+html[data-lh-appearance="dark"] :is(.app,.main,.wrap,#main,#spaceBody,#readingBody,.personalHero,.personalStat,.hqCard,.bookCard,.diaryEntry,.iosHome,.iosHomeMain,.iosHomeSection,.iosHomeCard,.iosSpaceCard,.schoolPage,.schoolDashboard,.readingPage,.personalPage,.careerPage,.kitchenPage,.homePage,.todayPage,.calendarPage,.spacesPage){background-color:var(--bg)!important;color:var(--ink)!important}
+html[data-lh-appearance="dark"] :is(.surface,.card,.personalHero,.personalStat,.hqCard,.bookCard,.diaryEntry,.iosHomeCard,.iosSpaceCard,.projectCard,.routineCard,.habitCard,.schoolCard,.contentCard,.readingCard){background:var(--paper)!important;color:var(--ink)!important;border-color:var(--line)!important}
+html[data-lh-appearance="dark"] :is(.personalHero,.personalStat,.hqCard,.bookCard,.diaryEntry,.projectCard,.routineCard,.habitCard,.schoolCard,.contentCard,.readingCard) :is(h1,h2,h3,h4,p,span,strong){color:inherit}
+html[data-lh-appearance="dark"] :is(.surface,.card,.personalHero,.personalStat,.hqCard,.bookCard,.diaryEntry,.projectCard,.routineCard,.habitCard,.schoolCard,.contentCard,.readingCard) .muted{color:var(--muted)!important}
+html[data-lh-appearance="dark"] :is(.modal,.editor,.editorBody,.modalBody,.modal-content,.editor-modal,.edit-modal){background-color:var(--paper)!important;color:var(--ink)!important}
+html[data-lh-appearance="dark"] :is(.modal,.editor,.editorBody,.modalBody,.modal-content,.editor-modal,.edit-modal) :is(input,textarea,select){background-color:var(--soft)!important;color:var(--ink)!important;border-color:var(--line)!important}
+:is(.nav button.active,.tabs button.active,.tab.active,.personalTabs button.active,.pill.active,.filter.active,[aria-selected="true"]){color:#fff}
+:is(.nav button.active,.tabs button.active,.tab.active,.personalTabs button.active,.pill.active,.filter.active,[aria-selected="true"]) :is(span,strong,small){color:inherit!important}
+
+/* Launch light-mode selection accessibility: white labels require a solid accent fill. */
+html[data-lh-appearance="light"] :is(.tabs button.active,.bookFilters button.active,.lhp-tabs button.active,[role="tab"][aria-selected="true"],button[aria-pressed="true"].tab){
+ background:var(--accent)!important;color:#fff!important;
+}
+html[data-lh-appearance="light"] :is(.tabs button.active,.bookFilters button.active,.lhp-tabs button.active,[role="tab"][aria-selected="true"],button[aria-pressed="true"].tab) *{color:#fff!important}

@@ -1,0 +1,14 @@
+/* V860: precise selectors for the three regressions confirmed by user screenshots.
+   Leave Reading, School, Inbox, Kitchen and Finance unchanged. */
+html body #main#main#main .lhp-tabs > button.active,
+html body #main#main#main .lhp-tabs > button[aria-current="page"],
+html body #main#main#main .lhe803-tabs > button.active,
+html body #main#main#main .lhe803-tabs > button[aria-current="page"],
+html body #main#main#main .lhe-tabs > button.active,
+html body #main#main#main .lh807-tabs > button.active,
+html body #main#main#main .lh807-tabs > button[aria-current="page"]{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+html body #main#main#main :is(.lhp-tabs,.lhe803-tabs,.lhe-tabs,.lh807-tabs) > :is(button.active,button[aria-current="page"]) *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}

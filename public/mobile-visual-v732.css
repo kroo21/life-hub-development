@@ -1,0 +1,58 @@
+/* v732: mobile-only visual fit and layout corrections. Desktop stays unchanged. */
+@media(max-width:760px){
+ #main, #main .wrap, #spaceBody{min-width:0;max-width:100%;box-sizing:border-box}
+ #main :is(.iosHome,.iosHomeGrid,.iosHomeLeft,.iosHomeRight,.iosBottomGrid,.iosCard,.lhc-page-grid,.lhc-side,.lhTodayColumnsV694,.v715-grid,.lhv-home-grid,.lhk-shell){min-width:0;max-width:100%;box-sizing:border-box}
+ #main :is(.iosHomeGrid,.iosBottomGrid,.lhc-page-grid,.lhTodayColumnsV694,.lhv-home-grid)>*{min-width:0}
+ #main .iosHome.lhHomeV675 .iosHomeTop{max-height:none!important;min-height:170px!important;height:auto!important;background-position:center}
+ #main .iosHome.lhHomeV675 .iosHomeTopActions{position:relative!important;inset:auto!important;display:flex!important;flex-wrap:wrap;justify-content:flex-end;margin:0 0 12px!important;max-width:100%}
+ #main .iosHome.lhHomeV675 .iosHomeTop{padding:16px!important}
+ #main .iosHome.lhHomeV675 .iosHomeTop :is(h1,.sub,.iosHomeGreeting){overflow-wrap:anywhere}
+ #main .iosHome.lhHomeV675 .iosWeekStrip{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:4px}
+ #main .iosHome.lhHomeV675 .iosWeekDay{min-width:0;width:100%;margin:0;padding-inline:2px}
+ #main .iosHome.lhHomeV675 .iosWeekDay :is(.dow,.num){display:block;margin:0}
+ #main .iosHome.lhHomeV675 .iosHomeMonthGrid{grid-template-columns:repeat(7,minmax(0,1fr))!important;overflow:visible}
+ #main .iosHome.lhHomeV675 .iosHomeMonthGrid .iosMonthCell{min-width:0;width:100%;padding:3px!important}
+ #main .iosHome.lhHomeV675 .iosAgendaItem{grid-template-columns:minmax(46px,60px) 10px minmax(0,1fr) auto;gap:6px}
+ #main .iosHome.lhHomeV675 .iosAgendaItem b{overflow-wrap:anywhere;white-space:normal}
+ #main .iosHome.lhHomeV675 .iosUpcomingRow{grid-template-columns:40px minmax(0,1fr) minmax(48px,auto)!important;gap:8px!important}
+ #main .iosHome.lhHomeV675 .iosUpcomingRow .title{white-space:normal;overflow-wrap:anywhere}
+ #main .iosHome.lhHomeV675 .iosDuePill{min-width:0;max-width:100%;padding-inline:6px!important;text-align:center}
+ #main .iosHome.lhHomeV675 .iosQuickRail button{min-width:0;white-space:normal}
+ #main .iosHome.lhHomeV675 .iosBookCover{max-width:100%;background-size:contain;background-repeat:no-repeat;background-position:center}
+ #main .iosHome.lhHomeV675 .iosRecipeThumb{background-position:center;background-size:cover}
+ #spaceBody.lhe-root :is(.lhv-hero,.lhv-initiative-tile){min-width:0;max-width:100%}
+ #spaceBody.lhe-root .lhv-hero-art,#spaceBody.lhe-root .lhv-tile-art{min-width:0;max-width:100%;overflow:hidden}
+ #spaceBody.lhe-root .lhv-hero-art .lhv-illustration,#spaceBody.lhe-root .lhv-tile-art .lhv-illustration{display:block;width:100%;height:100%;max-width:100%;object-fit:contain;transform:none!important;transform-origin:center}
+ #spaceBody.lhe-root .lhv-hero-copy{min-width:0;overflow-wrap:anywhere}
+ #spaceBody.lhk-v644 :is(.lhk-photo,.k721-feature>.lhk-photo,.k730-recipe>.lhk-photo){max-width:100%;min-width:0;overflow:hidden}
+ #spaceBody.lhk-v644 .lhk-photo img,#lhk-drawer .lhk-photo img{width:100%;height:100%;object-fit:cover;object-position:center}
+ #spaceBody.lhk-v644 .k730-shop-row{grid-template-columns:24px minmax(0,1fr) auto 18px;min-width:0;gap:7px}
+ #spaceBody.lhk-v644 .k730-stock{white-space:normal;max-width:92px}
+ #spaceBody.lhk-v644 .k730-summary button span{overflow-wrap:anywhere}
+ #main .lhc-month-grid,#main .lhc-week-board{grid-template-columns:repeat(7,minmax(0,1fr));min-width:0}
+ #main .lhc-day-cell{min-width:0;overflow:hidden}
+ #main :is(.v540-score-ring,.lhk-progress,.lhFigmaWeekStrip,.v630-calendar-grid){max-width:100%;box-sizing:border-box}
+ #main :is(.v540-layout,.v630-dashboard-grid,.v630-course-hub-grid,.lhFigmaLayout,.lhcw-two,.lhp-overview-grid)>*{min-width:0;max-width:100%}
+ #main :is(.v560-table,.calendar){max-width:none}
+ #main :is(.v560-table-wrap,.v560-table-scroll,.calendarWrap){max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #main img:not(.lhv-illustration){max-width:100%}
+ #main :is(video,canvas,iframe,object,embed){max-width:100%}
+ #main :is(.courseHeaderBody,.lhcw-project-grid,.lhp-goal-grid,.v715-grid,.lhSettingsDetailGridV696){min-width:0;max-width:100%}
+ #main :is(.lhp-tabs,.lhk-tabs,.courseTabsV522){min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ #main :is(.lhp-tabs,.lhk-tabs,.courseTabsV522) button{flex-shrink:0}
+ #editorBack .modal,#attachmentBack .modal,#lhk-drawer .lhk-panel,#lhcw-drawer .lhcw-editor{max-width:100%;box-sizing:border-box}
+ #main :is(input[type=text],input[type=search],input[type=url],input[type=number],textarea,select),#editorBack :is(input,textarea,select){max-width:100%;min-width:0;font-size:16px}
+}
+@media(max-width:420px){
+ #main .iosHome.lhHomeV675 .iosSpaceGrid.lhApprovedSpacesV688{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #main .iosHome.lhHomeV675 .iosWeekDay .dow{font-size:9px}
+ #main .iosHome.lhHomeV675 .iosWeekDay .num{font-size:14px}
+ #spaceBody.lhe-root .lhv-hero:not(.lhv-no-art){grid-template-columns:minmax(0,1fr) minmax(72px,92px)}
+ #spaceBody.lhe-root .lhv-hero-art{width:100%;height:100px}
+ #spaceBody.lhk-v644 .k730-shop-row{grid-template-columns:24px minmax(0,1fr) 18px}
+ #spaceBody.lhk-v644 .k730-shop-row .k730-stock{grid-column:2/3;grid-row:2;justify-self:start;max-width:100%}
+ #spaceBody.lhk-v644 .k730-shop-row .k730-chevron{grid-column:3;grid-row:1}
+ #spaceBody.lhk-v644 .k725-pantry-row{grid-template-columns:4px minmax(0,1fr) minmax(86px,102px) 18px;gap:6px}
+ #spaceBody.lhk-v644 .k721-snapshots{grid-template-columns:minmax(0,1fr)}
+ #main .lhc-day-cell{padding:4px 2px}
+}

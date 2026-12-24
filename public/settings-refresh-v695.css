@@ -1,0 +1,45 @@
+/* Settings v695 — an editorial, comfortable redesign scoped to Settings only. */
+#main .lhSettingsV695{max-width:1480px;margin:0 auto;padding:10px 12px 45px;color:#34303b}
+#main .lhSettingsHeroV695{display:flex;align-items:center;justify-content:space-between;min-height:174px;margin-bottom:18px;padding:28px 35px;border-radius:24px;overflow:hidden;background:linear-gradient(112deg,#76acad 0%,#b7c5c6 55%,#ded3e0 100%);color:#fff;position:relative}
+#main .lhSettingsEyebrowV695{font-size:10px;line-height:1.5;letter-spacing:.13em;font-weight:800;color:rgba(255,255,255,.88)}
+#main .lhSettingsHeroV695 h1{font:800 36px/1.14 var(--font-body,Inter,sans-serif);letter-spacing:-.035em;margin:8px 0 9px;color:#fff}
+#main .lhSettingsHeroV695 p{font-size:14px;color:rgba(255,255,255,.96);line-height:1.5;margin:0}
+#main .lhSettingsHeroGraphicV695{display:flex;align-items:center;justify-content:center;width:140px;height:100px;flex:0 0 140px;position:relative}
+#main .lhSettingsHeroGraphicV695 span:first-child{font-size:79px;color:rgba(255,255,255,.7);line-height:1}
+#main .lhSettingsHeroGraphicV695 span:last-child{position:absolute;top:8px;right:15px;font-size:27px;color:#fff}
+#main .lhSettingsLayoutV695{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+#main .lhSettingsNavV695{display:flex;flex-direction:column;gap:21px;padding:22px 14px!important;background:#fffdfa!important;border:1px solid #eee8e9!important;border-radius:20px!important;box-shadow:0 5px 20px rgba(39,30,40,.035)!important;position:sticky;top:18px}
+#main .lhSettingsNavHeaderV695{display:grid;gap:4px;padding:0 10px 3px}
+#main .lhSettingsNavHeaderV695 strong{font-size:17px;color:#332f3b;letter-spacing:-.025em}
+#main .lhSettingsNavHeaderV695 small{font-size:11px;color:#857b87;line-height:1.4}
+#main .lhSettingsNavGroupV695{display:grid;gap:5px}
+#main .lhSettingsNavGroupTitleV695{padding:0 11px 7px;color:#998d9d;font-size:10px;font-weight:820;letter-spacing:.11em}
+#main .lhSettingsNavV695 button.lhSettingsNavItemV695{display:grid;grid-template-columns:37px minmax(0,1fr) 12px;align-items:center;gap:10px;width:100%;min-height:59px;padding:8px 10px!important;border:1px solid transparent!important;border-radius:13px!important;background:transparent!important;color:#48434e!important;text-align:left!important;cursor:pointer}
+#main .lhSettingsNavV695 button.lhSettingsNavItemV695:hover{background:#f8f4fa!important}
+#main .lhSettingsNavV695 button.lhSettingsNavItemV695.active{background:var(--lh-soft,var(--accentSoft))!important;border-color:var(--lh-line,var(--line))!important;color:var(--lh-accent,var(--accent))!important;box-shadow:none!important}
+#main .lhSettingsNavIconV695{display:grid;place-items:center;width:37px;height:37px;background:#f3f0f4;color:#796b84;border-radius:11px;font-size:22px;font-weight:600}
+#main .lhSettingsNavV695 button.active .lhSettingsNavIconV695{background:#e4d9ef;color:#72558e}
+#main .lhSettingsNavTextV695{min-width:0;display:grid;gap:3px}
+#main .lhSettingsNavTextV695 strong{font-size:13px;font-weight:770;line-height:1.25;color:inherit}
+#main .lhSettingsNavTextV695 small{font-size:10px;line-height:1.3;color:#8a818c;font-weight:450}
+#main .lhSettingsNavArrowV695{color:#9e91a4;font-size:20px;line-height:1;text-align:center}
+#main .lhSettingsContentV695{min-width:0;border-radius:20px}
+#main .lhSettingsContentHeaderV695{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:25px 27px;margin-bottom:14px;border:1px solid #ebe6eb;border-radius:20px;background:#fffdfa;box-shadow:0 4px 18px rgba(39,30,40,.025)}
+#main .lhSettingsContentEyebrowV695{font-size:10px;letter-spacing:.11em;font-weight:800;color:var(--lh-accent,var(--accent))}
+#main .lhSettingsContentHeaderV695 h2{font:800 26px/1.25 var(--font-body,Inter,sans-serif);margin:6px 0;letter-spacing:-.025em;color:#302e38}
+#main .lhSettingsContentHeaderV695 p{font-size:12px;line-height:1.5;color:#817984;margin:0}
+#main .lhSettingsContentIconV695{width:50px;height:50px;flex:0 0 50px;display:grid;place-items:center;border-radius:15px;background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent));font-size:28px}
+#main .lhSettingsContentV695 #settingsBody{min-width:0}
+#main .lhSettingsContentV695 #settingsBody>.stack{gap:14px}
+#main .lhSettingsContentV695 #settingsBody .surface.card{border:1px solid #eee7eb!important;border-radius:19px!important;padding:25px!important;background:#fffdfa!important;box-shadow:0 4px 18px rgba(39,30,40,.03)!important}
+#main .lhSettingsContentV695 #settingsBody .sectionTitle{font-size:20px!important;line-height:1.3;color:#302e38;letter-spacing:-.02em}
+#main .lhSettingsContentV695 #settingsBody .eyebrow{font-size:10px;letter-spacing:.1em;color:var(--lh-accent,var(--accent));font-weight:800}
+#main .lhSettingsContentV695 #settingsBody .small.muted{font-size:12px;line-height:1.5}
+#main .lhSettingsContentV695 #settingsBody .formgrid{gap:16px}
+#main .lhSettingsContentV695 #settingsBody .field label{font-size:12px;font-weight:720;color:#564d5c;margin-bottom:7px}
+#main .lhSettingsContentV695 #settingsBody input:not([type=checkbox]):not([type=radio]),#main .lhSettingsContentV695 #settingsBody select,#main .lhSettingsContentV695 #settingsBody textarea{border-radius:11px;min-height:42px;font-size:13px;background:#fff}
+#main .lhSettingsContentV695 #settingsBody button.btn{border-radius:11px;min-height:39px;font-size:12px}
+#main .lhSettingsContentV695 #settingsBody button:focus-visible,#main .lhSettingsNavV695 button:focus-visible{outline:3px solid var(--lh-accent,var(--accent));outline-offset:2px}
+@media(max-width:1000px){#main .lhSettingsLayoutV695{grid-template-columns:235px minmax(0,1fr);gap:13px}#main .lhSettingsNavV695{padding:17px 9px!important}#main .lhSettingsContentV695 #settingsBody .surface.card{padding:20px!important}}
+@media(max-width:760px){#main .lhSettingsV695{padding:6px 4px 90px}#main .lhSettingsHeroV695{padding:23px 22px;min-height:155px}#main .lhSettingsHeroV695 h1{font-size:29px}#main .lhSettingsHeroGraphicV695{display:none}#main .lhSettingsLayoutV695{grid-template-columns:1fr}#main .lhSettingsNavV695{position:static;display:block;overflow-x:auto;padding:12px!important;white-space:nowrap}#main .lhSettingsNavHeaderV695{display:none}#main .lhSettingsNavGroupV695{display:inline-flex;gap:6px;margin-right:12px;vertical-align:top}#main .lhSettingsNavGroupTitleV695{display:none}#main .lhSettingsNavV695 button.lhSettingsNavItemV695{display:flex;gap:6px;min-height:42px;width:auto;min-width:max-content;padding:8px 11px!important}#main .lhSettingsNavIconV695{width:29px;height:29px;font-size:17px;border-radius:9px}#main .lhSettingsNavTextV695 strong{font-size:12px}#main .lhSettingsNavTextV695 small,#main .lhSettingsNavArrowV695{display:none}#main .lhSettingsContentHeaderV695{padding:20px}#main .lhSettingsContentHeaderV695 h2{font-size:23px}}
+@media(prefers-reduced-motion:reduce){#main .lhSettingsV695 *{scroll-behavior:auto!important;transition:none!important}}

@@ -1,0 +1,56 @@
+/* v757: responsive Home, theme-linked School selections, working header. */
+#spaceBody.v630-school .schoolHubNav button.active,
+#spaceBody.v630-course-theme .courseTabsV522 button.active,
+#spaceBody.schoolDesignV530 .courseTabsV522 button.active,
+#spaceBody.schoolDesignV530 .schoolCourseHeader~.tabs button.active,
+#spaceBody.schoolDesignV530 .tabs:has([data-school-tab]) button.active{
+ background:var(--v630-accent,var(--accent))!important;
+ border-color:var(--v630-accent,var(--accent))!important;
+ color:var(--v630-accent-on,#fff)!important;
+ -webkit-text-fill-color:var(--v630-accent-on,#fff)!important;
+}
+#spaceBody.schoolDesignV530 .courseTabsV522 button.active *,
+#spaceBody.schoolDesignV530 .tabs:has([data-school-tab]) button.active *{
+ color:inherit!important;-webkit-text-fill-color:inherit!important;
+}
+#main .iosHome.lhHomeV675 .iosHomeTop.lh757-custom-hero{
+ max-height:none!important;overflow:visible!important;
+}
+#main .iosHome.lhHomeV675 .iosHomeTop.lh757-custom-hero :is(.iosHomeTitle,.iosHomeGreeting,.sub,.lhApprovedHeroDateV688){
+ color:var(--lh757-hero-text,#fff)!important;
+}
+#lh755-header-root{z-index:2147483000;touch-action:auto}
+#main .iosHome.lhHomeV675{container-name:lh-home;container-type:inline-size}
+#main .iosHome.lhHomeV675 .iosHomeRight{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-content:start!important;
+}
+#main .iosHome.lhHomeV675 .iosHomeRight .iosCard{position:static!important;min-width:0!important}
+#main .iosHome.lhHomeV675 .iosHomeMonthGrid{
+ display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;
+ width:100%;min-width:0;overflow:visible!important;
+}
+#main .iosHome.lhHomeV675 .iosHomeMonthGrid :is(.iosMonthCell,.iosWeekLabel){
+ min-width:0!important;max-width:100%;padding:3px!important;
+}
+#main .iosHome.lhHomeV675 .iosQuickRail button{min-width:0!important;white-space:normal!important;overflow-wrap:anywhere;min-height:44px!important}
+#main .iosHome.lhHomeV675 .iosHomeLeft:has(>.uc-home-block){
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important;
+}
+#main .iosHome.lhHomeV675 .uc-home-block[data-uc-layout-card="calendar"]{min-width:0}
+@container lh-home (max-width: 900px){
+ #main .iosHome.lhHomeV675 .iosHomeGrid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ #main .iosHome.lhHomeV675 .iosHomeRight{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
+ #main .iosHome.lhHomeV675 .iosHomeLeft:has(>.uc-home-block){grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))!important}
+ #main .iosHome.lhHomeV675 .uc-home-block[data-uc-layout-card="spaces"],
+ #main .iosHome.lhHomeV675 .uc-home-block[data-uc-layout-card="calendar"]{grid-column:1/-1}
+ #main .iosHome.lhHomeV675 .iosHomeTopActions{position:relative!important;inset:auto!important;flex-wrap:wrap;justify-content:flex-end;margin-bottom:12px}
+ #main .iosHome.lhHomeV675 .iosHomeTop{padding:18px!important;max-height:none!important}
+ #main .iosHome.lhHomeV675 .iosSpaceGrid.lhHomeFeatureGridV693{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr))!important}
+}
+@container lh-home (max-width: 550px){
+ #main .iosHome.lhHomeV675 .iosHomeRight,
+ #main .iosHome.lhHomeV675 .iosHomeLeft:has(>.uc-home-block){grid-template-columns:minmax(0,1fr)!important}
+ #main .iosHome.lhHomeV675 .iosQuickRail{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #main .iosHome.lhHomeV675 .iosHomeTopActions{gap:6px!important;justify-content:flex-start}
+ #main .iosHome.lhHomeV675 #iosCustomizeHome{min-width:0!important}
+}

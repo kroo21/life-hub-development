@@ -1,0 +1,29 @@
+
+/* Direct record editing; explicit opt-in, never affects assignment details or settings. */
+#editorBack.v718-direct.show{align-items:center!important;justify-content:center!important;padding:20px!important}
+#editorBack.v718-direct>.modal{width:min(936px,100%)!important;max-height:calc(100dvh - 40px)!important;height:auto!important;border-radius:24px!important;border:1px solid #eae4ed!important;background:#fffdfc!important;color:#322d39!important;display:flex;flex-direction:column;padding:0!important;overflow:hidden!important}
+#editorBack.v718-direct>.modal>.row.between{padding:14px 24px 0;border:0;flex-shrink:0}
+#editorBack.v718-direct #editorForm{display:flex;flex-direction:column;min-height:0;flex:1}
+#editorBack.v718-direct :is(.lhp-universal-scroll,.lhh-editor-scroll){overflow:auto;min-height:0;padding:0 24px 18px}
+#editorBack.v718-direct #editorFields{display:flex!important;flex-direction:column;gap:14px;margin:0!important;min-width:0}
+#editorBack.v718-direct .v718-title-placeholder{display:none}
+#editorBack.v718-direct .v718-title-field{border-left:4px solid var(--v718-accent);padding:0 0 0 12px;margin:0}
+#editorBack.v718-direct .v718-title-field label{display:none}
+#editorBack.v718-direct .v718-title-field input{font:750 26px/1.25 Inter,system-ui,sans-serif!important;background:transparent!important;border:0!important;padding:8px 0!important;color:#322d39!important;width:100%}
+.v718-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;border-bottom:1px solid #eae4ed;padding:0 0 16px}
+.v718-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.v718-col{display:grid;gap:14px;min-width:0;align-content:start}
+#editorBack.v718-direct .v718-card{border:1px solid #eae4ed;border-radius:16px;background:#fffdfc;padding:17px 18px;min-width:0;display:grid;gap:10px}
+#editorBack.v718-direct .v718-card h3{font:750 17px/1.3 Inter,system-ui,sans-serif;margin:0 0 3px;color:#322d39}
+#editorBack.v718-direct .v718-card .field{min-width:0;margin:0;border-bottom:1px solid #eae4ed;padding:4px 0 8px}
+#editorBack.v718-direct :is(.v718-card,.v718-tiles) .field label{font:500 11px Inter,system-ui,sans-serif;color:#81788a}
+#editorBack.v718-direct :is(.v718-card,.v718-tiles) .field :is(input:not([type=checkbox]),select){width:100%;min-width:0;background:transparent!important;border:0!important;border-radius:6px;padding:7px 0;font:500 14px Inter,system-ui,sans-serif;color:#322d39}
+#editorBack.v718-direct .v718-card textarea{width:100%;min-height:90px;background:#f7f5f2;border:1px solid #eae4ed;border-radius:9px;padding:12px;font:13px/1.5 Inter,system-ui,sans-serif;color:#322d39;resize:vertical}
+#editorBack.v718-direct .v718-tiles>.field{min-width:0;background:#f4f0ec;border-radius:12px;padding:12px 14px;margin:0;min-height:74px}
+#editorBack.v718-direct .v718-tiles>.field :is(input,select){font-weight:650;font-size:15px}
+#editorBack.v718-direct :is(.lhp-universal-footer,.lhh-editor-footer){padding:12px 24px 18px;border-top:1px solid #eae4ed;background:#fffdfc;flex-shrink:0}
+#editorBack.v718-direct button.btn.primary{background:var(--v718-accent)!important;color:white!important;border:0!important}
+#editorBack.v718-direct :is(input,textarea,select):focus-visible{outline:2px solid var(--v718-accent);outline-offset:2px}
+#editorBack.v718-direct .v718-attachments .editorAttachmentBox{border:1px solid #eae4ed;border-radius:16px;background:#fffdfc}
+#editorBack.v718-direct .editorReminderBox{background:transparent;border:0;padding:0}
+@media(max-width:700px){#editorBack.v718-direct.show{padding:8px!important}#editorBack.v718-direct>.modal{max-height:calc(100dvh - 16px)!important;border-radius:18px!important}.v718-grid{grid-template-columns:1fr}.v718-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}#editorBack.v718-direct .v718-title-field input{font-size:21px!important}}

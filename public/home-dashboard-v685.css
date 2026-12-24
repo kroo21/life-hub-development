@@ -1,0 +1,137 @@
+/* Life Hub dashboard v685 — below-header redesign.
+   No card background colors or user cover images are overridden. */
+#main .iosHome.lhHomeV675{
+  --lh-panel-radius:23px;
+  gap:19px!important;
+  max-width:var(--ios-home-width,1480px);
+}
+#main .iosHome.lhHomeV675 .iosHomeGrid{
+  grid-template-columns:minmax(0,1.72fr) minmax(318px,.94fr);
+  column-gap:18px!important;
+  align-items:start;
+}
+#main .iosHome.lhHomeV675 .iosHomeGrid.lhHomeNoCalendar{grid-template-columns:minmax(0,1fr)}
+#main .iosHome.lhHomeV675 .iosHomeLeft{gap:18px!important;min-width:0}
+#main .iosHome.lhHomeV675 .iosHomeRight{min-width:0}
+#main .iosHome.lhHomeV675 .iosCard{
+  border-radius:var(--lh-panel-radius)!important;
+  border:1px solid #e8e2e7!important;
+  padding:23px 24px!important;
+  box-shadow:0 9px 28px rgba(62,50,70,.063)!important;
+  transition:transform .17s ease,box-shadow .17s ease;
+}
+#main .iosHome.lhHomeV675 .iosCard:hover{box-shadow:0 13px 35px rgba(62,50,70,.09)!important}
+#main .iosHome.lhHomeV675 .iosCardHeader{margin-bottom:18px!important}
+#main .iosHome.lhHomeV675 .iosCardTitle h2{
+  font-size:21px!important;font-weight:790!important;letter-spacing:-.035em;
+}
+#main .iosHome.lhHomeV675 .iosCardTitle p{font-size:12px!important;margin-top:5px;line-height:1.45}
+#main .iosHome.lhHomeV675 .iosSpaceGrid{gap:14px!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile{
+  border-radius:19px!important;min-height:204px;
+  overflow:hidden;box-shadow:0 7px 18px rgba(52,43,60,.08);
+  transition:transform .17s ease,box-shadow .17s ease;
+}
+#main .iosHome.lhHomeV675 .iosSpaceTile:hover{
+  transform:translateY(-3px);box-shadow:0 13px 23px rgba(52,43,60,.14);
+}
+#main .iosHome.lhHomeV675 .iosSpaceCover{height:103px}
+#main .iosHome.lhHomeV675 .iosSpaceBody{min-height:97px;padding:17px 14px 13px}
+#main .iosHome.lhHomeV675 .iosSpaceBody strong{font-size:15px!important;line-height:1.25}
+#main .iosHome.lhHomeV675 .iosSpaceBody span{font-size:11px!important;line-height:1.4}
+#main .iosHome.lhHomeV675 .iosSpaceIcon{
+  top:84px;left:14px;width:35px;height:35px;border-radius:11px;
+  box-shadow:0 4px 9px rgba(33,28,37,.08);
+}
+#main .iosHome.lhHomeV675 .iosUpcomingRow{
+  min-height:72px;padding:13px 2px!important;
+  gap:14px;border-bottom:1px solid #eee8ed!important;
+}
+#main .iosHome.lhHomeV675 .iosUpcomingRow:last-child{border-bottom:0!important}
+#main .iosHome.lhHomeV675 .iosUpcomingRow .title{font-size:13.5px!important;line-height:1.45}
+#main .iosHome.lhHomeV675 .iosDateBadge{
+  width:49px;height:51px;border-radius:13px;background:#f2ecf6!important;
+}
+#main .iosHome.lhHomeV675 .iosDuePill{border-radius:99px;padding:6px 10px}
+#main .iosHome.lhHomeV675 .iosBottomGrid{gap:14px!important}
+#main .iosHome.lhHomeV675 .iosMiniCard{min-height:246px}
+#main .iosHome.lhHomeV675 .iosQuickRail button{min-height:42px;border-radius:12px}
+#main .iosHome.lhHomeV675 .iosWeekDay{border-radius:13px}
+#main .iosHome.lhHomeV675 .iosHomeRight .iosCard{position:sticky;top:16px}
+#main .iosHome.lhHomeV675 .iosMonthGrid{border-radius:17px;overflow:hidden}
+#main .iosHome.lhHomeV675 .iosSelectedHeader{
+  margin-top:19px!important;padding-top:14px;border-top:1px solid #eee8ed;
+}
+#main .iosHome.lhHomeV675 :is(button,a):focus-visible{
+  outline:3px solid var(--lh-accent,var(--accent));outline-offset:3px;
+}
+/* Live daily overview: all three metrics lead to existing app routes. */
+#main .iosHome.lhHomeV675 .lhOverviewV685{
+  display:grid;grid-template-columns:minmax(190px,1.35fr) repeat(3,minmax(0,1fr));
+  gap:10px;align-items:stretch;
+  background:#fffdfb;border:1px solid #e8e2e7;border-radius:22px;
+  padding:10px;box-shadow:0 6px 25px rgba(52,41,58,.052);
+}
+#main .iosHome.lhHomeV675 .lhOverviewIntro{
+  display:flex;flex-direction:column;justify-content:center;gap:7px;padding:12px 15px;
+}
+#main .iosHome.lhHomeV675 .lhOverviewEyebrow{
+  font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--lh-accent,var(--accent));
+}
+#main .iosHome.lhHomeV675 .lhOverviewIntro strong{
+  font-size:16px;line-height:1.25;letter-spacing:-.02em;color:#38323e;
+}
+#main .iosHome.lhHomeV675 .lhOverviewMetric{
+  min-width:0;display:flex;align-items:center;gap:11px;text-align:left;
+  border:1px solid transparent;border-radius:15px;background:#f7f3f9;
+  padding:12px 12px;font:inherit;color:#39333f;cursor:pointer;
+  transition:background .17s ease,transform .17s ease;
+}
+#main .iosHome.lhHomeV675 .lhOverviewMetric:nth-of-type(2){background:#eff6f3}
+#main .iosHome.lhHomeV675 .lhOverviewMetric:nth-of-type(3){background:#f8f3ee}
+#main .iosHome.lhHomeV675 .lhOverviewMetric:hover{transform:translateY(-2px);background:var(--lh-soft,var(--accentSoft))}
+#main .iosHome.lhHomeV675 .lhOverviewMetricIcon{
+  display:grid;place-items:center;flex:none;
+  width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.8);
+  font-size:18px;font-weight:700;color:var(--lh-accent,var(--accent));
+}
+#main .iosHome.lhHomeV675 .lhOverviewMetric > span:nth-child(2){
+  display:flex;flex-direction:column;gap:3px;min-width:0;
+}
+#main .iosHome.lhHomeV675 .lhOverviewMetric strong{
+  font-size:23px;line-height:1;font-weight:800;font-variant-numeric:tabular-nums;
+}
+#main .iosHome.lhHomeV675 .lhOverviewMetric small{
+  color:#766d7a;font-size:10.5px;line-height:1.3;
+}
+#main .iosHome.lhHomeV675 .lhOverviewArrow{
+  margin-left:auto;align-self:flex-start;font-size:14px;color:var(--lh-accent,var(--accent));
+}
+@media(max-width:1120px){
+  #main .iosHome.lhHomeV675 .lhOverviewV685{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #main .iosHome.lhHomeV675 .lhOverviewIntro{grid-column:1/-1;padding:7px 10px 2px}
+  #main .iosHome.lhHomeV675 .iosHomeGrid{grid-template-columns:minmax(0,1.45fr) minmax(280px,.9fr)}
+}
+@media(max-width:820px){
+  #main .iosHome.lhHomeV675 .iosHomeGrid{grid-template-columns:1fr}
+  #main .iosHome.lhHomeV675 .iosHomeRight .iosCard{position:static}
+}
+@media(max-width:610px){
+  #main .iosHome.lhHomeV675{gap:13px!important}
+  #main .iosHome.lhHomeV675 .lhOverviewV685{gap:7px;padding:8px}
+  #main .iosHome.lhHomeV675 .lhOverviewMetric{padding:10px 7px;gap:5px;flex-direction:column;align-items:flex-start}
+  #main .iosHome.lhHomeV675 .lhOverviewMetricIcon{display:none}
+  #main .iosHome.lhHomeV675 .lhOverviewArrow{display:none}
+  #main .iosHome.lhHomeV675 .lhOverviewMetric strong{font-size:21px}
+  #main .iosHome.lhHomeV675 .lhOverviewMetric small{font-size:10px}
+  #main .iosHome.lhHomeV675 .iosCard{padding:18px 16px!important;border-radius:19px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceGrid{gap:9px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceTile{min-height:185px}
+  #main .iosHome.lhHomeV675 .iosSpaceCover{height:92px}
+  #main .iosHome.lhHomeV675 .iosSpaceIcon{top:74px}
+}
+@media(prefers-reduced-motion:reduce){
+ #main .iosHome.lhHomeV675 .iosSpaceTile,
+ #main .iosHome.lhHomeV675 .lhOverviewMetric,
+ #main .iosHome.lhHomeV675 .iosCard{transition:none!important}
+}

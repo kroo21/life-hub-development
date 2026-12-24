@@ -1,0 +1,7 @@
+/* Calendar uses the same outer workspace spacing as Today. */
+html body #main .lhCalV698{width:100%!important;max-width:min(1480px,var(--content-width,1480px))!important;margin:0 auto!important;padding:0 0 24px!important;border-radius:0;min-width:0;box-sizing:border-box}
+html body #main .lhCalV698 .lhc-page-heading{padding:9px 0 4px!important;margin:0 0 18px!important;gap:14px;align-items:center;flex-wrap:wrap}
+html body #main .lhCalV698 .lhc-page-heading h1{font-family:var(--font-body);font-size:calc(var(--lh-heading-size,clamp(32px,4vw,44px)) * var(--lh-text-scale,1))!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.045em;margin:0!important}
+html body #main .lhCalV698 .lhc-heading-actions{gap:8px;flex-wrap:wrap;min-width:0;max-width:100%}
+html body #main .lhCalV698 .lhc-page-grid{gap:18px}
+@media(max-width:760px){html body #main .lhCalV698 .lhc-page-heading{gap:12px;margin-bottom:14px!important}html body #main .lhCalV698 .lhc-heading-actions{justify-content:flex-start}html body #main .lhCalV698 .lhc-page-grid{gap:14px}}

@@ -1,0 +1,24 @@
+
+/* Additive recurrence controls, sharing the native editor and bulk dialog tokens. */
+.lh801-repeat{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin:12px 0;min-width:0;grid-column:1/-1}
+.lh801-repeat summary{font-size:18px;font-weight:600;cursor:pointer;min-height:44px;align-content:center}
+.lh801-rule{display:grid;gap:12px;min-width:0}
+.lh801-field{display:grid;gap:8px;min-width:0;flex:1;font-size:14px;color:var(--muted)}
+.lh801-field input,.lh801-field select{width:100%;min-width:0;min-height:44px;font:inherit;font-size:16px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:8px 0;box-shadow:none}
+.lh801-weekdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:360px}
+.lh801-weekdays button{min-width:0;padding:4px;min-height:44px}
+.lh801-weekdays button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,var(--paper));color:var(--accent)}
+.lh801-note{padding:12px;background:color-mix(in srgb,#527da8 10%,var(--paper));border-radius:8px;font-size:14px;line-height:1.5;overflow-wrap:anywhere;margin:0}
+.lh801-error{background:color-mix(in srgb,#a63a30 12%,var(--paper));color:var(--ink)}
+.lh801-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;min-width:0}
+.lh801-row>.lh801-occ{flex:1;min-width:0}
+.lh801-occ{display:flex;gap:8px;align-items:center;min-width:0;padding:8px 0}
+.lh801-occ::before{content:'';width:4px;min-height:44px;border-radius:2px;background:var(--accent);flex:none}
+.lh801-occ>div{min-width:0;flex:1;display:grid;gap:4px;overflow-wrap:anywhere}
+.lh801-occ strong{font-size:14px;line-height:20px}
+.lh801-occ small{font-size:12px;line-height:18px;color:var(--muted)}
+.lh801-list{display:grid;gap:12px}.lh801-list>.lh801-row{border-bottom:1px solid var(--line);padding-bottom:12px}
+.lh801-overlay button,.lh801-repeat button{min-height:44px;white-space:normal}
+.lh801-manager{margin:8px}
+
+#editorBack .lh801-title-source{display:none!important}#editorBack .lh801-wrapped-title{font:700 clamp(24px,3vw,32px)/1.25 var(--font-body,Inter,system-ui,sans-serif);color:var(--ed-ink,var(--ink));white-space:normal;overflow-wrap:anywhere;min-width:0;padding:12px 0}

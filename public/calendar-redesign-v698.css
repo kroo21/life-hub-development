@@ -1,0 +1,273 @@
+
+/* Life Hub Calendar v698 — responsive implementation of the approved Figma designs.
+   Entirely scoped under the calendar root. Home, Today, School and Spaces are unaffected. */
+#main .lhCalV698{
+  --lhc-ink:var(--ink,#343434);--lhc-muted:var(--muted,#666666);--lhc-line:var(--line,#e0e0e0);
+  --lhc-paper:var(--paper,#ffffff);--lhc-bg:var(--bg,#ffffff);--lhc-plum:var(--accent,#555555);
+  --lhc-plum-soft:color-mix(in srgb,var(--lhc-plum) 12%,var(--lhc-paper));--lhc-sage:#64987b;--lhc-blue:#6288ad;--lhc-rose:#bf777b;
+  --lhc-shadow:0 8px 25px rgba(48,37,58,.045);
+  color:var(--lhc-ink);background:var(--lhc-bg);
+  border-radius:22px;max-width:1550px;margin:0 auto;padding:24px clamp(12px,2.3vw,30px) 45px;
+  font-family:var(--font-body,Inter,ui-sans-serif,system-ui,sans-serif);min-width:0;
+}
+#main .lhCalV698 *,#main .lhCalV698 *::before,#main .lhCalV698 *::after{box-sizing:border-box}
+#main .lhCalV698 button{font-family:inherit;cursor:pointer}
+#main .lhCalV698 button:focus-visible,#main .lhCalV698 [tabindex]:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--lhc-plum) 64%,white);outline-offset:2px
+}
+#main .lhc-page-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:0 0 24px}
+#main .lhc-eyebrow{font-size:10px;font-weight:850;letter-spacing:.12em;color:var(--lhc-plum);display:block}
+#main .lhc-page-heading h1{font-size:clamp(30px,3vw,38px);line-height:1.12;margin:6px 0 6px;font-weight:830;letter-spacing:-.04em}
+#main .lhc-page-heading p{color:var(--lhc-muted);font-size:13px;line-height:1.5;margin:0}
+#main .lhc-heading-actions{display:flex;gap:10px;align-items:center;flex-shrink:0}
+#main .lhc-search{border:1px solid var(--lhc-line);background:#fff;border-radius:13px;min-width:220px;
+  color:var(--lhc-muted);padding:11px 15px;font-size:12px;text-align:left}
+#main .lhc-search::before{content:"⌕";font-size:18px;margin-right:10px;vertical-align:middle}
+#main .lhc-primary{border:0;border-radius:12px;background:var(--lhc-plum);color:#fff;
+  padding:12px 22px;min-height:43px;font-size:12px;font-weight:760;white-space:nowrap}
+#main .lhc-primary:hover{background:color-mix(in srgb,var(--lhc-plum) 85%,var(--lhc-ink))}
+#main .lhc-page-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,350px);gap:17px;align-items:start}
+#main .lhc-main-panel{min-width:0;background:#fff;border:1px solid var(--lhc-line);border-radius:22px;
+  padding:17px 20px 20px;box-shadow:var(--lhc-shadow)}
+#main .lhc-toolbar{display:grid;gap:12px;padding-bottom:13px}
+#main .lhc-toolbar-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#main .lhc-period{display:flex;gap:10px;align-items:center;min-width:0}
+#main .lhc-period h2{font-size:clamp(18px,1.9vw,23px);font-weight:790;letter-spacing:-.035em;
+  line-height:1.25;margin:0;white-space:nowrap}
+#main .lhc-nav{display:flex;gap:5px;align-items:center}
+#main .lhc-nav button{border:1px solid var(--lhc-line);background:#fff;border-radius:9px;
+  min-width:31px;height:34px;color:var(--lhc-plum);font-size:19px;line-height:1}
+#main .lhc-nav button.lhc-today{min-width:64px;font-size:11px;font-weight:760}
+#main .lhc-nav button:hover{background:var(--lhc-plum-soft)}
+#main .lhc-modes{display:flex;gap:3px;background:color-mix(in srgb,var(--lhc-ink) 4%,var(--lhc-paper));border-radius:12px;padding:4px;flex-shrink:0}
+#main .lhc-modes button{border:0;border-radius:9px;background:transparent;color:var(--lhc-muted);
+  padding:9px 12px;font-size:11px;font-weight:660;min-width:57px}
+#main .lhc-modes button.is-active{background:var(--lhc-plum);color:white;font-weight:780}
+#main .lhc-sources{border-top:1px solid var(--lhc-line);padding-top:12px;display:flex;align-items:center;gap:10px}
+#main .lhc-source-label{color:var(--lhc-muted);font-size:10px;white-space:nowrap}
+#main .lhc-source-list{display:flex;gap:6px;flex-wrap:wrap}
+#main .lhc-source-list button{border:1px solid var(--lhc-line);border-radius:999px;background:white;color:var(--lhc-muted);
+  padding:6px 9px;font-size:10px;font-weight:600;white-space:nowrap}
+#main .lhc-source-list button.is-active{color:var(--lhc-plum);background:var(--lhc-plum-soft);border-color:color-mix(in srgb,var(--lhc-plum) 24%,var(--lhc-line));font-weight:790}
+#main .lhc-primary-view{min-width:0}
+#main .lhc-empty{color:var(--lhc-muted);font-size:12px;line-height:1.55;padding:14px 2px;margin:0}
+#main .lhc-source-school{--lhc-source:var(--lh-accent,var(--accent));--lhc-source-bg:var(--lh-soft,var(--accentSoft))}
+#main .lhc-source-organizations{--lhc-source:#64987b;--lhc-source-bg:#e9f3ec}
+#main .lhc-source-work{--lhc-source:#6288ad;--lhc-source-bg:#eaf1f8}
+#main .lhc-source-deadline{--lhc-source:#bf777b;--lhc-source-bg:#fae9ea}
+#main .lhc-source-google{--lhc-source:#6288ad;--lhc-source-bg:#eaf1f8}
+#main .lhc-source-outlook{--lhc-source:#4c7b9f;--lhc-source-bg:#eaf2f9}
+#main .lhc-source-canvas{--lhc-source:#bd7589;--lhc-source-bg:#fae9ef}
+#main .lhc-source-life{--lhc-source:#64987b;--lhc-source-bg:#e9f3ec}
+/* Month: 42 real dates, source labels on large screens and dots on mobile. */
+#main .lhc-month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+#main .lhc-week-label{text-align:center;padding:16px 2px;color:var(--lhc-muted);
+  font-size:10px;font-weight:800;text-transform:uppercase}
+#main .lhc-day-cell{position:relative;min-width:0;min-height:105px;padding:9px 7px;
+  border:1px solid var(--lhc-line);border-radius:8px;background:white;cursor:pointer;overflow:hidden}
+#main .lhc-day-cell.is-other{background:var(--lhc-paper);opacity:.53}
+#main .lhc-day-cell.is-selected{background:var(--lhc-plum-soft);border-color:var(--lhc-plum);box-shadow:inset 0 0 0 1px var(--lhc-plum)}
+#main .lhc-day-cell.is-today .lhc-day-number{background:var(--lhc-plum);color:#fff}
+#main .lhc-day-number{display:grid;place-items:center;width:26px;height:26px;font-size:12px;font-weight:750;border-radius:50%}
+#main .lhc-month-events{margin-top:5px;display:grid;gap:3px}
+#main .lhc-event{position:relative;display:flex;min-width:0;width:100%;flex-direction:column;
+  gap:2px;padding:5px 6px 5px 8px;text-align:left;border:0;border-radius:6px;background:var(--lhc-source-bg,var(--lhc-plum-soft));
+  font-size:10px;color:var(--lhc-ink);overflow:hidden}
+#main .lhc-event::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--lhc-source,var(--lhc-plum))}
+#main .lhc-event:hover{filter:brightness(.975)}
+#main .lhc-event-title{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:720;font-size:10px}
+#main .lhc-event-time{font-size:9px;color:var(--lhc-muted)}
+#main .lhc-month-events>small{font-size:9px;color:var(--lhc-muted)}
+#main .lhc-mobile-dots{display:none;gap:4px;margin:8px 2px 0}
+#main .lhc-event-dot{display:inline-block;width:6px;height:6px;flex:0 0 6px;border-radius:50%;
+  background:var(--lhc-source,var(--lhc-plum))}
+#main .lhc-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  border-top:1px solid var(--lhc-line);margin-top:16px;padding:16px 2px;color:var(--lhc-muted);font-size:11px}
+#main .lhc-legend>span:first-child{font-weight:850;letter-spacing:.09em;font-size:10px;margin-right:10px}
+#main .lhc-legend span{display:inline-flex;align-items:center;gap:6px}
+#main .lhc-legend i,#main .lhc-source-legend i{display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--lhc-source,var(--lhc-plum))}
+/* Shared right panels */
+#main .lhc-side{display:grid;gap:14px;align-content:start}
+#main .lhc-side-card{background:white;border:1px solid var(--lhc-line);
+  border-radius:20px;padding:18px 20px;box-shadow:var(--lhc-shadow);min-width:0}
+#main .lhc-side-card h3{font-size:17px;font-weight:790;letter-spacing:-.02em;line-height:1.3;margin:0}
+#main .lhc-side-card .lhc-eyebrow{margin-bottom:13px}
+#main .lhc-selected-heading{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid var(--lhc-line)}
+#main .lhc-selected-heading h3{font-size:17px}
+#main .lhc-selected-heading p{margin:5px 0 0;color:var(--lhc-muted);font-size:11px}
+#main .lhc-date-badge{display:grid;align-content:center;justify-items:center;flex:0 0 62px;min-height:63px;
+  background:var(--lhc-plum-soft);border-radius:13px;color:var(--lhc-plum)}
+#main .lhc-date-badge small{font-size:10px;font-weight:800;letter-spacing:.05em}
+#main .lhc-date-badge strong{font-size:24px;font-weight:830;line-height:1.2;color:var(--lhc-ink)}
+#main .lhc-side-list{margin:7px 0 12px}
+#main .lhc-event-row{position:relative;display:grid;grid-template-columns:67px minmax(0,1fr) 10px;
+  align-items:start;gap:9px;padding:12px 6px 12px 12px;width:100%;text-align:left;border:0;
+  border-bottom:1px solid var(--lhc-line);background:transparent;color:var(--lhc-ink)}
+#main .lhc-event-row::before{content:"";position:absolute;left:0;top:11px;bottom:11px;width:4px;
+  background:var(--lhc-source,var(--lhc-plum));border-radius:3px}
+#main .lhc-event-row:hover{background:var(--lhc-plum-soft)}
+#main .lhc-event-row-time{font-size:10px;color:var(--lhc-muted);font-weight:650;white-space:nowrap}
+#main .lhc-event-row-copy{min-width:0;display:grid;gap:3px}
+#main .lhc-event-row-copy strong{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#main .lhc-event-row-copy small{font-size:10px;line-height:1.4;color:var(--lhc-muted);overflow-wrap:anywhere}
+#main .lhc-chevron{color:var(--lhc-muted)}
+#main .lhc-soft-action{background:var(--lhc-plum-soft);border:0;border-radius:11px;
+  width:100%;padding:12px;font-size:12px;color:var(--lhc-plum);font-weight:800}
+#main .lhc-soft-action:hover{background:color-mix(in srgb,var(--lhc-plum) 20%,var(--lhc-paper))}
+#main .lhc-card-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+#main .lhc-link{border:0;background:transparent;padding:3px 0;color:var(--lhc-plum);
+  font-size:12px;font-weight:800;text-align:left}
+#main .lhc-card-description{font-size:11px;color:var(--lhc-muted);margin:5px 0 14px}
+#main .lhc-task-row{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--lhc-line)}
+#main .lhc-task-row:last-child{border-bottom:0}
+#main .lhc-checkbox{width:19px;height:19px;flex:0 0 19px;border:1.5px solid var(--lhc-line);
+  background:white;border-radius:6px;margin-top:2px}
+#main .lhc-checkbox:hover{background:var(--lhc-plum-soft);border-color:var(--lhc-plum)}
+#main .lhc-task-title{display:grid;gap:5px;border:0;padding:0;background:none;text-align:left;min-width:0}
+#main .lhc-task-title strong{font-size:12px;font-weight:720;overflow-wrap:anywhere}
+#main .lhc-task-title small{color:var(--lhc-muted);font-size:10px}
+#main .lhc-upcoming-list{display:grid}
+#main .lhc-upcoming-row{width:100%;display:block;text-align:left;border:0;border-bottom:1px solid var(--lhc-line);
+  padding:11px 0 11px 14px;position:relative;background:transparent}
+#main .lhc-upcoming-row:last-child{border:0}
+#main .lhc-upcoming-row::before{content:"";position:absolute;top:12px;bottom:12px;left:0;width:4px;
+  border-radius:3px;background:var(--lhc-source,var(--lhc-plum))}
+#main .lhc-upcoming-row span{display:grid;gap:4px}
+#main .lhc-upcoming-row small{font-size:10px;letter-spacing:.035em;color:var(--lhc-source,var(--lhc-plum));font-weight:810}
+#main .lhc-upcoming-row strong{font-size:12px;font-weight:740}
+#main .lhc-upcoming-row em{font-size:10px;color:var(--lhc-muted);font-style:normal}
+#main .lhc-source-legend{display:flex;gap:13px;flex-wrap:wrap;margin-top:20px;font-size:11px;color:var(--lhc-muted)}
+#main .lhc-source-legend span{display:inline-flex;align-items:center;gap:7px}
+/* Day: genuine time slots, editable event and class blocks. */
+#main .lhc-day-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 3px 16px;border-bottom:1px solid var(--lhc-line)}
+#main .lhc-day-summary strong{font-size:15px;font-weight:770}
+#main .lhc-day-summary span{color:var(--lhc-muted);font-size:11px}
+#main .lhc-all-day{padding:12px 3px;border-bottom:1px solid var(--lhc-line)}
+#main .lhc-all-day>small{display:block;font-size:10px;font-weight:800;color:var(--lhc-muted);margin-bottom:5px}
+#main .lhc-all-day .lhc-event-row{max-width:100%}
+#main .lhc-day-scroll{overflow-y:auto;max-height:680px;scrollbar-color:var(--lhc-line) transparent}
+#main .lhc-hour-grid{position:relative;min-height:560px}
+#main .lhc-hour-line{position:absolute;left:0;right:0;border-top:1px solid var(--lhc-line);height:1px}
+#main .lhc-hour-line span{position:absolute;left:3px;top:-8px;color:var(--lhc-muted);
+  font-size:10px;padding:0 5px;background:white}
+#main .lhc-time-block{position:absolute;display:flex;flex-direction:column;gap:7px;padding:13px 11px 9px 16px;
+  text-align:left;background:var(--lhc-source-bg,var(--lhc-plum-soft));border:0;border-radius:12px;
+  color:var(--lhc-ink);overflow:hidden;min-width:0}
+#main .lhc-time-block::before{content:"";position:absolute;top:0;bottom:0;left:0;width:4px;background:var(--lhc-source,var(--lhc-plum))}
+#main .lhc-time-block strong{font-size:12px;line-height:1.25;overflow:hidden;text-overflow:ellipsis}
+#main .lhc-time-block span{font-size:10px;color:var(--lhc-muted);line-height:1.3;overflow:hidden;text-overflow:ellipsis}
+#main .lhc-time-block:hover{filter:brightness(.97)}
+/* Week: seven columns on desktop; compact date strip and selected day on mobile. */
+#main .lhc-week-board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:10px}
+#main .lhc-week-column{min-width:0;min-height:560px;background:white;border:1px solid var(--lhc-line);
+  border-radius:15px;overflow:hidden}
+#main .lhc-week-column.is-selected{background:var(--lhc-plum-soft);border-color:var(--lhc-plum);box-shadow:0 0 0 1px var(--lhc-plum)}
+#main .lhc-week-date{display:grid;justify-items:start;align-content:start;min-height:89px;width:100%;
+  padding:14px 11px 10px;border:0;border-bottom:1px solid var(--lhc-line);background:transparent;text-align:left}
+#main .lhc-week-date small{font-size:10px;font-weight:800;color:var(--lhc-muted);text-transform:uppercase}
+#main .lhc-week-date strong{font-size:24px;line-height:1.3;color:var(--lhc-ink)}
+#main .lhc-week-column.is-selected .lhc-week-date strong{color:var(--lhc-plum)}
+#main .lhc-week-dots{display:flex;gap:4px;min-height:7px}
+#main .lhc-week-events{padding:9px 5px;display:grid;gap:8px;align-content:start}
+#main .lhc-week-events .lhc-event{min-width:0}
+#main .lhc-week-events .lhc-event-title{font-size:10px}
+#main .lhc-week-selected{display:none}
+/* Agenda: grouped by day, a neutral timeline with narrow colored indicators. */
+#main .lhc-agenda-intro{display:grid;gap:7px;margin:13px 1px 17px}
+#main .lhc-agenda-intro strong{font-size:16px;font-weight:750}
+#main .lhc-agenda-intro small{font-size:11px;color:var(--lhc-muted)}
+#main .lhc-agenda-groups{display:grid;gap:11px;max-height:800px;overflow-y:auto;padding-right:3px}
+#main .lhc-agenda-group{display:grid;grid-template-columns:134px minmax(0,1fr);gap:9px;
+  border:1px solid var(--lhc-line);border-radius:15px;background:#fff;padding:14px}
+#main .lhc-agenda-date{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+#main .lhc-agenda-date-label{display:grid;gap:4px}
+#main .lhc-agenda-date-label strong{font-size:11px;line-height:1.4}
+#main .lhc-agenda-date-label small{color:var(--lhc-muted);font-size:10px}
+#main .lhc-agenda-list{min-width:0}
+#main .lhc-agenda-list .lhc-event-row{grid-template-columns:70px minmax(0,1fr) 10px}
+#main .lhc-view-agenda .lhc-empty{padding:22px}
+/* Existing Life Hub sidebar and mobile bottom bar remain owned by the app. */
+@media(max-width:1300px){
+  #main .lhc-page-grid{grid-template-columns:minmax(0,1fr) minmax(280px,320px)}
+  #main .lhc-toolbar-top{flex-wrap:wrap}
+  #main .lhc-modes{margin-left:auto}
+  #main .lhc-period h2{font-size:20px}
+  #main .lhc-day-cell{min-height:92px}
+}
+@media(max-width:1050px){
+  #main .lhc-page-grid{grid-template-columns:minmax(0,1fr)}
+  #main .lhc-side{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #main .lhc-side-selected{grid-row:span 2}
+  #main .lhc-page-heading{flex-wrap:wrap}
+  #main .lhc-toolbar-top{flex-wrap:wrap}
+}
+@media(max-width:760px){
+  #main .lhCalV698{margin:0 auto;border-radius:16px;padding:17px 11px 27px}
+  #main .lhc-page-heading{align-items:flex-start;gap:12px;margin-bottom:15px}
+  #main .lhc-page-heading h1{font-size:31px}
+  #main .lhc-page-heading p{font-size:12px}
+  #main .lhc-heading-actions{align-self:center}
+  #main .lhc-search{display:none}
+  #main .lhc-primary{padding:9px 13px;min-height:37px;font-size:12px}
+  #main .lhc-primary::first-letter{font-size:14px}
+  #main .lhc-main-panel{padding:12px 11px 14px;border-radius:18px}
+  #main .lhc-toolbar-top{gap:10px}
+  #main .lhc-period{width:100%;justify-content:space-between}
+  #main .lhc-period h2{font-size:18px}
+  #main .lhc-nav button{height:33px;min-width:32px}
+  #main .lhc-nav button.lhc-today{min-width:45px}
+  #main .lhc-modes{width:100%;margin:0;justify-content:space-around}
+  #main .lhc-modes button{flex:1;padding:10px 8px;min-width:0;font-size:11px}
+  #main .lhc-sources{flex-direction:column;align-items:stretch;gap:7px}
+  #main .lhc-source-label{display:none}
+  #main .lhc-source-list{display:flex;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 6px;scrollbar-width:thin}
+  #main .lhc-source-list button{padding:7px 10px}
+  #main .lhc-month-grid{gap:3px}
+  #main .lhc-week-label{padding:11px 0;font-size:10px}
+  #main .lhc-day-cell{min-height:54px;padding:7px 4px;border-radius:8px}
+  #main .lhc-day-number{width:23px;height:23px;font-size:11px}
+  #main .lhc-month-events{display:none}
+  #main .lhc-mobile-dots{display:flex}
+  #main .lhc-legend{margin-top:10px;padding:11px 1px;gap:9px;font-size:10px}
+  #main .lhc-legend>span:first-child{display:none}
+  #main .lhc-side{grid-template-columns:1fr;gap:12px}
+  #main .lhc-side-selected{grid-row:auto}
+  #main .lhc-side-card{padding:17px;border-radius:17px}
+  #main .lhc-selected-heading h3{font-size:16px}
+  #main .lhc-event-row{grid-template-columns:69px minmax(0,1fr) 9px;gap:5px}
+  #main .lhc-day-summary{flex-direction:column;align-items:flex-start;gap:4px}
+  #main .lhc-day-scroll{max-height:480px}
+  #main .lhc-hour-grid{min-height:590px}
+  #main .lhc-week-board{gap:4px;margin-top:10px}
+  #main .lhc-week-column{min-height:0;border-radius:11px}
+  #main .lhc-week-date{min-height:65px;padding:10px 2px 6px;justify-items:center}
+  #main .lhc-week-date strong{font-size:17px}
+  #main .lhc-week-date small{font-size:9px}
+  #main .lhc-week-events{display:none}
+  #main .lhc-week-selected{display:block;border:1px solid var(--lhc-line);border-radius:16px;margin-top:12px;padding:16px}
+  #main .lhc-week-selected h3{margin:0 0 4px;font-size:17px}
+  #main .lhc-week-selected>small{font-size:11px;color:var(--lhc-muted)}
+  #main .lhc-week-selected>div{margin:11px 0}
+  #main .lhc-agenda-group{grid-template-columns:75px minmax(0,1fr);gap:6px;padding:12px 9px}
+  #main .lhc-agenda-date-label{display:none}
+  #main .lhc-agenda-list .lhc-event-row{grid-template-columns:58px minmax(0,1fr) 5px;gap:4px;padding:12px 3px 12px 10px}
+  #main .lhc-agenda-groups{max-height:none}
+  #main .lhc-date-badge{min-height:55px;flex-basis:54px}
+  #main .lhc-date-badge strong{font-size:22px}
+}
+@media(max-width:410px){
+  #main .lhc-nav button.lhc-today{min-width:41px;font-size:10px}
+  #main .lhc-period h2{font-size:16px}
+  #main .lhc-source-list button{font-size:10px}
+  #main .lhc-event-row-time{font-size:9px}
+  #main .lhc-legend{gap:6px}
+  #main .lhc-day-number{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .lhCalV698 *,#main .lhCalV698 *::before,#main .lhCalV698 *::after{transition:none!important}
+}
+
+/* Apple is a named calendar source rather than an unlabeled fallback accent. */
+#main .lhc-source-apple{--lhc-source:var(--lh-accent,var(--accent));--lhc-source-bg:var(--lh-soft,var(--accentSoft))}

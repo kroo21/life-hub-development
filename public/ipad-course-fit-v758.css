@@ -1,0 +1,118 @@
+/* v758: repair the tablet shell and compact the real course overview.
+   Keep desktop visuals and saved academic data unchanged. */
+
+/* The original <=1000px breakpoint hides text-only nav labels. The later
+   iOS shell keeps a full sidebar, so it leaves blank buttons on portrait iPad.
+   Keep real labels visible and reclaim some space for the content. */
+@media (min-width:761px) and (max-width:1100px){
+  .app>.side{
+    display:block!important;width:172px!important;padding:18px 12px!important;
+    overflow-y:auto;overflow-x:hidden;
+  }
+  .app>.main{margin-left:172px!important;padding:18px 16px 80px!important;min-width:0}
+  .app>.side #desktopNav{display:grid!important;gap:5px;margin-top:18px}
+  .app>.side #desktopNav button{
+    display:flex!important;align-items:center;justify-content:flex-start!important;
+    min-height:42px;width:100%;padding:9px 10px!important;
+    text-align:left;font-size:14px!important;
+  }
+  .app>.side #desktopNav button .txt{
+    display:inline!important;visibility:visible!important;opacity:1!important;
+    font-size:inherit;color:inherit;
+  }
+  .app>.side .brand{font-size:16px!important;gap:6px}
+  .app>.side .brand:before{flex:0 0 28px;width:28px;height:28px;font-size:18px}
+  .app>.side .brand small{display:block!important;font-size:10px;margin-left:34px}
+  .app>.side .globalSearchBtn{padding:9px 8px;font-size:12px;min-height:42px}
+  .app>.side .globalSearchBtn kbd{display:none}
+  .app>.side .sideFoot{display:block!important;font-size:10px}
+  .app>#mobileNav{display:none!important}
+}
+/* Cover the old 721-760px breakpoint gap and keep touch navigation available
+   in iPad Split View as well as on phones. */
+@media (max-width:760px){
+  .app>.side{display:none!important}
+  .app>.main{margin-left:0!important;padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  .app>#mobileNav{
+    position:fixed;inset:auto 0 0;z-index:40;
+    display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));
+    height:auto;min-height:64px;gap:3px;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+    background:var(--uc-nav,var(--paper));border-top:1px solid var(--line);
+  }
+  .app>#mobileNav button{
+    min-width:0;min-height:44px;border:0;border-radius:10px;
+    background:transparent;color:var(--muted);font-size:11px;
+    display:grid;place-items:center;padding:5px 2px;
+  }
+  .app>#mobileNav button.active{
+    background:var(--accentSoft);color:var(--accent);font-weight:750;
+  }
+}
+
+/* Size the course overview using its actual content width rather than the
+   device's viewport (the sidebar consumes a sizeable part of an iPad). */
+#schoolDetail .lhFigmaSchool{container-name:lh-course-overview;container-type:inline-size;min-width:0}
+@container lh-course-overview (max-width:1100px){
+  #schoolDetail .lhFigmaSchool .lhFigmaLayout{
+    grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);
+    gap:12px;align-items:start;
+  }
+  #schoolDetail .lhFigmaMain,#schoolDetail .lhFigmaAside{
+    min-width:0;gap:12px;align-content:start;
+  }
+  #schoolDetail .lhFigmaPanel{
+    min-height:0;min-width:0;padding:14px!important;border-radius:17px!important;
+  }
+  #schoolDetail .lhFigmaPanelHeading{gap:8px;margin-bottom:12px;align-items:flex-start}
+  #schoolDetail .lhFigmaPanelHeading>div{min-width:0}
+  #schoolDetail .lhFigmaPanelHeading h3{font-size:16px;line-height:1.3}
+  #schoolDetail .lhFigmaPanelHeading p{font-size:11px;line-height:1.4;margin-top:3px}
+  #schoolDetail .lhFigmaPanelHeading>button{font-size:11px;white-space:normal;flex-shrink:0;max-width:42%}
+  #schoolDetail .lh753Essentials{container-name:lh-course-essentials;container-type:inline-size}
+  #spaceBody .lhFigmaProgress.lh753Essentials .lh753EssentialGrid{
+    grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;
+  }
+  #spaceBody .lhFigmaProgress.lh753Essentials .lh753EssentialCard{
+    min-height:0;padding:11px 9px;gap:6px;border-radius:12px;
+  }
+  #spaceBody .lh753Essentials .lh753EssentialCard>span{font-size:11px;line-height:1.35}
+  #spaceBody .lh753Essentials .lh753EssentialCard>strong{font-size:13px;line-height:1.35}
+  #spaceBody .lh753Essentials .lh753EssentialCard:first-child>strong{font-size:clamp(20px,2.6vw,27px);line-height:1.2}
+  #spaceBody .lh753Essentials .lh753EssentialCard>small{font-size:11px;line-height:1.4}
+  #spaceBody .lh753Essentials .lh753EssentialCard .lh753CardAction{
+    min-width:0;min-height:40px;padding:6px 8px;line-height:1.3;font-size:11px;overflow-wrap:anywhere;
+  }
+  #schoolDetail .wfTask{gap:8px;padding:9px 0 9px 10px;min-width:0}
+  #schoolDetail .wfTask .lhFigmaTaskTitle{min-width:0}
+  #schoolDetail .wfRadar .wfTask{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:7px;
+  }
+  #schoolDetail .wfRadar .wfDate{grid-column:1;grid-row:1;min-width:0;padding-top:2px}
+  #schoolDetail .wfRadar .wfStatus{grid-column:2;grid-row:1;margin:0;justify-self:end}
+  #schoolDetail .wfRadar .lhFigmaTaskTitle{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+  #schoolDetail .wfRadar .lhFigmaTaskTitle strong{overflow-wrap:break-word;word-break:normal}
+  #schoolDetail .wfMeta{gap:4px}
+  #schoolDetail .lhFigmaCategoryRow{margin:10px 0 12px}
+  #schoolDetail .lhFigmaCategoryText{margin-bottom:6px;gap:6px;flex-wrap:wrap}
+  #schoolDetail .lhFigmaWeightTrack{height:7px}
+  #schoolDetail .wfGrid{min-height:0;gap:12px}
+  #schoolDetail .wfGrid>section+section{padding-left:12px}
+}
+@container lh-course-overview (max-width:790px){
+  #schoolDetail .lhFigmaSchool .lhFigmaLayout{grid-template-columns:minmax(0,1fr)}
+  #schoolDetail .lhFigmaAside{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #schoolDetail .lhFigmaAside .lhFigmaBreakdown{grid-column:auto}
+}
+@container lh-course-overview (max-width:520px){
+  #schoolDetail .lhFigmaAside{grid-template-columns:minmax(0,1fr)}
+  #schoolDetail .wfGrid{grid-template-columns:1fr}
+  #schoolDetail .wfGrid>section+section{padding:12px 0 0;border-left:0;border-top:1px solid var(--line)}
+}
+@container lh-course-essentials (max-width:390px){
+  #spaceBody .lhFigmaProgress.lh753Essentials .lh753EssentialGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #spaceBody .lh753Essentials .lh753EssentialCard:last-child{grid-column:1/-1}
+}
+@container lh-course-essentials (max-width:270px){
+  #spaceBody .lhFigmaProgress.lh753Essentials .lh753EssentialGrid{grid-template-columns:minmax(0,1fr)}
+}

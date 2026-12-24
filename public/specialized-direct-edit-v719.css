@@ -1,0 +1,32 @@
+/* v719 direct-record workspaces: consistent with the Home / Calendar surfaces. */
+#lhcw-drawer.lh-v719-career .lhcw-editor{width:min(980px,calc(100vw - 36px));max-width:980px;border-radius:24px;max-height:calc(100dvh - 32px);height:auto;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);background:#fffdfc;border:1px solid #eae4ed;box-shadow:0 18px 65px rgba(38,31,48,.16)}
+#lhcw-drawer.lh-v719-career .lhcw-editor-body{overflow:auto;min-height:0;padding:12px 24px 24px;display:flex;flex-direction:column;gap:17px}
+#lhcw-drawer.lh-v719-career .lhcw-editor-form{min-height:0;display:flex;flex-direction:column}
+#lhcw-drawer.lh-v719-career .lhcw-editor-head{flex-shrink:0}
+#lhcw-drawer.lh-v719-career .lhcw-editor-foot{flex-shrink:0;background:#fffdfc}
+.lh-v719-name{display:block!important;width:100%;margin:0 0 4px!important}
+.lh-v719-name>span{display:none!important}
+.lh-v719-name input{width:100%;font-size:26px!important;font-weight:750!important;line-height:1.3!important;border:0!important;background:transparent!important;padding:8px 0!important}
+.lh-v719-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;min-width:0}
+.lh-v719-tiles>label{background:#f4f0ec;border:1px solid #eee8e2;border-radius:13px;padding:11px 13px!important;min-width:0;margin:0!important}
+.lh-v719-tiles :is(input,select){min-width:0;width:100%;background:transparent!important}
+.lh-v719-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.lh-v719-column{display:grid;gap:16px;align-content:start;min-width:0}
+.lh-v719-card{display:grid;gap:11px;background:#fffdfc;border:1px solid #eae4ed;border-radius:18px;padding:17px 18px;min-width:0}
+.lh-v719-card h3{margin:0;font-size:16px;font-weight:750;line-height:1.4}
+.lh-v719-card>label{margin:0!important;min-width:0}
+.lh-v719-card :is(input,textarea,select){max-width:100%}
+.lh-v719-card .lhcw-form-section{border:0!important;margin:0!important;padding:0!important}
+.lh-v719-card .lhcw-form-section h3{display:none}
+#lhorg-overlay.lh-v719-initiative .lhorg-drawer{width:min(900px,calc(100vw - 32px));max-width:900px;border-radius:24px;background:#fffdfc}
+#lhorg-overlay.lh-v719-initiative .lhorg-drawer-body{overflow:auto}
+#lhorg-overlay.lh-v719-initiative #lhorg-initiative-form{display:grid;gap:16px}
+#lhorg-overlay.lh-v719-initiative .lh-v719-card label{display:grid;gap:6px}
+@media(max-width:700px){
+ #lhcw-drawer.lh-v719-career .lhcw-editor{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);border-radius:17px}
+ #lhcw-drawer.lh-v719-career .lhcw-editor-body{padding:12px 15px 18px}
+ .lh-v719-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .lh-v719-columns{grid-template-columns:1fr}
+ .lh-v719-name input{font-size:21px!important}
+ #lhorg-overlay.lh-v719-initiative .lhorg-drawer{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}
+}

@@ -1,0 +1,41 @@
+/* Spaces v736: scope all appearance changes to the overview. */
+#main #lhSpacesGlassV736{--sg-edge:rgba(255,255,255,.9);--sg-glass-top:rgba(255,255,255,.78);--sg-highlight:rgba(255,255,255,.40);--sg-shadow:rgba(73,56,78,.13);--sg-tint-strength:83%;--sg-second-strength:67%;--sg-ink:var(--ink);--sg-muted:color-mix(in srgb,var(--ink) 75%,var(--paper));display:grid;gap:22px;min-width:0;width:100%;font-family:var(--font-body);container-type:inline-size}
+#main #lhSpacesGlassV736.sg-dark{--sg-edge:rgba(255,255,255,.23);--sg-glass-top:rgba(255,255,255,.18);--sg-highlight:rgba(255,255,255,.10);--sg-shadow:rgba(0,0,0,.30);--sg-tint-strength:49%;--sg-second-strength:19%;--sg-ink:var(--ink);--sg-muted:color-mix(in srgb,var(--ink) 82%,var(--paper))}
+#main #lhSpacesGlassV736 .sg-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0;padding:0;background:none;border:0;box-shadow:none;min-width:0}
+#main #lhSpacesGlassV736 .sg-head h1{font-family:var(--font-body);font-size:clamp(32px,4vw,44px);line-height:1.1;letter-spacing:-.045em;font-weight:800;color:var(--ink);margin:0 0 5px}
+#main #lhSpacesGlassV736 .sg-head p{font-size:12px;line-height:1.5;margin:0;color:var(--sg-muted)}
+#main #lhSpacesGlassV736 .sg-head .actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#main #lhSpacesGlassV736 .sg-customize{border-radius:15px;min-height:44px;padding:12px 15px;font:650 12px/1.4 var(--font-body);color:var(--accent);background:color-mix(in srgb,var(--paper) 72%,transparent);border:1px solid var(--sg-edge);box-shadow:none}
+#main #lhSpacesGlassV736 .sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;min-width:0}
+#main #lhSpacesGlassV736 .sg-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:12px;min-height:164px;min-width:0;padding:14px 16px 15px;border:1px solid var(--sg-edge);border-radius:25px;background:linear-gradient(22deg,var(--sg-highlight) 16%,transparent 34%,transparent 71%,rgba(255,255,255,.12) 88%),linear-gradient(var(--sg-angle),var(--sg-glass-top) 14%,color-mix(in srgb,var(--sg-second) var(--sg-second-strength),transparent) 41%,color-mix(in srgb,var(--sg-tint) var(--sg-tint-strength),transparent) 86%);background-color:color-mix(in srgb,var(--paper) 65%,transparent);box-shadow:inset 0 1.5px 2.5px rgba(255,255,255,.65),inset 0 -2px 5px rgba(137,123,155,.1),0 8px 19px -5px var(--sg-shadow);-webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);text-align:left;font-family:var(--font-body);color:var(--sg-ink);cursor:pointer;transition:transform .18s,box-shadow .18s;touch-action:manipulation}
+#main #lhSpacesGlassV736.sg-dark .sg-tile{box-shadow:inset 0 1.5px 2.5px rgba(255,255,255,.19),inset 0 -2px 5px rgba(0,0,0,.2),0 8px 19px -5px var(--sg-shadow)}
+#main #lhSpacesGlassV736 .sg-arrow{align-self:flex-end;font-size:18px;font-weight:600;line-height:1;color:var(--sg-muted)}
+#main #lhSpacesGlassV736 .sg-copy{display:grid;gap:4px;min-width:0}
+#main #lhSpacesGlassV736 .sg-copy strong{font-size:17px;line-height:1.23;letter-spacing:-.02em;font-weight:650;overflow-wrap:anywhere}
+#main #lhSpacesGlassV736 .sg-copy>span{font-size:11px;line-height:1.4;color:var(--sg-muted);overflow-wrap:anywhere}
+#main #lhSpacesGlassV736 .sg-photo .sg-cover{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:var(--sg-cover-fit);object-position:var(--sg-cover-position)}
+#main #lhSpacesGlassV736 .sg-photo:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 15%,rgba(15,12,19,max(.68,var(--sg-overlay))) 100%)}
+#main #lhSpacesGlassV736 .sg-photo :is(.sg-copy,.sg-copy>span,.sg-arrow){color:white;text-shadow:0 1px 3px #0007}
+#main #lhSpacesGlassV736 .sg-add{justify-self:center;min-height:44px;padding:10px 14px;border:0;background:transparent;font:650 13px/1.5 var(--font-body);color:var(--accent);cursor:pointer}
+#main #lhSpacesGlassV736 .sg-empty{font-size:13px;color:var(--sg-muted);margin:0}
+#main #lhSpacesGlassV736 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(hover:hover) and (pointer:fine){#main #lhSpacesGlassV736 .sg-tile:hover{transform:translateY(-2px);box-shadow:inset 0 1.5px 2.5px rgba(255,255,255,.65),0 12px 24px -6px var(--sg-shadow)}}
+#main #lhSpacesGlassV736 .sg-tile:active{transform:scale(.985)}
+@container(min-width:850px){#main #lhSpacesGlassV736 .sg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container(min-width:1100px){#main #lhSpacesGlassV736 .sg-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#main #lhSpacesGlassV736 .sg-tile{min-height:155px}}
+@container(max-width:580px){#main #lhSpacesGlassV736{gap:17px}#main #lhSpacesGlassV736 .sg-head h1{font-size:30px}#main #lhSpacesGlassV736 .sg-grid{gap:12px}#main #lhSpacesGlassV736 .sg-tile{min-height:138px;padding:13px;border-radius:24px}}
+@container(max-width:310px){#main #lhSpacesGlassV736 .sg-grid{grid-template-columns:1fr}}
+#main #lhSpacesGlassV736 .sg-grid.sg-list{grid-template-columns:1fr}
+#main #lhSpacesGlassV736 .sg-grid.sg-list .sg-tile{min-height:100px}
+@supports not (container-type:inline-size){@media(min-width:1050px){#main #lhSpacesGlassV736 .sg-grid:not(.sg-list){grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1400px){#main #lhSpacesGlassV736 .sg-grid:not(.sg-list){grid-template-columns:repeat(4,minmax(0,1fr))}}}
+@media(min-width:761px) and (max-width:900px) and (orientation:portrait){body:has(#lhSpacesGlassV736) .side{display:none!important}body:has(#lhSpacesGlassV736) .main{margin-left:0!important;padding:28px 30px 100px!important}body:has(#lhSpacesGlassV736) #mobileNav{display:grid!important;position:fixed;left:16px;right:16px;bottom:calc(10px + env(safe-area-inset-bottom));height:64px;padding:7px;grid-template-columns:repeat(6,minmax(0,1fr));z-index:40;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--paper) 86%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}}
+@media(max-width:760px){#main #lhSpacesGlassV736 .sg-head .actions{gap:4px}#main #lhSpacesGlassV736 .sg-customize{padding:9px 10px;font-size:11px}#main #lhSpacesGlassV736 .sg-head p{max-width:220px}#main #lhSpacesGlassV736 .sg-copy strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){#main #lhSpacesGlassV736 .sg-tile{transition:none!important;transform:none!important}}
+
+/* v766: independent Space cover control, without interfering with opening cards. */
+#main #lhSpacesGlassV736 .sg-tile-wrap{position:relative;min-width:0;display:flex;align-items:stretch}
+#main #lhSpacesGlassV736 .sg-tile-wrap>.sg-tile{width:100%;height:100%;min-height:164px}
+#main #lhSpacesGlassV736 .sg-change-cover{position:absolute;z-index:4;top:11px;left:12px;display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:6px 11px;border-radius:11px;border:1px solid rgba(255,255,255,.75);background:rgba(255,255,255,.86);backdrop-filter:blur(9px);color:#242424;font:700 11px/1.2 var(--font-body);box-shadow:0 2px 9px rgba(0,0,0,.08);cursor:pointer}
+#main #lhSpacesGlassV736 .sg-change-cover:hover,#main #lhSpacesGlassV736 .sg-change-cover:focus-visible{background:#fff;outline:2px solid var(--accent);outline-offset:1px}
+@container (max-width:580px){#main #lhSpacesGlassV736 .sg-tile-wrap>.sg-tile{min-height:138px}}
+#main #lhSpacesGlassV736 .sg-grid.sg-list .sg-tile-wrap>.sg-tile{min-height:100px}

@@ -1,0 +1,88 @@
+/* v755 — Consistent white Home Space card labels and modern header editor. */
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass .lhHomeFeatureContentV693,
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass.lhHomeFeatureLightV693 .lhHomeFeatureContentV693,
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass.lh754-glass-dark .lhHomeFeatureContentV693 {
+  color:#fff!important;
+  background:linear-gradient(180deg,rgba(20,25,32,.23) 0%,rgba(18,24,31,.63) 100%)!important;
+  border-top:1px solid rgba(255,255,255,.24)!important;
+  text-shadow:0 1px 4px rgba(0,0,0,.52)!important;
+}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass .lhHomeFeatureContentV693 :is(strong,span,b,small),
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass .lhHomeFeatureContentV693 .lhHomeFeatureMetaV693 {
+  color:#fff!important;
+}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass .lhHomeFeatureContentV693 > span:not(.lhHomeFeatureOpenV693) {
+  color:rgba(255,255,255,.96)!important;
+}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lhHomeFeatureSpaceV693.lh754-liquid-glass .lhHomeFeatureContentV693 a {
+  color:#fff!important;
+}
+#main details.lhh-classic,#main .v630-legacy-back,#main [data-v630-legacy]{display:none!important}
+#main .iosHome.lhHomeV675 .iosHomeTopActions .lh755-home-button{
+  background:rgba(255,255,255,.94)!important;color:var(--lh-accent,var(--accent))!important;
+  border:1px solid rgba(104,77,130,.18)!important;
+  border-radius:11px!important;font-size:12px!important;font-weight:750!important;
+}
+#main .iosHome.lhHomeV675 .iosHomeTopActions .lh755-home-button:focus-visible{
+  outline:3px solid var(--ios-home-accent,var(--lh-accent,var(--accent)));outline-offset:3px;
+}
+.lh755-overlay{
+  position:fixed;inset:0;z-index:1200;display:grid;place-items:center;
+  background:rgba(22,18,30,.44);padding:16px;
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+}
+.lh755-modal{
+  width:min(670px,100%);max-height:min(91dvh,860px);display:flex;flex-direction:column;min-height:0;
+  background:#fffdfb;border:1px solid #eee8ec;border-radius:26px;
+  color:#332c3a;box-shadow:0 28px 85px rgba(28,25,35,.24);
+  font:14px/1.5 Inter,system-ui,sans-serif;overflow:hidden;
+}
+.lh755-modal *{box-sizing:border-box}
+.lh755-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 26px 15px;border-bottom:1px solid #eee8ef}
+.lh755-eyebrow{color:var(--lh-accent,var(--accent));font-size:11px;font-weight:800;letter-spacing:.12em;margin:0 0 4px}
+.lh755-top h2{font-size:26px;line-height:1.15;margin:0 0 7px;font-weight:780}
+.lh755-top p:not(.lh755-eyebrow){font-size:12px;color:#776d80;margin:0}
+.lh755-close{width:36px;height:36px;flex:none;border:0;border-radius:10px;background:#f1edf3;color:var(--lh-ink,var(--ink));font-size:23px}
+.lh755-scroll{min-height:0;overflow-y:auto;padding:20px 26px}
+.lh755-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.lh755-fields label{display:grid;gap:7px;font-size:12px;font-weight:750;color:#51475c;min-width:0}
+.lh755-fields .lh755-wide{grid-column:1/-1}
+.lh755-fields label[hidden]{display:none!important}
+.lh755-fields :is(input,select){
+  width:100%;min-width:0;min-height:42px;border:1px solid #e5dce8;border-radius:11px;
+  padding:8px 11px;background:#faf8fb;color:#352e3d;font:inherit;
+}
+.lh755-fields input[type=color]{padding:4px;cursor:pointer}
+.lh755-fields input[type=file]{font-size:12px}
+.lh755-preview{
+  position:relative;min-height:180px;display:flex;flex-direction:column;justify-content:center;
+  gap:7px;margin-top:18px;padding:25px;border-radius:18px;
+  border:1px solid rgba(170,154,180,.2);overflow:hidden;
+}
+.lh755-preview strong{font-size:clamp(26px,4vw,35px);line-height:1.1}
+.lh755-preview span{font-size:14px}
+.lh755-note{font-size:11px;line-height:1.5;color:#746a7a;margin:13px 0 0}
+.lh755-error{background:#fff0f0;color:#9f3737;padding:9px 11px;border-radius:10px;font-size:12px;margin:10px 0 0}
+.lh755-error[hidden]{display:none}
+.lh755-actions{display:flex;gap:9px;justify-content:flex-end;padding:15px 26px;border-top:1px solid #eee8ef}
+.lh755-actions button,.lh755-settings-header button{
+  padding:10px 18px;border:1px solid #e5dce8;border-radius:11px;background:#faf7fa;color:#3c3443;font-weight:700;
+}
+.lh755-actions .lh755-primary,.lh755-settings-header button{background:var(--lh-accent,var(--accent));color:#fff;border-color:var(--lh-accent,var(--accent))}
+.lh755-actions button:disabled{opacity:.6;cursor:wait}
+.lh755-modal :is(button,input,select):focus-visible{outline:2px solid var(--lh-accent,var(--accent));outline-offset:2px}
+.lh755-settings-header{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:15px 18px;border:1px solid #e6dfe9;border-radius:17px;background:#fffdfb;
+  margin:0 0 14px;
+}
+.lh755-settings-header h3{font-size:15px;margin:0 0 4px}
+.lh755-settings-header p{font-size:12px;color:#746e79;margin:0}
+@media(max-width:620px){
+  .lh755-overlay{padding:8px}
+  .lh755-modal{max-height:calc(100dvh - 16px);border-radius:19px}
+  .lh755-fields{grid-template-columns:1fr}
+  .lh755-top,.lh755-scroll,.lh755-actions{padding-left:18px;padding-right:18px}
+  .lh755-top h2{font-size:22px}
+  .lh755-settings-header{align-items:stretch;flex-direction:column}
+}

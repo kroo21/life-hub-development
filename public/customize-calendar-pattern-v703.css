@@ -1,0 +1,531 @@
+/* Life Hub v703 — Calendar Customize is the visual reference for every Customize panel.
+   No preference keys, save callbacks, imports, themes, or page layouts are replaced. */
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance){
+  --lh703-lavender:var(--lh-accent,var(--accent));
+  --lh703-paper:#fffdfd;
+  --lh703-canvas:#faf8fc;
+  --lh703-border:#ebe5ef;
+  --lh703-muted:#81788a;
+  --lh703-text:#342f3d;
+  --lh703-card-radius:18px;
+  font-family:var(--font-body,Inter,ui-sans-serif,system-ui,sans-serif);
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawer,.v630-dialog,.lhc-custom-panel,.lhv-drawer,.lhcw-editor){
+  width:min(600px,100vw);
+  max-width:100vw;
+  background:var(--lh703-paper);
+  border:0;
+  border-radius:0;
+}
+/* Calendar screenshot reference: white header, lavender eyebrow, strong title, short help text. */
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerHeader,.v630-dialog-heading,.lhc-custom-head,.lhv-drawer-head,.lhcw-editor-head){
+  padding:27px 27px 20px;
+  background:var(--lh703-paper)!important;
+  border-bottom:1px solid var(--lh703-border);
+  gap:16px;
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerEyebrow,.v630-dialog-heading small,.lhc-custom-eyebrow,.lhv-drawer-head small,.lhcw-editor-head small){
+  display:block;
+  color:var(--lh703-lavender);
+  font-size:11px;
+  font-weight:850;
+  letter-spacing:.055em;
+  text-transform:uppercase;
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerHeader h2,.v630-dialog-heading h2,.lhc-custom-head h2,.lhv-drawer-head h2,.lhcw-editor-head h2){
+  font-size:26px;
+  font-weight:850;
+  line-height:1.18;
+  letter-spacing:-.038em;
+  margin:6px 0 8px;
+  color:var(--lh703-text);
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerHeader p,.v630-dialog-heading p,.lhc-custom-head p){
+  margin:0;
+  font-size:12px;
+  line-height:1.65;
+  color:var(--lh703-muted);
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerClose,.v630-dialog-close,.lhc-custom-close,.lhv-drawer-head [data-lhv-close],.lhcw-editor-head [data-cw-settings-close]){
+  width:45px;
+  height:45px;
+  min-width:45px;
+  min-height:45px;
+  flex-basis:45px;
+  background:#f7f4f9;
+  color:var(--lh-accent,var(--accent));
+  border:0;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+}
+/* One scrollable pale surface; settings are grouped in explicit white cards. */
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerScroll,.v630-dialog-content,.lhc-custom-body,.lhv-drawer-content,.lhcw-editor-body){
+  background:var(--lh703-canvas);
+  padding:24px 27px 31px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  min-height:0;
+  flex:1 1 auto;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection,
+:is(#v630-school-dialog,#v632-course-dialog,#v632-course-manager) .v703-setting-card,
+#lhc-customize-overlay .lhc-custom-section,
+#lhv-appearance-overlay .lhv-custom-section,
+#lhcw-appearance .lhcw-form-section{
+  display:block;
+  width:100%;
+  min-width:0;
+  margin:0 0 18px;
+  padding:20px 20px 19px;
+  border:1px solid var(--lh703-border);
+  border-radius:var(--lh703-card-radius);
+  background:#fff;
+  box-shadow:none;
+}
+#lhv-appearance-overlay .lhv-custom-section,
+#lhc-customize-overlay .lhc-custom-section{
+  min-inline-size:0;
+}
+#lhv-appearance-overlay .lhv-custom-section legend,
+#lhc-customize-overlay .lhc-custom-section legend{
+  padding:0 7px;
+  color:var(--lh703-text);
+  font-size:16px;
+  font-weight:850;
+  letter-spacing:-.02em;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection>h3,
+:is(#v630-school-dialog,#v632-course-dialog,#v632-course-manager) .v703-setting-card>h3,
+#lhcw-appearance .lhcw-form-section>h3{
+  color:var(--lh703-text);
+  font-size:16px;
+  font-weight:850;
+  line-height:1.35;
+  margin:0 0 11px;
+  padding:0;
+  border:0;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection>p,
+:is(#v630-school-dialog,#v632-course-dialog,#v632-course-manager) .v703-setting-card>p,
+#lhcw-appearance .lhcw-form-section>p,
+#lhc-customize-overlay .lhc-custom-section>p{
+  font-size:12px;
+  line-height:1.65;
+  color:var(--lh703-muted);
+  margin:0 0 15px;
+}
+/* School: each existing setting now sits inside the same cards as Calendar sections. */
+#v630-school-dialog .v703-setting-card .v630-setting{
+  border:1px solid var(--lh703-border);
+  background:#fff;
+  border-radius:12px;
+  padding:13px;
+  margin:10px 0;
+}
+#v630-school-dialog .v703-setting-card .v630-setting>span{
+  color:#554b5e;
+  font-size:12px;
+  font-weight:750;
+  margin-bottom:10px;
+}
+#v630-school-dialog .v630-swatches{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#v630-school-dialog .v630-swatches button{
+  width:32px;height:32px;flex:0 0 32px;border-radius:9px;
+  border:2px solid white;
+}
+#v630-school-dialog .v630-swatches .v630-custom-color{
+  display:flex;align-items:center;gap:7px;
+  border:1px solid var(--lh703-border);
+  border-radius:10px;background:#fff;
+  padding:5px 8px;margin:0;
+}
+#v630-school-dialog .v630-hex-field{width:96px;min-height:33px}
+#v630-school-dialog .v703-field-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+#v630-school-dialog .v703-field-grid>label{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:8px;
+  color:#62596d;font-size:12px;font-weight:730;
+  padding:0;
+}
+#v630-school-dialog .v703-field-grid select{width:100%;min-width:0;background:#fff}
+#v630-school-dialog .v630-order-row{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  padding:12px 10px;
+  margin:7px 0;
+  background:#fff;
+}
+#v630-school-dialog .v630-order-row label{min-width:0;flex:1}
+#v630-school-dialog .v630-order-row label span{overflow-wrap:anywhere}
+#v630-school-dialog .v632-manage-list button,
+#v630-school-dialog .v630-course-settings{
+  display:block;
+  width:100%;
+  text-align:left;
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  padding:12px;
+  margin:7px 0;
+  color:var(--lh-accent,var(--accent));
+  background:#fff;
+}
+/* School secondary course-card customization shares the neutral field treatment. */
+:is(#v632-course-dialog,#v632-course-manager) .v630-dialog-content h3{
+  font-size:15px;
+  border:0;
+  padding:0;
+}
+:is(#v632-course-dialog,#v632-course-manager) .v630-dialog-content>label{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  padding:11px;
+  margin:8px 0;
+}
+/* Organization artwork stays colorful; the controls and groups match Calendar. */
+#lhv-appearance-overlay .lhv-drawer-preview{
+  margin:5px 0 7px;
+  border:1px solid var(--lh703-border);
+  border-radius:13px;
+}
+#lhv-appearance-overlay .lhv-custom-section .lhv-label{
+  font-size:11px;
+  color:var(--lh703-muted);
+  letter-spacing:.05em;
+  margin:2px 0 11px;
+}
+#lhv-appearance-overlay .lhv-segment{
+  border-radius:12px;
+  background:#f4f0f7;
+  padding:5px;
+  margin:8px 0 0;
+}
+#lhv-appearance-overlay .lhv-segment button{border-radius:10px;min-height:41px;font-weight:700}
+#lhv-appearance-overlay .lhv-segment button.selected{background:var(--lh703-lavender);color:#fff}
+#lhv-appearance-overlay .lhv-art-gallery{gap:9px;margin:12px 0}
+#lhv-appearance-overlay .lhv-art-choice{
+  border:1px solid var(--lh703-border);
+  border-radius:12px;
+  min-height:103px;
+}
+#lhv-appearance-overlay .lhv-art-choice.selected{border:2px solid var(--lh703-lavender)}
+#lhv-appearance-overlay .lhv-upload-row{
+  padding:12px;
+  margin:14px 0 0;
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+}
+#lhv-appearance-overlay .lhv-swatches{gap:10px;margin:12px 0}
+#lhv-appearance-overlay .lhv-swatch{border:2px solid white;box-shadow:0 0 0 1px var(--lh703-border)}
+#lhv-appearance-overlay .lhv-drawer-check{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  padding:12px;
+  margin:8px 0;
+  font-weight:650;
+}
+#lhv-appearance-overlay .lhv-color-advanced{
+  margin:13px 0 0;
+  padding:14px;
+  background:#fff;
+  border:1px solid var(--lh703-border);
+  border-radius:12px;
+}
+#lhv-appearance-overlay .lhv-advanced-grid{gap:12px;margin:12px 0}
+/* Work keeps all its many options; two-column Calendar form and card treatment. */
+#lhcw-appearance .lhcw-form-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+#lhcw-appearance .lhcw-field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-width:0;
+  color:#62586c;
+  font-size:12px;
+  font-weight:730;
+}
+#lhcw-appearance .lhcw-field input[type=color]{
+  width:100%;
+  min-height:44px;
+  height:44px;
+  cursor:pointer;
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  padding:5px;
+  background:white;
+}
+#lhcw-appearance .lhcw-field select{width:100%;min-width:0}
+#lhcw-appearance .lhcw-option{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  background:#fff;
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  padding:12px;
+  margin:8px 0;
+}
+#lhcw-appearance .lhcw-option input{accent-color:var(--lh703-lavender)}
+#lhcw-appearance #lhcw-tab-order{width:100%;min-height:42px;margin-top:8px}
+/* Home: the existing four tabs remain; each tab's fields use a white Calendar card. */
+#lhHomeDrawerRoot .lhHomeDrawerTabs{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:12px 27px;
+  border-bottom:1px solid var(--lh703-border);
+  background:#fff;
+}
+#lhHomeDrawerRoot .lhHomeDrawerTabs button{
+  border-radius:10px;
+  min-height:38px;
+  color:var(--lh703-muted);
+}
+#lhHomeDrawerRoot .lhHomeDrawerTabs button.active{
+  background:var(--lh703-lavender);
+  color:#fff;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection>h4{
+  margin:17px 0 9px;
+  color:#62586c;
+  font-size:12px;
+  font-weight:790;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection .lhHomeChoiceSet{
+  border:1px solid var(--lh703-border);
+  border-radius:12px;
+  padding:6px;
+  margin:0 0 12px;
+  background:#faf8fc;
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+}
+#lhHomeDrawerRoot .lhHomeChoiceSet button{
+  min-height:37px;
+  border:0;
+  border-radius:9px;
+  background:#fff;
+  color:#675c72;
+  font-size:11px;
+  font-weight:730;
+  padding:8px 12px;
+}
+#lhHomeDrawerRoot .lhHomeChoiceSet button.selected{
+  background:var(--lh703-lavender);
+  color:#fff;
+}
+#lhHomeDrawerRoot .lhHomeCustomSection .lhHomeSwatches{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  padding:12px;
+  border:1px solid var(--lh703-border);
+  border-radius:12px;
+  background:#fff;
+}
+#lhHomeDrawerRoot .lhHomeSwatches button{border-radius:10px}
+#lhHomeDrawerRoot .lhHomeSettingRow,
+#lhHomeDrawerRoot .lhHomeQuickCheck,
+#lhHomeDrawerRoot .lhHomeSpacePickV693{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  padding:12px;
+  margin:7px 0;
+}
+#lhHomeDrawerRoot .lhHomeSpacePickerV693{display:grid;gap:8px}
+/* Kitchen and Personal only: distinct record/detail drawers stay untouched. */
+#lhp-drawer:has([data-lhp-pref-save]),
+#lhk-drawer:has([data-lhk-save-appearance]){
+  --lh703-lavender:var(--lh-accent,var(--accent));
+  --lh703-paper:#fffdfd;
+  --lh703-canvas:#faf8fc;
+  --lh703-border:#ebe5ef;
+  --lh703-text:#342f3d;
+  --lh703-muted:#81788a;
+}
+:is(#lhp-drawer:has([data-lhp-pref-save]),#lhk-drawer:has([data-lhk-save-appearance]))
+  :is(.lhp-drawer-panel,.lhk-panel){width:min(600px,100vw);max-width:100vw}
+:is(#lhp-drawer:has([data-lhp-pref-save]),#lhk-drawer:has([data-lhk-save-appearance]))
+  :is(.lhp-drawer-panel>header,.lhk-panel>header){
+  background:#fff;
+  padding:27px 27px 20px;
+  border-bottom:1px solid var(--lh703-border);
+}
+:is(#lhp-drawer:has([data-lhp-pref-save]),#lhk-drawer:has([data-lhk-save-appearance]))
+  :is(.lhp-drawer-scroll,.lhk-panel-content){
+  background:var(--lh703-canvas);
+  padding:24px 27px 31px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) .lhp-detail-card,
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-detail-section{
+  display:block;
+  border:1px solid var(--lh703-border);
+  border-radius:18px;
+  background:#fff;
+  padding:20px;
+  margin:0 0 17px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) .lhp-detail-card h3,
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-detail-section h3{
+  color:var(--lh703-text);
+  font-size:16px;
+  font-weight:850;
+  margin:0 0 10px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) .lhp-swatch-row{
+  display:flex;flex-wrap:wrap;gap:11px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) .lhp-swatch-row span{
+  border-radius:10px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) .lhp-setting-row,
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-setting{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  margin:8px 0;
+  padding:12px;
+}
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-appearance-choices{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-appearance-choices button{
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  color:var(--lh703-text);
+  min-height:42px;
+  padding:10px 12px;
+}
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-appearance-choices button.active{
+  background:var(--lh703-lavender);
+  border-color:var(--lh703-lavender);
+  color:#fff;
+}
+#lhk-drawer:has([data-lhk-save-appearance]) .lhk-detail-section select{
+  width:100%;
+  min-height:45px;
+  border:1px solid var(--lh703-border);
+  border-radius:11px;
+  background:#fff;
+  color:var(--lh703-text);
+  padding:10px;
+}
+#lhp-drawer:has([data-lhp-pref-save]) [data-lhp-pref-save],
+#lhk-drawer:has([data-lhk-save-appearance]) [data-lhk-save-appearance]{
+  background:var(--lh703-lavender);
+  border-color:var(--lh703-lavender);
+  color:#fff;
+}
+/* Every footer uses the Calendar-style quiet reset and strong lavender Save. */
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerFooter,.v630-dialog-footer,.lhc-custom-footer,.lhv-drawer-footer,.lhcw-editor-foot){
+  padding:14px 27px max(17px,env(safe-area-inset-bottom));
+  border-top:1px solid var(--lh703-border);
+  background:#fff;
+}
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(.lhHomeDrawerFooter,.v630-dialog-footer,.lhc-custom-footer,.lhv-drawer-footer,.lhcw-editor-foot) button{
+  min-height:43px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:750;
+}
+#lhHomeDrawerRoot .lhHomeSave,
+:is(#v630-school-dialog,#v632-course-dialog,#v632-course-manager) .v630-save,
+#lhc-customize-overlay .lhc-custom-save,
+#lhv-appearance-overlay .lhv-save,
+#lhcw-appearance #lhcw-appearance-form button[type=submit]{
+  background:var(--lh703-lavender)!important;
+  border-color:var(--lh703-lavender)!important;
+  color:white!important;
+}
+#lhHomeDrawerRoot .lhHomeReset,
+#v630-school-dialog [data-v630-reset],
+#lhc-customize-overlay [data-lhc-custom-reset],
+#lhcw-appearance [data-cw-reset]{
+  margin-right:auto;
+  background:transparent!important;
+  border-color:transparent!important;
+  color:var(--lh703-muted)!important;
+}
+/* Fix School picker contrast: use white selected text even when contrast() yields dark.
+   Darken unusually pale custom selections to retain visible contrast. */
+#spaceBody.v630-school .schoolHubNav button.active{
+  color:#fff!important;
+  background:color-mix(in srgb,var(--v630-selection,#608d7b) 80%,#214236)!important;
+  -webkit-text-fill-color:#fff!important;
+}
+/* Focus, mobiles and user motion preferences */
+:is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+    #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+  :is(button,input,select,textarea,summary):focus-visible{
+  outline:3px solid var(--lh-soft,var(--accentSoft));
+  outline-offset:2px;
+}
+@media(max-width:700px){
+  :is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+      #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+    :is(.lhHomeDrawer,.v630-dialog,.lhc-custom-panel,.lhv-drawer,.lhcw-editor){
+    width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;
+  }
+  :is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+      #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+    :is(.lhHomeDrawerHeader,.v630-dialog-heading,.lhc-custom-head,.lhv-drawer-head,.lhcw-editor-head){
+    padding:21px 17px 15px;
+  }
+  :is(#lhHomeDrawerRoot,#v630-school-dialog,#v632-course-dialog,#v632-course-manager,
+      #lhc-customize-overlay,#lhv-appearance-overlay,#lhcw-appearance)
+    :is(.lhHomeDrawerScroll,.v630-dialog-content,.lhc-custom-body,.lhv-drawer-content,.lhcw-editor-body){
+    padding:17px 13px 24px;
+  }
+  #v630-school-dialog .v703-field-grid,
+  #lhcw-appearance .lhcw-form-grid{grid-template-columns:1fr}
+  #lhv-appearance-overlay .lhv-art-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(#lhp-drawer:has([data-lhp-pref-save]),#lhk-drawer:has([data-lhk-save-appearance]))
+    :is(.lhp-drawer-panel,.lhk-panel){width:100vw;max-width:100vw}
+  :is(#lhp-drawer:has([data-lhp-pref-save]),#lhk-drawer:has([data-lhk-save-appearance]))
+    :is(.lhp-drawer-scroll,.lhk-panel-content){padding:17px 13px 24px}
+  #lhHomeDrawerRoot .lhHomeDrawerTabs{padding:9px 13px}
+  #lhHomeDrawerRoot .lhHomeCustomSection,
+  :is(#v630-school-dialog,#v632-course-dialog,#v632-course-manager) .v703-setting-card,
+  #lhv-appearance-overlay .lhv-custom-section,
+  #lhcw-appearance .lhcw-form-section{padding:16px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+  #spaceBody.v630-school .schoolHubNav button{transition:none!important}
+}

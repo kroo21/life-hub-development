@@ -1,0 +1,126 @@
+/* v749: contain notification timelines and long reminder/Zoom URLs. No data changes. */
+#main #settingsBody:has(#pushUpcoming){
+  min-width:0;
+  max-width:100%;
+  overflow-wrap:anywhere;
+  container-type:inline-size;
+}
+#main #settingsBody :is(.grid2,.surface.card):has(#pushUpcoming),
+#main #settingsBody .grid2:has(#pushUpcoming)>.surface.card,
+#main #settingsBody .grid2:has(#pushUpcoming)>.surface.card~.surface.card{
+  min-width:0;
+  max-width:100%;
+}
+#main #settingsBody .grid2:has(#pushUpcoming){
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:16px;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory){
+  min-width:0;
+  max-width:100%;
+  width:100%;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow{
+  display:grid;
+  grid-template-columns:minmax(0,90px) minmax(0,1fr);
+  align-items:start;
+  gap:7px 12px;
+  min-width:0;
+  max-width:100%;
+  padding:16px 0;
+  border-bottom:1px solid var(--line);
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>*{
+  min-width:0;
+  max-width:100%;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifTime{
+  grid-column:1;
+  grid-row:1 / span 2;
+  font-size:12px;
+  line-height:1.55;
+  overflow-wrap:break-word;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>div:nth-child(2){
+  grid-column:2;
+  grid-row:1;
+  min-width:0;
+  font-size:13px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>div:nth-child(2)>b{
+  display:block;
+  max-width:100%;
+  font-size:16px;
+  line-height:1.35;
+  font-weight:750;
+  overflow-wrap:anywhere;
+  margin-bottom:4px;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow .small.muted{
+  font-size:12px;
+  line-height:1.5;
+  overflow-wrap:anywhere;
+  word-break:break-word;
+  white-space:normal;
+}
+#main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>.pill{
+  grid-column:2;
+  grid-row:2;
+  justify-self:start;
+  align-self:start;
+  max-width:100%;
+  width:max-content;
+  font-size:11px;
+  line-height:1.3;
+  white-space:normal;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+#main #settingsBody .grid2:has(#pushUpcoming) .row.between{
+  gap:12px;
+  align-items:flex-start;
+  flex-wrap:wrap;
+}
+#main #settingsBody .grid2:has(#pushUpcoming) .row.between>div{
+  min-width:0;
+  flex:1 1 180px;
+}
+@container (max-width: 900px){
+  #main #settingsBody .grid2:has(#pushUpcoming){
+    grid-template-columns:minmax(0,1fr);
+  }
+}
+@container (max-width: 430px){
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow{
+    grid-template-columns:minmax(0,1fr);
+    gap:7px;
+  }
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifTime{
+    grid-column:1;
+    grid-row:1;
+  }
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>div:nth-child(2){
+    grid-column:1;
+    grid-row:2;
+  }
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>.pill{
+    grid-column:1;
+    grid-row:3;
+  }
+}
+@supports not (container-type:inline-size){
+ @media (max-width:1180px){
+  #main #settingsBody .grid2:has(#pushUpcoming){grid-template-columns:minmax(0,1fr)}
+ }
+ @media (max-width:600px){
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow{grid-template-columns:minmax(0,1fr)}
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifTime,
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>div:nth-child(2),
+  #main #settingsBody :is(#pushUpcoming,#pushHistory) .notifRow>.pill{grid-column:1;grid-row:auto}
+ }
+}

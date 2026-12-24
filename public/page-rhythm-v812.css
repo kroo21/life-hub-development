@@ -1,0 +1,47 @@
+/* v812: shared workspace rhythm. One page inset, one compact title, one tab bar.
+   Matches the Today/Calendar v783 reference; intentional header styles and covers remain opt-in. */
+:root{--lh-page-gutter:22px;--lh-page-top:22px;--lh-page-gap:18px;--lh-page-title-pad:9px 0 4px;--lh-tab-gap:6px;--lh-tab-radius:18px}
+@media(max-width:760px){:root{--lh-page-gutter:12px;--lh-page-top:14px;--lh-page-gap:14px}}
+html body .main:has(#main.wrap){padding-inline:var(--lh-page-gutter)!important;padding-top:var(--lh-page-top)!important}
+#main.wrap{min-width:0;width:100%;margin-inline:auto}
+#main :is(.lhp-shell,.lhcw-shell,.lhk-shell,.lhe-workspace,.lhp-content){min-width:0}
+#main :is(.lhp-shell,.lhcw-shell,.lhk-shell,.lhe-workspace){padding:0!important;margin:0!important}
+#main #spaceBody{padding-inline:0!important}
+#main :is(.lhp-header,.lhcw-header,.lhk-heading,.v630-titlebar,.lh812-title-row,.topbar,.sg-head,.lhc-page-heading){min-height:0!important;box-sizing:border-box;align-items:center!important;gap:12px!important;flex-wrap:wrap;padding:var(--lh-page-title-pad)!important}
+#main :is(.lhp-header,.lhk-heading,.v630-titlebar,.lh812-title-row,.topbar,.sg-head){margin:0 0 var(--lh-page-gap)!important}
+#main .lhcw-shell{gap:var(--lh-page-gap)!important}
+#main .lhcw-header{margin:0!important}
+#main :is(.lhp-header,.lhcw-header,.lh812-title-row)>.lh803-header[data-style=plain]{flex:1 1 200px!important;width:auto!important;min-height:0;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#main :is(.lhp-header,.lhcw-header,.lh812-title-row)>.lh803-header:not([data-style=plain]):not([data-style=hidden]){flex:1 0 100%;width:100%}
+#main :is(.lhp-header-actions,.lhcw-top-actions,.lhe803-actions){flex:0 1 auto!important;width:auto!important;min-width:0;margin:0!important;gap:8px!important;justify-content:flex-end}
+#main .lh812-title-row{display:flex;justify-content:space-between}
+#main .lh812-title-row .lhe803-actions{display:flex;flex-wrap:wrap}
+#main .lh803-header[data-style=plain]{min-height:0;margin:0!important;padding:0!important;background:transparent!important}
+#main .lh803-header[data-lh812-custom-size=false] h1,#main :is(.lhp-header,.lhcw-header,.lhk-heading,.v630-titlebar,.topbar,.sg-head) :is(h1,h2):not(.lh803-header h1){font-size:calc(var(--lh-heading-size,clamp(32px,4vw,44px))*var(--lh-text-scale,1))!important;line-height:1.1!important;margin:0!important;letter-spacing:var(--lh-heading-tracking,-.045em)!important;font-weight:var(--lh-heading-weight,800)}
+#main .lh803-header h1[style]{margin:0!important;line-height:1.1!important}
+#main :is(.lhp-header,.lhcw-header,.lhk-heading,.v630-titlebar) h1{margin:0!important}
+#main .lhk-heading .lhk-kicker,#main .sg-head>div>p,#main>.topbar>div>p{display:none!important}
+#main :is(.lh805-section-intro,.lhp-tab-hero){display:none!important}
+#main:has(.lhp-header)>.row:has(>#backSpaces),#main:has(.lhcw-header)>.row:has(>#backSpaces),#main:has(.lh812-title-row)>.row:has(>#backSpaces){display:none!important}
+#main:has(.v630-titlebar)>.row:has(>#backSpaces){margin:0 0 8px!important;min-height:0}
+#main .lhe803-context{gap:8px;margin:0 0 8px!important;padding:0!important}
+#main .lhe803-context:empty{display:none!important}
+#main :is(.lhp-tabs,.lhcw-tabs,.lhe803-tabs,.schoolHubNav,.lhk-tabs,.lh807-tabs){display:flex!important;align-items:center!important;gap:var(--lh-tab-gap)!important;padding:6px!important;min-height:0!important;border:1px solid var(--lh-line,var(--line,#e5e3de))!important;border-radius:var(--lh-tab-radius)!important;overflow-x:auto!important;box-sizing:border-box;scrollbar-width:none}
+#main :is(.lhp-tabs,.lhcw-tabs,.lhe803-tabs,.schoolHubNav,.lhk-tabs,.lh807-tabs)>:is(button,a){flex:1 0 auto!important;min-height:40px!important;border:0!important;border-radius:12px!important;padding:8px 16px!important;white-space:nowrap;text-align:center}
+#main :is(.lhp-tabs,.lhcw-tabs,.lhe803-tabs,.schoolHubNav,.lhk-tabs,.lh807-tabs)>:is(button,a):is(.active,.selected,[aria-selected=true],[aria-current=page]){background:var(--lh-accent,var(--accent))!important;color:var(--uc-on-accent,#fff)!important}
+#main :is(.lhp-tabs,.lhe803-tabs,.schoolHubNav,.lhk-tabs,.lh807-tabs){margin:0 0 var(--lh-page-gap)!important}
+#main .lhcw-tabs{margin:0!important}
+#main .lhp-content{padding-top:0!important;margin-top:0!important}
+#main .lhp-content>.lhp-card:first-child,#main .lhp-content>.lhp-grid:first-child{margin-top:0!important}
+#main .lhp-content>.lhp-grid{gap:var(--lh-page-gap)}
+@media(max-width:760px){
+#main :is(.lhp-header,.lhcw-header,.lhk-heading,.v630-titlebar,.lh812-title-row,.topbar,.sg-head){gap:8px!important}
+#main :is(.lhp-header-actions,.lhcw-top-actions,.lhe803-actions){justify-content:flex-start}
+#main :is(.lhp-tabs,.lhcw-tabs,.lhe803-tabs,.schoolHubNav,.lhk-tabs,.lh807-tabs)>:is(button,a){flex:0 0 auto!important;padding-inline:12px!important}
+}
+
+/* Shared rhythm also applies when a record has a compact, opt-in custom header. */
+#main .lhcw-header .lhcw-top-actions{flex-wrap:wrap;display:flex;align-items:center}
+#main .lhp-header .lhp-header-actions{flex-wrap:wrap;align-items:center}
+#main .lh812-title-row .lh803-header{min-width:0}
+#main .lhp-admin-icon[aria-pressed=true],#main .lhp-rec-icon[aria-pressed=true],#main .lhp-roundcheck[aria-pressed=true]{background:var(--lh-accent,var(--accent));color:var(--uc-on-accent,#fff);border-color:transparent}

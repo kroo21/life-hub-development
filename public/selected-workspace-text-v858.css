@@ -1,0 +1,30 @@
+/* V858: selected workspace controls must have white text on a solid, dark-enough theme color.
+   Loaded last to override legacy soft-pill styles, without altering navigation, Kitchen or Finance. */
+:root{--lh-selected-ink:#fff}
+#main :is(
+ .tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters,
+ .viewSwitchV522,.iosSegmented,.homeSeg,.lhp-tabs,
+ .lhp-filter,.lhp-filters,.spaceTabs,.contentTabs,.readingTabs
+) :is(button.active,button[aria-selected="true"],button[aria-pressed="true"]),
+#main :is(.schoolHubNav,.professionalTabsV522,.courseTabsV522,.tabs,.bookFilters) :is([role="tab"][aria-selected="true"]){
+ background:color-mix(in srgb,var(--accent,#505D68) 82%,#17212c)!important;
+ background-image:none!important;
+ color:var(--lh-selected-ink)!important;
+ -webkit-text-fill-color:var(--lh-selected-ink)!important;
+ border-color:transparent!important;
+}
+#main :is(
+ .tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters,
+ .viewSwitchV522,.iosSegmented,.homeSeg,.lhp-tabs,.lhp-filter,.lhp-filters
+) :is(button.active,button[aria-selected="true"],button[aria-pressed="true"]) :is(span,b,small,strong,em,i,.txt,.label),
+#main :is(.tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters) [role="tab"][aria-selected="true"] :is(span,b,small,strong,em,i,.txt,.label){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+/* Explicit Personal Figma accent overrides its older muted selected-state rules. */
+#spaceBody.lhp-v641 :is(.lhp-tabs button.active,.lhp-filter.active,.lhp-filters button.active){
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ background:color-mix(in srgb,var(--lhp-accent,var(--accent,#505D68)) 82%,#17212c)!important;
+}
+#spaceBody.lhp-v641 :is(.lhp-tabs button.active,.lhp-filter.active,.lhp-filters button.active) *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}

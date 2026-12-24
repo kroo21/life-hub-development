@@ -1,0 +1,14 @@
+/* Inline Home Banner controls shared by both Design Studio views. */
+.lh760-banner-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.lh760-banner-fields label{display:grid;gap:6px;font-size:12px;font-weight:700;min-width:0;color:inherit}
+.lh760-banner-fields label[hidden],.lh760-banner-error[hidden]{display:none!important}
+.lh760-banner-fields .lh760-wide{grid-column:1/-1}
+.lh760-banner-fields :is(input,select){width:100%;min-width:0;min-height:42px;border:1px solid var(--uc-line,var(--line));border-radius:10px;background:var(--paper,#fff);color:var(--ink,#333);padding:8px;font:inherit}
+.lh760-banner-fields input[type=color]{padding:4px}
+.lh760-banner-help{font-size:12px;color:var(--muted,#666)}
+.lh760-banner-error{font-size:12px;color:#a34242}
+.lh760-banner-preview{padding:18px;display:flex;flex-direction:column;justify-content:center;gap:7px;border-radius:15px;overflow-wrap:anywhere}
+.lh760-banner-preview strong{font-size:27px;line-height:1.2;color:inherit}
+.lh760-banner-preview b{font-size:18px;color:inherit}
+.lh760-banner-preview span,.lh760-banner-preview small{color:inherit}
+@media(max-width:520px){.lh760-banner-fields{grid-template-columns:minmax(0,1fr)}}

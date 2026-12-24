@@ -1,0 +1,175 @@
+
+/* Life Hub Settings v696: Figma-approved two-level, icon-free navigation and vertical directory. */
+#main .lhSettingsV696{--lhSetInk:#302b39;--lhSetMuted:#817988;--lhSetLav:var(--lh-accent,var(--accent));--lhSetLine:#e8e2ea;--lhSetPaper:#fffefe;--lhSetSoft:var(--lh-soft,var(--accentSoft));display:grid;grid-template-columns:232px minmax(0,1fr);gap:0;margin:0 auto;max-width:1540px;min-height:calc(100vh - 70px);background:#f8f7f9;border:1px solid #ece8ee;border-radius:22px;overflow:hidden;color:var(--lhSetInk);font-family:var(--font-body,Inter,system-ui,sans-serif)}
+.wrap:has(.lhSettingsV696){max-width:1540px}
+.main:has(.lhSettingsV696){padding-top:16px;padding-left:18px;padding-right:18px}
+#main .lhSettingsV696 .lhSettingsSideV696{padding:28px 14px;min-width:0;background:#fbfafc;border-right:1px solid var(--lhSetLine);position:sticky;top:0;align-self:start;min-height:680px;display:flex;flex-direction:column;gap:15px}
+#main .lhSettingsV696 .lhSettingsSideTitleV696{padding:4px 11px 13px;display:grid;gap:5px}
+#main .lhSettingsV696 .lhSettingsEyebrowV696{font:800 10px/1.4 var(--font-body,Inter,system-ui,sans-serif);letter-spacing:.11em;color:var(--lhSetLav)}
+#main .lhSettingsV696 .lhSettingsSideTitleV696 h2{margin:0;color:var(--lhSetInk);font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.025em}
+#main .lhSettingsV696 .lhSettingsSideTitleV696 p{margin:0;font-size:11px;line-height:1.5;color:var(--lhSetMuted)}
+#main .lhSettingsV696 .lhSettingsAllV696{font-size:12px;font-weight:720;color:#544b60;background:transparent;border:0;border-radius:11px;padding:13px 12px;text-align:left;cursor:pointer}
+#main .lhSettingsV696 .lhSettingsAllV696.active,#main .lhSettingsV696 .lhSettingsAllV696:hover{background:var(--lhSetSoft);color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsCategoryNavV696{display:grid;gap:7px}
+#main .lhSettingsV696 .lhSettingsCategoryButtonV696{display:grid;gap:5px;width:100%;min-height:62px;text-align:left;padding:13px 12px;border:1px solid transparent;border-radius:12px;background:transparent;cursor:pointer;transition:background .18s ease,color .18s ease}
+#main .lhSettingsV696 .lhSettingsCategoryButtonV696 strong{font-size:12px;line-height:1.35;color:#383340;font-weight:770}
+#main .lhSettingsV696 .lhSettingsCategoryButtonV696 small{font-size:10px;line-height:1.35;color:#958b9b}
+#main .lhSettingsV696 .lhSettingsCategoryButtonV696:hover,#main .lhSettingsV696 .lhSettingsCategoryButtonV696.active{background:var(--lhSetSoft);border-color:#ebe4f3}
+#main .lhSettingsV696 .lhSettingsCategoryButtonV696.active strong{color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsSideNoteV696{display:grid;gap:6px;margin-top:22px;padding:16px;background:#e5f1ef;border-radius:15px}
+#main .lhSettingsV696 .lhSettingsSideNoteV696 strong{color:#5c9394;font-size:9px;letter-spacing:.09em;font-weight:800}
+#main .lhSettingsV696 .lhSettingsSideNoteV696 span{color:#4e555a;font-size:11px;line-height:1.5}
+#main .lhSettingsV696 .lhSettingsMainV696{min-width:0;padding:30px 32px 50px}
+#main .lhSettingsV696 .lhSettingsCategoryHeadingV696{display:grid;gap:8px;margin-bottom:23px}
+#main .lhSettingsV696 .lhSettingsCategoryHeadingV696 h1{margin:0;font:800 clamp(27px,3vw,36px)/1.15 var(--font-body,Inter,system-ui,sans-serif);color:var(--lhSetInk);letter-spacing:-.035em}
+#main .lhSettingsV696 .lhSettingsCategoryHeadingV696 p{margin:0;color:var(--lhSetMuted);font-size:13px;line-height:1.55}
+#main .lhSettingsV696 .lhSettingsFeatureV696{display:grid;gap:8px;margin-bottom:20px;padding:27px 29px;border-radius:19px;background:linear-gradient(110deg,#e2f1ee,#eff4f2);min-height:132px}
+#main .lhSettingsV696 .lhSettingsFeatureV696 strong{font-size:24px;font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--lhSetInk)}
+#main .lhSettingsV696 .lhSettingsFeatureV696 span{font-size:12px;color:#72757c;line-height:1.5}
+#main .lhSettingsV696 .lhSettingsDirectoryV696{display:grid;gap:12px}
+#main .lhSettingsV696 .lhSettingsDirectoryRowV696{width:100%;min-height:91px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 22px;border:1px solid var(--lhSetLine);border-radius:17px;background:var(--lhSetPaper);text-align:left;cursor:pointer;box-shadow:0 2px 14px rgba(48,43,57,.015)}
+#main .lhSettingsV696 .lhSettingsDirectoryRowV696:hover{background:#fcfafc;border-color:color-mix(in srgb,var(--lh-accent,var(--accent)) 25%,var(--lh-line,var(--line)))}
+#main .lhSettingsV696 .lhSettingsDirectoryRowV696>span:first-child{display:grid;gap:5px;min-width:0}
+#main .lhSettingsV696 .lhSettingsDirectoryRowV696 strong{color:var(--lhSetInk);font-size:16px;font-weight:790;line-height:1.3}
+#main .lhSettingsV696 .lhSettingsDirectoryRowV696 small{color:var(--lhSetMuted);font-size:11px;line-height:1.45}
+#main .lhSettingsV696 .lhSettingsExploreV696{padding:11px 16px;border-radius:11px;background:var(--lh-soft,var(--accentSoft));white-space:nowrap;font-size:11px;font-weight:750;color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsFooterNoteV696{display:grid;gap:7px;margin-top:25px;padding:20px 24px;border-radius:16px;background:var(--lhSetSoft)}
+#main .lhSettingsV696 .lhSettingsFooterNoteV696 strong{font-size:10px;letter-spacing:.06em;color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsFooterNoteV696 span{font-size:12px;color:#514a58;line-height:1.5}
+#main .lhSettingsV696 .lhSettingsDetailGridV696{display:grid;grid-template-columns:190px minmax(0,1fr);gap:18px;align-items:start}
+#main .lhSettingsV696 .lhSettingsSectionNavV696{display:grid;gap:9px;position:sticky;top:20px}
+#main .lhSettingsV696 .lhSettingsSectionNavV696 button{min-height:66px;display:grid;gap:6px;width:100%;padding:14px;border:1px solid var(--lhSetLine);background:var(--lhSetPaper);text-align:left;border-radius:13px;cursor:pointer}
+#main .lhSettingsV696 .lhSettingsSectionNavV696 button:hover,#main .lhSettingsV696 .lhSettingsSectionNavV696 button.active{background:var(--lhSetSoft);border-color:color-mix(in srgb,var(--lh-accent,var(--accent)) 17%,var(--lh-line,var(--line)))}
+#main .lhSettingsV696 .lhSettingsSectionNavV696 strong{font-size:12px;color:var(--lhSetInk);font-weight:750}
+#main .lhSettingsV696 .lhSettingsSectionNavV696 small{font-size:10px;line-height:1.4;color:var(--lhSetMuted)}
+#main .lhSettingsV696 .lhSettingsSectionNavV696 button.active strong{color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsControlsV696{min-width:0}
+#main .lhSettingsV696 .lhSettingsControlsHeadingV696{display:grid;gap:5px;margin-bottom:13px;padding:20px 23px;background:var(--lhSetPaper);border:1px solid var(--lhSetLine);border-radius:17px}
+#main .lhSettingsV696 .lhSettingsControlsHeadingV696 h2{margin:0;font-size:23px;font-weight:800;letter-spacing:-.02em;color:var(--lhSetInk)}
+#main .lhSettingsV696 .lhSettingsControlsHeadingV696 p{margin:0;font-size:11px;line-height:1.55;color:var(--lhSetMuted)}
+#main .lhSettingsV696 #settingsBody{min-width:0}
+#main .lhSettingsV696 #settingsBody>.stack{gap:14px}
+#main .lhSettingsV696 #settingsBody .surface.card{padding:22px!important;border:1px solid var(--lhSetLine)!important;border-radius:17px!important;background:var(--lhSetPaper)!important;box-shadow:0 2px 14px rgba(48,43,57,.02)!important;min-width:0}
+#main .lhSettingsV696 #settingsBody .sectionTitle{font-size:19px!important;line-height:1.3;color:var(--lhSetInk);letter-spacing:-.015em}
+#main .lhSettingsV696 #settingsBody .eyebrow{font-size:10px;color:var(--lh-accent,var(--accent));letter-spacing:.09em;font-weight:800}
+#main .lhSettingsV696 #settingsBody .small.muted{font-size:12px;line-height:1.5}
+#main .lhSettingsV696 #settingsBody button.btn{min-height:38px;border-radius:10px;font-size:12px}
+#main .lhSettingsV696 #settingsBody .field label{font-size:12px;font-weight:700;color:#564d5e}
+#main .lhSettingsV696 #settingsBody input:not([type=checkbox]):not([type=radio]):not([type=range]),#main .lhSettingsV696 #settingsBody select,#main .lhSettingsV696 #settingsBody textarea{max-width:100%;border-radius:10px;min-height:41px;font-size:12px}
+#main .lhSettingsV696 #settingsBody .formgrid{gap:13px}
+#main .lhSettingsV696 .lhSettingsLegacyHiddenV696{display:none!important}
+#main .lhSettingsV696 .lhSettingsLegacyDetailsV696{margin-top:15px;border:1px solid var(--lhSetLine);border-radius:16px;padding:0 14px 14px}
+#main .lhSettingsV696 .lhSettingsLegacyDetailsV696>summary{padding:17px 8px;cursor:pointer;font-weight:750;font-size:12px;color:var(--lh-accent,var(--accent))}
+#main .lhSettingsV696 .lhSettingsSharedHomeV696{margin-bottom:16px}
+#main .lhSettingsV696 .lhSettingsSharedHomeV696 p{margin:12px 0 18px}
+#main .lhSettingsV696 .lhSettingsSharedActionsV696,#main .lhSettingsV696 .lhSettingsSaveV696{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#main .lhSettingsV696 .lhSettingsRecordV696{display:grid;gap:5px;padding:14px 0;border-bottom:1px solid var(--lhSetLine)}
+#main .lhSettingsV696 .lhSettingsRecordV696 strong{font-size:13px}
+#main .lhSettingsV696 .lhSettingsRecordV696 span{font-size:11px;color:var(--lhSetMuted)}
+#main .lhSettingsV696 .lhSettingsPanelOrderV696{display:grid;gap:9px;margin-top:16px}
+#main .lhSettingsV696 .lhSettingsPanelRowV696{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px;border:1px solid var(--lhSetLine);border-radius:12px}
+#main .lhSettingsV696 .lhSettingsPanelRowV696>div:first-child{display:grid;gap:3px}
+#main .lhSettingsV696 .lhSettingsPanelRowV696 strong{font-size:12px}
+#main .lhSettingsV696 .lhSettingsPanelRowV696 small{font-size:10px;color:var(--lhSetMuted)}
+#main .lhSettingsV696 .lhSettingsPanelActionsV696{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#main .lhSettingsV696 .lhSettingsPanelActionsV696 button{border:1px solid var(--lhSetLine);border-radius:8px;background:var(--lh-soft,var(--accentSoft));color:var(--lh-ink,var(--ink));min-height:30px;padding:5px 8px;font-size:11px}
+#main .lhSettingsV696 .lhSettingsPanelActionsV696 select{min-width:90px}
+#main .lhSettingsV696 .lhSettingsPanelActionsV696 label{display:flex;gap:4px;align-items:center}
+#main .lhSettingsV696 .lhSettingsRestoreStepsV696{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#main .lhSettingsV696 .lhSettingsRestoreStepsV696 span{display:inline-block;padding:9px 10px;background:var(--lhSetSoft);border-radius:9px;color:var(--lh-accent,var(--accent));font-size:11px;font-weight:700}
+#main .lhSettingsV696 .lhSettingsImportIntroV696{margin:0 0 12px;padding:12px 15px;border-radius:12px;background:#e5f1ef}
+#main .lhSettingsV696 .homeConfigSpace .spaceIconBubble{display:none}
+#main .lhSettingsV696 .spaceManage>div:first-child span:not(.spaceColorDot){display:none}
+#main .lhSettingsV696 button:focus-visible{outline:3px solid var(--lh-accent,var(--accent))!important;outline-offset:2px}
+#main .lhSettingsV696 .grid2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+@media(max-width:1450px){
+ #main .lhSettingsV696{grid-template-columns:210px minmax(0,1fr)}
+ #main .lhSettingsV696 .lhSettingsMainV696{padding:25px 23px 45px}
+ #main .lhSettingsV696 .lhSettingsDetailGridV696{grid-template-columns:165px minmax(0,1fr);gap:13px}
+}
+@media(max-width:1170px){
+ #main .lhSettingsV696{grid-template-columns:200px minmax(0,1fr)}
+ #main .lhSettingsV696 .lhSettingsDetailGridV696{grid-template-columns:1fr}
+ #main .lhSettingsV696 .lhSettingsSectionNavV696{position:static}
+ #main .lhSettingsV696 .lhSettingsCategoryButtonV696{min-height:51px}
+ #main .lhSettingsV696 .lhSettingsSectionNavV696 button{min-height:49px}
+}
+@media(min-width:721px) and (max-width:1000px){
+ body:has(.lhSettingsV696) .side{width:191px}
+ body:has(.lhSettingsV696) .brand{font-size:20px}
+ body:has(.lhSettingsV696) .brand:before{content:none}
+ body:has(.lhSettingsV696) .brand small,body:has(.lhSettingsV696) .nav .txt{display:inline}
+ body:has(.lhSettingsV696) .nav button{justify-content:flex-start;font-size:13px}
+ body:has(.lhSettingsV696) .main{margin-left:191px}
+ #main .lhSettingsV696{grid-template-columns:1fr}
+ #main .lhSettingsV696 .lhSettingsSideV696{position:static;min-height:0;padding:16px}
+ #main .lhSettingsV696 .lhSettingsCategoryNavV696{grid-template-columns:1fr}
+ #main .lhSettingsV696 .lhSettingsSideNoteV696{display:none}
+}
+@media(max-width:720px){
+ #main .lhSettingsV696{display:flex;flex-direction:column;border-radius:17px;min-height:0}
+ #main .lhSettingsV696 .lhSettingsSideV696{position:static;min-height:0;padding:17px 14px 15px;gap:9px}
+ #main .lhSettingsV696 .lhSettingsSideTitleV696{padding:0 4px 6px}
+ #main .lhSettingsV696 .lhSettingsSideNoteV696{display:none}
+ #main .lhSettingsV696 .lhSettingsCategoryButtonV696{padding:11px;min-height:50px}
+ #main .lhSettingsV696 .lhSettingsCategoryButtonV696 small{font-size:10px}
+ #main .lhSettingsV696 .lhSettingsMainV696{padding:20px 15px 90px}
+ #main .lhSettingsV696 .lhSettingsCategoryHeadingV696 h1{font-size:27px}
+ #main .lhSettingsV696 .lhSettingsFeatureV696{padding:21px 18px;min-height:115px}
+ #main .lhSettingsV696 .lhSettingsFeatureV696 strong{font-size:20px}
+ #main .lhSettingsV696 .lhSettingsDirectoryRowV696{padding:16px;min-height:81px}
+ #main .lhSettingsV696 .lhSettingsDirectoryRowV696 strong{font-size:14px}
+ #main .lhSettingsV696 .lhSettingsExploreV696{font-size:10px;padding:9px}
+ #main .lhSettingsV696 .lhSettingsSectionNavV696{grid-template-columns:1fr}
+ #main .lhSettingsV696 #settingsBody .surface.card{padding:17px!important}
+ #main .lhSettingsV696 .lhSettingsPanelActionsV696{width:100%}
+ #main .lhSettingsV696 .lhSettingsPanelRowV696>div:first-child{width:100%}
+}
+@media(prefers-reduced-motion:reduce){#main .lhSettingsV696 *{transition:none!important}}
+
+/* Saved Today layout: free reordering inside a balanced twelve-column responsive grid. */
+#main .lhTodayCustomGridV696{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;align-items:start;margin-top:20px}
+#main .lhTodayCustomGridV696>.lhTodayPanelV694{grid-column:span 6;min-width:0}
+#main .lhTodayCustomGridV696>.lhTodayPanelV694[data-size="small"]{grid-column:span 4}
+#main .lhTodayCustomGridV696>.lhTodayPanelV694[data-size="medium"]{grid-column:span 6}
+#main .lhTodayCustomGridV696>.lhTodayPanelV694[data-size="large"]{grid-column:span 12}
+#main .lhTodayCustomGridV696>.lhTodayPanelV694[hidden]{display:none!important}
+@media(max-width:1050px){#main .lhTodayCustomGridV696>.lhTodayPanelV694[data-size="small"]{grid-column:span 6}}
+@media(max-width:680px){#main .lhTodayCustomGridV696{grid-template-columns:minmax(0,1fr);gap:13px}#main .lhTodayCustomGridV696>.lhTodayPanelV694{grid-column:1/-1!important}}
+/* Validated recovery review uses a modal so data cannot change before consent. */
+#lhRestoreDialogV696{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:rgba(27,23,34,.66);padding:20px;overflow:auto;color:#302b39}
+#lhRestoreDialogV696 .lhRestoreModalV696{width:min(940px,100%);max-height:min(92vh,1000px);overflow:auto;padding:28px;border-radius:22px;background:#fffefe;box-shadow:0 35px 105px rgba(20,15,30,.28)}
+#lhRestoreDialogV696 .lhRestoreTopV696{display:flex;align-items:start;justify-content:space-between;gap:17px}
+#lhRestoreDialogV696 .lhRestoreTopV696 h2{font-size:27px;line-height:1.2;letter-spacing:-.035em;margin:7px 0}
+#lhRestoreDialogV696 .lhRestoreTopV696 p{color:#817988;font-size:12px;margin:0}
+#lhRestoreDialogV696 .lhRestoreEyebrowV696{font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--lh-accent,var(--accent))}
+#lhRestoreDialogV696 .lhRestoreTopV696 button{border:1px solid #e8e2ea;background:#fff;border-radius:10px;padding:9px 15px;font-weight:650;color:#635373}
+#lhRestoreDialogV696 .lhRestoreStepsV696{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:24px 0}
+#lhRestoreDialogV696 .lhRestoreStepsV696 span{padding:12px 8px;text-align:center;font-weight:720;font-size:11px;background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent));border-radius:10px}
+#lhRestoreDialogV696 .lhRestoreBackupFileV696{padding:12px 14px;border-radius:10px;background:#f4f1f7;font-size:12px}
+#lhRestoreDialogV696 .lhRestoreCompareV696{overflow-x:auto;border:1px solid #e8e2ea;border-radius:12px;margin-top:17px}
+#lhRestoreDialogV696 table{width:100%;border-collapse:collapse;font-size:12px}
+#lhRestoreDialogV696 th,#lhRestoreDialogV696 td{padding:11px 12px;text-align:left;white-space:nowrap;border-bottom:1px solid #eee9ef}
+#lhRestoreDialogV696 th{color:var(--lh-muted,var(--muted));background:var(--lh-soft,var(--accentSoft));font-weight:750}
+#lhRestoreDialogV696 tr:last-child td{border:0}
+#lhRestoreDialogV696 .lhRestoreWarningV696{padding:13px 16px;border-radius:12px;background:#f9ecee;color:#784b58;font-size:12px;line-height:1.6}
+#lhRestoreDialogV696 .lhRestoreSafetyV696{padding:19px;border:1px solid #e8e2ea;border-radius:14px;background:#fffefa}
+#lhRestoreDialogV696 .lhRestoreSafetyV696 h3{font-size:17px;margin:0 0 7px}
+#lhRestoreDialogV696 .lhRestoreSafetyV696 p{font-size:12px;color:#817988;line-height:1.5;margin:0 0 14px}
+#lhRestoreDialogV696 .lhRestoreSafetyV696 label{display:flex;gap:10px;align-items:center;font-size:12px;margin-top:12px}
+#lhRestoreDialogV696 .lhRestoreButtonsV696{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}
+#lhRestoreDialogV696 button{cursor:pointer}
+#lhRestoreDialogV696 button:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:650px){#lhRestoreDialogV696{padding:7px}#lhRestoreDialogV696 .lhRestoreModalV696{padding:18px}#lhRestoreDialogV696 .lhRestoreStepsV696{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#lhRestoreDialogV696 .lhRestoreStepsV696 span{font-size:9px;padding:8px 2px}#lhRestoreDialogV696 .lhRestoreTopV696 h2{font-size:22px}#lhRestoreDialogV696 .lhRestoreButtonsV696{flex-wrap:wrap}}
+
+/* Appearance previews are staged until the original Save appearance handler runs. */
+#main .lhSettingsV696 .lhSettingsAppearancePreviewV696{display:grid;gap:12px}
+#main .lhSettingsV696 .lhSettingsAppearanceSampleV696{display:grid;gap:12px;padding:18px;border:1px solid var(--lhSetLine);border-radius:15px;transition:background .15s ease}
+#main .lhSettingsV696 .lhSettingsAppearanceSampleV696>strong{font-size:19px}
+#main .lhSettingsV696 .lhSettingsAppearanceCardV696{display:grid;gap:8px;padding:16px;border-radius:13px;border:1px solid #e8e2ea}
+#main .lhSettingsV696 .lhSettingsAppearanceCardV696>strong{font-size:13px}
+#main .lhSettingsV696 .lhSettingsAppearanceCardV696>span{font-size:11px}
+#main .lhSettingsV696 .lhSettingsAppearanceAccentV696{display:inline-block;justify-self:start;padding:9px 12px;border-radius:10px;color:#fff;font-weight:740;font-size:11px}
+
+/* The search action stays usable after its decorative icon is removed. */
+@media(max-width:720px){.mobileSearchFab{width:66px!important;max-width:66px!important;border-radius:18px!important;font-size:12px!important;padding:5px!important}}

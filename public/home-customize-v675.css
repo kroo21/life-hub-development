@@ -1,0 +1,219 @@
+/* v675: the actual Life Hub Home refresh and accessible Customize Home drawer.
+   All dashboard rules are scoped to Home; user-specific space covers and card colors remain intact. */
+.iosHome.lhHomeV675{--ios-line:#e6e1e2;--ios-lilac-soft:var(--lh-soft,var(--accentSoft));--ios-shadow:0 6px 23px rgba(45,37,45,.07);gap:12px;max-width:var(--ios-home-width,1480px)}
+.iosHome.lhHomeV675 .iosHomeTop{border-radius:17px;padding:24px 26px;min-height:164px;box-shadow:0 6px 21px rgba(56,54,60,.08)}
+.iosHome.lhHomeV675 .iosHomeTitle{font:750 clamp(31px,3.3vw,41px)/1.12 var(--font-display);letter-spacing:-.02em}
+.iosHome.lhHomeV675 .iosHomeGreeting{font-size:19px}
+.iosHome.lhHomeV675 .iosHomeTop .sub{font-size:12px;opacity:.9}
+.iosHome.lhHomeV675 .iosHomeTopActions .btn{font-size:11px;font-weight:700;padding:7px 12px;border-radius:9px;box-shadow:0 2px 8px rgba(30,18,40,.08)}
+.iosHome.lhHomeV675 #iosCustomizeHome{background:#fff!important;color:var(--lh-accent,var(--accent))!important;border:1px solid var(--lh-line,var(--line))!important}
+.iosHome.lhHomeV675 .iosHomeGrid{gap:12px}
+.iosHome.lhHomeV675 .iosHomeGrid.lhHomeNoCalendar{grid-template-columns:minmax(0,1fr)}
+.iosHome.lhHomeV675 .iosHomeLeft{gap:12px}
+.iosHome.lhHomeV675 .iosCard{border-radius:16px;border-color:#e7e1df;padding:17px;box-shadow:0 5px 20px rgba(47,37,49,.055);overflow:hidden}
+.iosHome.lhHomeV675 .iosCardTitle h2{font-weight:750;letter-spacing:-.02em;font-size:17px}
+.iosHome.lhHomeV675 .iosCardTitle p{font-size:11px;line-height:1.45}
+.iosHome.lhHomeV675 .iosBadgeIcon:empty{display:none}
+.iosHome.lhHomeV675 .iosSpaceTile{border-radius:13px}
+.iosHome.lhHomeV675 .iosBottomGrid{gap:11px}
+.iosHome.lhHomeV675 .iosBookCover,.iosHome.lhHomeV675 .iosRecipeThumb{background:#f2ede7;overflow:hidden}
+.iosHome.lhHomeV675 .iosBookCover img,.iosHome.lhHomeV675 .iosRecipeThumb img{display:block;width:100%;height:100%;object-fit:cover}
+.iosHome.lhHomeV675 .iosTextBtn{color:var(--ios-home-accent,var(--lh-accent,var(--accent)));font-size:12px}
+.iosHome.lhHomeV675 .iosQuickRail button{border-radius:9px}
+.iosHome.lhHomeV675 .iosWeekDay{border-radius:9px}
+.iosHome.lhHomeV675 .iosDateBadge{background:#f3eee8}
+.iosHome.lhHomeV675 .iosDuePill{background:#eee9f7;color:var(--lh-accent,var(--accent))}
+/* Single overlay with clear controls and a footer that stays visible. */
+#lhHomeDrawerRoot{position:fixed;inset:0;z-index:12000;pointer-events:auto}
+#lhHomeDrawerRoot .lhHomeDrawerScrim{position:absolute;inset:0;background:rgba(34,30,38,.36)}
+#lhHomeDrawerRoot .lhHomeDrawer{position:absolute;right:0;top:0;bottom:0;width:min(530px,100vw);background:#fffefa;box-shadow:-18px 0 48px rgba(32,28,34,.16);display:flex;flex-direction:column;color:#312c37;font-family:var(--font-body,Inter,sans-serif);outline:0}
+#lhHomeDrawerRoot .lhHomeDrawerHeader{display:flex;gap:16px;justify-content:space-between;padding:29px 31px 18px}
+#lhHomeDrawerRoot .lhHomeDrawerEyebrow{color:var(--lh-accent,var(--accent));font-size:10px;font-weight:800;letter-spacing:.09em}
+#lhHomeDrawerRoot .lhHomeDrawerHeader h2{font-size:26px;margin:7px 0 5px;line-height:1.2;font-weight:760}
+#lhHomeDrawerRoot .lhHomeDrawerHeader p{font-size:13px;color:#7d7580;margin:0}
+#lhHomeDrawerRoot .lhHomeDrawerClose{height:34px;width:34px;background:var(--lh-soft,var(--accentSoft));border:0;border-radius:10px;font-size:23px;color:var(--lh-accent,var(--accent));flex:0 0 auto;line-height:1}
+#lhHomeDrawerRoot .lhHomeDrawerTabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:0 31px 17px;border-bottom:1px solid #ece5e7}
+#lhHomeDrawerRoot .lhHomeDrawerTabs button{border:0;border-radius:9px;background:transparent;color:#766e7b;padding:11px 5px;font-size:12px;font-weight:680;white-space:nowrap}
+#lhHomeDrawerRoot .lhHomeDrawerTabs button.active{color:var(--lh-accent,var(--accent));background:#f0ebf7}
+#lhHomeDrawerRoot .lhHomeDrawerScroll{min-height:0;flex:1;overflow:auto;padding:20px 31px 30px}
+#lhHomeDrawerRoot .lhHomeDrawerScroll h3{font-size:17px;font-weight:760;margin:0 0 5px}
+#lhHomeDrawerRoot .lhHomeDrawerScroll>p{font-size:12px;color:#807982;margin:0 0 17px;line-height:1.55}
+#lhHomeDrawerRoot .lhHomeDrawerScroll h4{font-size:13px;margin:20px 0 9px;color:#4a414d}
+#lhHomeDrawerRoot .lhHomeSettingRow{display:flex;align-items:center;gap:12px;background:#faf8f6;border-radius:11px;padding:13px 12px;margin-bottom:10px;min-height:64px}
+#lhHomeDrawerRoot .lhHomeOrderControls{display:flex;flex-direction:column;gap:3px}
+#lhHomeDrawerRoot .lhHomeOrderControls button{border:1px solid #e9e1e7;background:#fff;border-radius:5px;line-height:1;width:24px;height:21px;padding:0;font-size:14px}
+#lhHomeDrawerRoot .lhHomeOrderControls button:disabled{opacity:.25;cursor:default}
+#lhHomeDrawerRoot .lhHomeSettingCopy{display:grid;gap:4px;min-width:0;flex:1}
+#lhHomeDrawerRoot .lhHomeSettingCopy strong{font-size:13px;font-weight:750}
+#lhHomeDrawerRoot .lhHomeSettingCopy span{font-size:11px;color:#817882;line-height:1.4}
+#lhHomeDrawerRoot .lhHomeSwitch{position:relative;flex:0 0 42px;height:26px;cursor:pointer}
+#lhHomeDrawerRoot .lhHomeSwitch input{position:absolute;inset:0;opacity:0;cursor:pointer}
+#lhHomeDrawerRoot .lhHomeSwitch span{display:block;width:42px;height:26px;border-radius:15px;background:#dad4dc;transition:background .15s}
+#lhHomeDrawerRoot .lhHomeSwitch span:after{content:"";display:block;width:20px;height:20px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:left .15s}
+#lhHomeDrawerRoot .lhHomeSwitch input:checked+span{background:var(--lh-accent,var(--accent))}
+#lhHomeDrawerRoot .lhHomeSwitch input:checked+span:after{left:19px}
+#lhHomeDrawerRoot .lhHomeSwitch input:focus-visible+span{outline:3px solid color-mix(in srgb,var(--lh-accent,var(--accent)) 28%,var(--lh-panel,var(--paper)));outline-offset:2px}
+#lhHomeDrawerRoot .lhHomeQuickChecks{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+#lhHomeDrawerRoot .lhHomeQuickCheck{display:flex;align-items:center;gap:10px;border-radius:10px;background:#faf8f6;padding:13px 11px;font-size:13px}
+#lhHomeDrawerRoot .lhHomeQuickCheck input{width:17px;height:17px;accent-color:var(--lh-accent,var(--accent))}
+#lhHomeDrawerRoot .lhHomeChoiceSet{display:flex;flex-wrap:wrap;gap:7px}
+#lhHomeDrawerRoot .lhHomeChoiceSet button{background:#f5f2f6;border:1px solid transparent;border-radius:10px;padding:10px 13px;font-size:12px;color:#645b68}
+#lhHomeDrawerRoot .lhHomeChoiceSet button.selected{background:var(--lh-accent,var(--accent));color:#fff}
+#lhHomeDrawerRoot .lhHomeSwatches{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#lhHomeDrawerRoot .lhHomeSwatches>button{width:33px;height:33px;border-radius:50%;background:var(--swatch);border:3px solid white;box-shadow:0 0 0 1px #ddd5dc}
+#lhHomeDrawerRoot .lhHomeSwatches>button.selected{box-shadow:0 0 0 3px var(--lh-accent,var(--accent))}
+#lhHomeDrawerRoot .lhHomeCustomColor{display:flex;align-items:center;gap:6px;color:#756f79;font-size:12px}
+#lhHomeDrawerRoot .lhHomeCustomColor input{width:35px;height:34px;border:0;padding:0;background:none}
+#lhHomeDrawerRoot .lhHomeCustomNote{font-size:12px;color:#7f7782;background:var(--lh-soft,var(--accentSoft));padding:13px;border-radius:9px;line-height:1.55;margin-top:22px}
+#lhHomeDrawerRoot .lhHomeDrawerFooter{display:flex;gap:9px;justify-content:flex-end;padding:16px 31px 24px;border-top:1px solid #ece5e7;background:#fffefa}
+#lhHomeDrawerRoot .lhHomeDrawerFooter button{border-radius:10px;padding:11px 18px;font-weight:750;font-size:13px;min-height:43px}
+#lhHomeDrawerRoot .lhHomeReset{border:1px solid #e9e1e5;background:#fff;color:#635968}
+#lhHomeDrawerRoot .lhHomeSave{border:1px solid var(--lh-accent,var(--accent));background:var(--lh-accent,var(--accent));color:white}
+@media(max-width:740px){#lhHomeDrawerRoot .lhHomeDrawerHeader{padding:21px 18px 15px}#lhHomeDrawerRoot .lhHomeDrawerTabs{padding:0 18px 14px}#lhHomeDrawerRoot .lhHomeDrawerScroll{padding:20px 18px}#lhHomeDrawerRoot .lhHomeDrawerFooter{padding:14px 18px 20px}.iosHome.lhHomeV675 .iosHomeGrid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#lhHomeDrawerRoot .lhHomeSwitch span,#lhHomeDrawerRoot .lhHomeSwitch span:after{transition:none}}
+
+/* v676: visible default-home transformation and dependable controls */
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop{
+ background:linear-gradient(108deg,#7eb0b1 0%,#a6bec2 49%,#decfdd 100%)!important;
+ border:1px solid rgba(119,135,143,.12)!important;
+ box-shadow:0 9px 24px rgba(69,87,90,.12)!important;
+}
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop:after{
+ display:none!important;
+ content:none!important;
+ background-image:none!important;
+}
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop .iosHomeTitle,
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop .iosHomeGreeting,
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop .sub{
+ color:#ffffff!important;
+ text-shadow:none!important;
+}
+.iosHome.lhHomeV675 .iosCard{
+ border:1px solid #e6e0df;
+ box-shadow:0 7px 24px rgba(52,44,54,.065);
+}
+.iosHome.lhHomeV675 .iosCardTitle{gap:7px}
+.iosHome.lhHomeV675 .iosCardTitle p{color:#7f7883}
+.iosHome.lhHomeV675 .iosHomeTopActions #iosCustomizeHome{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ background:#fff!important;color:var(--lh-accent,var(--accent))!important;
+ border:1px solid var(--lh-line,var(--line))!important;
+ font-weight:750;cursor:pointer;min-height:38px;
+}
+#lhHomeDrawerRoot .lhHomeDrawer{z-index:12002!important}
+#lhHomeDrawerRoot .lhHomeDrawerScrim{z-index:12001!important}
+#lhHomeDrawerRoot .lhHomeDrawerFooter .lhHomeSave{
+ color:#fff!important;background:var(--lh-accent,var(--accent))!important;
+ border-color:var(--lh-accent,var(--accent))!important;
+}
+
+/* v677: a clearly visible homepage redesign, still using the user's real cards and images. */
+.iosHome.lhHomeV675{
+  --ios-home-accent:var(--lh-accent,var(--accent));
+  gap:20px!important;
+  padding:4px 0 24px!important;
+}
+.iosHome.lhHomeV675 .iosHomeTop{
+  min-height:205px!important;
+  padding:34px 38px!important;
+  border-radius:25px!important;
+  overflow:hidden;
+}
+.iosHome.lhHomeV675.lhHomeRefreshDefaultHero .iosHomeTop{
+  background:linear-gradient(116deg,#5e9fa7 0%,#84b4b8 43%,#b8c5ca 100%)!important;
+}
+.iosHome.lhHomeV675 .iosHomeTopActions{gap:9px}
+.iosHome.lhHomeV675 .iosHomeTopActions #iosCustomizeHome{
+  min-height:42px;
+  padding:10px 16px;
+  background:#fff!important;
+  color:var(--lh-accent,var(--accent))!important;
+  box-shadow:0 5px 16px rgba(52,42,68,.13);
+}
+.iosHome.lhHomeV675 .iosHomeTitle{
+  font-family:var(--font-display)!important;
+  font-size:clamp(37px,4vw,52px)!important;
+  font-weight:760!important;
+  line-height:1.06!important;
+}
+.iosHome.lhHomeV675 .iosHomeGreeting{font-size:20px!important;margin-top:12px!important}
+.iosHome.lhHomeV675 .iosHomeGrid{gap:18px!important}
+.iosHome.lhHomeV675 .iosHomeLeft,.iosHome.lhHomeV675 .iosHomeRight{gap:18px!important}
+.iosHome.lhHomeV675 .iosCard{
+  border:1px solid var(--lh-line,var(--line))!important;
+  border-radius:22px!important;
+  padding:23px 24px!important;
+  box-shadow:0 9px 30px rgba(64,52,70,.075)!important;
+  background:#fffefd;
+}
+.iosHome.lhHomeV675 .iosCardTitle h2{
+  font-size:19px!important;
+  letter-spacing:-.025em;
+}
+.iosHome.lhHomeV675 .iosBadgeIcon{
+  width:40px;height:40px;
+  border-radius:13px;
+  background:#eee8f5;
+}
+.iosHome.lhHomeV675 .iosSpaceGrid{gap:13px}
+.iosHome.lhHomeV675 .iosSpaceTile{
+  min-height:185px;
+  border:1px solid rgba(84,65,98,.08);
+  border-radius:17px!important;
+  box-shadow:0 7px 16px rgba(50,45,63,.075);
+  overflow:hidden;
+}
+.iosHome.lhHomeV675 .iosSpaceCover{height:96px}
+.iosHome.lhHomeV675 .iosSpaceBody{min-height:89px}
+.iosHome.lhHomeV675 .iosSpaceBody strong{font-size:15px}
+.iosHome.lhHomeV675 .iosUpcomingRow{
+  padding:13px 2px!important;
+}
+.iosHome.lhHomeV675 .iosDateBadge{background:#f1eaf5}
+.iosHome.lhHomeV675 .iosBottomGrid{gap:16px}
+.iosHome.lhHomeV675 .iosMiniCard{min-height:235px}
+.iosHome.lhHomeV675 .iosBookCover{height:120px}
+.iosHome.lhHomeV675 .iosRecipeThumb{height:125px}
+.iosHome.lhHomeV675 .iosBookCover img,
+.iosHome.lhHomeV675 .iosRecipeThumb img{
+  width:100%;height:100%;object-fit:cover;
+}
+.iosHome.lhHomeV675 .iosQuickRail button{
+  background:#f7f3fa;
+  border-color:var(--lh-line,var(--line));
+  color:var(--lh-accent,var(--accent));
+  min-height:39px;
+}
+#lhHomeDrawerRoot .lhHomeDrawer{
+  background:#fff;
+}
+#lhHomeDrawerRoot .lhHomeDrawerHeader{
+  background:linear-gradient(118deg,var(--lh-soft,var(--accentSoft)),#eaf5f3);
+}
+#lhHomeDrawerRoot .lhHomeDrawerTabs button.active{background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent))}
+#lhHomeDrawerRoot .lhHomeSettingRow{border:1px solid var(--lh-line,var(--line));background:var(--lh-panel,var(--paper))}
+@media(max-width:760px){
+  .iosHome.lhHomeV675 .iosHomeTop{padding:82px 20px 25px!important;min-height:230px!important}
+  .iosHome.lhHomeV675 .iosCard{padding:17px 16px!important;border-radius:18px!important}
+  .iosHome.lhHomeV675 .iosHomeGrid{gap:13px!important}
+  .iosHome.lhHomeV675 .iosHomeLeft,.iosHome.lhHomeV675 .iosHomeRight{gap:13px!important}
+  .iosHome.lhHomeV675 .iosSpaceGrid{gap:9px}
+  .iosHome.lhHomeV675 .iosSpaceTile{min-height:174px}
+  .iosHome.lhHomeV675 .iosBottomGrid{gap:12px}
+}
+
+/* v728: Quick Actions inherit the selected Home accent, not a fixed lavender. */
+#main .iosHome.lhHomeV675 .iosQuickRail button{
+  background:color-mix(in srgb,var(--ios-home-accent,var(--accent)) 10%,#fff);
+  border-color:color-mix(in srgb,var(--ios-home-accent,var(--accent)) 22%,#fff);
+  color:color-mix(in srgb,var(--ios-home-accent,var(--accent)) 75%,#222);
+}
+#main .iosHome.lhHomeV675 .iosQuickRail button:hover,
+#main .iosHome.lhHomeV675 .iosQuickRail button:active{
+  background:color-mix(in srgb,var(--ios-home-accent,var(--accent)) 20%,#fff);
+  border-color:color-mix(in srgb,var(--ios-home-accent,var(--accent)) 45%,#fff);
+}
+#main .iosHome.lhHomeV675 .iosQuickRail button:focus-visible{
+  outline:2px solid var(--ios-home-accent,var(--accent));outline-offset:2px;
+}

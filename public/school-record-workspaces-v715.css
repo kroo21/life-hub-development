@@ -1,0 +1,65 @@
+
+/* v715: School-only editors; no selectors apply to Assignment panels. */
+.v715-backdrop{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(36,31,42,.29);padding:20px;box-sizing:border-box}
+.v715-panel{width:min(936px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #eae4ed;border-radius:24px;background:#fffdfc;color:#322d39;box-shadow:0 18px 65px rgba(23,20,29,.16);font:13px/1.5 Inter,system-ui,sans-serif}
+.v715-panel *{box-sizing:border-box}
+.v715-panel.v715-compact{width:min(484px,100%)}
+.v715-panel>header{padding:12px 24px 18px;flex-shrink:0}
+.v715-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.v715-top small{font-size:10px;font-weight:750;color:#81788a}
+.v715-title{border-left:4px solid var(--v715-accent);padding-left:12px;min-height:60px}
+.v715-title h2{font-size:26px;line-height:1.25;margin:0 0 7px;color:#322d39;font-weight:750;overflow-wrap:anywhere}
+.v715-title p{font-size:12px;color:#81788a;margin:0}
+.v715-panel form{display:flex;flex-direction:column;min-height:0;margin:0}
+.v715-body{padding:0 24px 20px;overflow:auto;overscroll-behavior:contain;display:grid;gap:14px}
+.v715-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:0 0 16px;border-bottom:1px solid #eae4ed;min-width:0}
+.v715-summary:has(>:last-child:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.v715-summary:has(>:last-child:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.v715-tile,.v715-summary>.field{background:#f4f0ec;padding:12px 14px;border-radius:12px;min-width:0;min-height:74px;display:flex;flex-direction:column;gap:5px;margin:0}
+.v715-tile small,.v715-summary>.field label{font-size:11px;color:#81788a;font-weight:500}
+.v715-tile strong{font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.v715-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;min-width:0}
+.v715-column{display:grid;gap:14px;min-width:0;align-content:start}
+.v715-card{border:1px solid #eae4ed;border-radius:16px;background:#fffdfc;padding:17px 18px;min-width:0;display:grid;gap:10px;align-content:start}
+.v715-card h3{font:750 17px/1.3 Inter,system-ui,sans-serif;color:#322d39;margin:0 0 3px}
+.v715-card progress{height:8px;width:100%;accent-color:var(--v715-accent)}
+.v715-field,.v715-card>.field{display:grid;gap:5px;font-size:11px;font-weight:550;color:#81788a;min-width:0;margin:0}
+.v715-panel :is(input,select,textarea),#editorBack.v715-school-editor :is(.v715-card,.v715-summary) :is(input,select,textarea){min-width:0;width:100%;box-sizing:border-box;border:1px solid #eae4ed;border-radius:9px;padding:9px 11px;background:#f4f0ec;color:#322d39;font:13px/1.4 Inter,system-ui,sans-serif}
+.v715-panel textarea,#editorBack.v715-school-editor .v715-card textarea{resize:vertical;min-height:120px;background:#f7f5f2}
+.v715-panel :is(button,input,select,textarea):focus-visible,#editorBack.v715-school-editor :is(button,input,select,textarea):focus-visible{outline:2px solid var(--v715-accent);outline-offset:2px}
+.v715-panel button{cursor:pointer;font:650 12px Inter,system-ui,sans-serif;border:0;border-radius:10px;padding:12px 15px;color:#322d39;background:#f4f0ec}
+.v715-panel .v715-primary{background:var(--v715-accent);color:#fff}
+.v715-panel .v715-link{color:var(--v715-accent);background:none;text-align:left;padding:5px 0}
+.v715-panel footer{display:flex;justify-content:flex-end;gap:10px;padding:12px 24px 18px;border-top:1px solid #eae4ed;flex-shrink:0}
+.v715-panel footer button{min-width:100px;min-height:40px}
+.v715-muted,.v715-error{font-size:12px;color:#81788a;margin:0}
+.v715-error{color:#a34450}.v715-error:empty{display:none}
+#editorBack.v715-school-editor.show{align-items:center!important;justify-content:center!important;padding:20px!important}
+#editorBack.v715-school-editor>.modal{width:min(936px,100%)!important;max-height:calc(100dvh - 40px)!important;display:flex;flex-direction:column;overflow:hidden!important;padding:0!important;background:#fffdfc!important;color:#322d39!important;border:1px solid #eae4ed!important;border-radius:24px!important}
+#editorBack.v715-school-editor .lhp-universal-heading{padding:14px 24px 18px;flex-shrink:0;background:#fffdfc;border:0}
+#editorBack.v715-school-editor #editorEyebrow{font-size:10px;color:#81788a;margin:0 0 14px;letter-spacing:0}
+#editorBack.v715-school-editor #editorTitle{font-size:26px;line-height:1.25;border-left:4px solid var(--v715-accent);padding-left:12px;color:#322d39;overflow-wrap:anywhere}
+#editorBack.v715-school-editor .lhp-universal-subtitle{margin-left:16px;color:#81788a;font-size:12px}
+#editorBack.v715-school-editor #editorForm{display:flex;flex-direction:column;min-height:0;flex:1}
+#editorBack.v715-school-editor .lhp-universal-scroll{overflow:auto;min-height:0;padding:0 24px 18px;overscroll-behavior:contain}
+#editorBack.v715-school-editor #editorFields.v715-fields{display:flex!important;flex-direction:column;gap:15px;margin:0!important}
+#editorBack.v715-school-editor .v715-summary>.field :is(input,select){border:0;background:transparent;font-weight:650;padding:4px 0;font-size:15px}
+#editorBack.v715-school-editor .v715-card .field label{font:500 11px Inter,system-ui,sans-serif;color:#81788a}
+#editorBack.v715-school-editor .v715-card input[type="checkbox"]{width:16px;height:16px;accent-color:var(--v715-accent)}
+#editorBack.v715-school-editor .v715-attachments{border:1px solid #eae4ed;border-radius:16px;padding:16px 18px;background:#fffdfc}
+#editorBack.v715-school-editor .lhp-universal-footer{padding:12px 24px 18px;border-top:1px solid #eae4ed;background:#fffdfc;flex-shrink:0}
+#editorBack.v715-school-editor .lhp-universal-footer .btn.primary{background:var(--v715-accent)!important;color:#fff!important;border:0!important}
+#editorBack.v715-school-editor .lhp-universal-footer .btn{border-radius:10px;min-height:40px;font-size:12px}
+.v715-launch{margin:5px 6px}
+/* Weekly learning plan and priority use the same header, cards and footer. */
+.wfEditorPanel.v715-week-plan{width:min(936px,100%)}
+.wfEditorPanel.v715-week-priority{width:min(484px,100%)}
+.wfEditorPanel .v715-title{--v715-accent:var(--wf-editor-accent)}
+.wfEditorPanel .wfEditorHeader{padding:14px 24px 18px;border:0}
+.wfEditorPanel .wfEditorFields{padding:0 24px 18px;gap:14px;display:grid}
+.wfEditorPanel .v715-summary{--v715-accent:var(--wf-editor-accent)}
+.wfEditorPanel .v715-summary input{background:transparent;border:0;padding:4px 0;font-weight:650}
+.wfEditorPanel .v715-card h3{margin:0}
+.wfEditorPanel .v715-card label{color:#81788a;font-size:11px}
+.wfEditorPanel .wfEditorFooter{padding:12px 24px 18px}
+@media(max-width:700px){.v715-backdrop,#editorBack.v715-school-editor.show{padding:8px!important}.v715-panel,#editorBack.v715-school-editor>.modal{max-height:calc(100dvh - 16px)!important;border-radius:18px!important}.v715-grid{grid-template-columns:1fr}.v715-summary,.v715-summary:has(>:last-child:nth-child(3)){grid-template-columns:repeat(2,minmax(0,1fr))}.v715-title h2,#editorBack.v715-school-editor #editorTitle{font-size:21px}.v715-panel>header,.v715-body,#editorBack.v715-school-editor .lhp-universal-heading,#editorBack.v715-school-editor .lhp-universal-scroll,.wfEditorPanel .wfEditorFields{padding-inline:16px}.v715-panel footer,#editorBack.v715-school-editor .lhp-universal-footer,.wfEditorPanel .wfEditorFooter{padding-inline:16px;padding-bottom:max(12px,env(safe-area-inset-bottom))}}

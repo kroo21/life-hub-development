@@ -1,0 +1,23 @@
+/* V859: exact workspace navigation selected state; stronger than workspace-specific legacy rules. */
+#main#main#main :is(
+ [data-reading-tab],[data-personal-tab],[data-school-tab],[data-org-tab],
+ [data-inbox-status],[data-inbox-filter],[data-inbox-tab],
+ [data-content-view],[data-content-tab],[data-school-hub-tab],
+ [data-organizations-tab],[data-professional-tab]
+):is(.active,[aria-selected="true"],[aria-pressed="true"]),
+#main#main#main :is(.tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters,.personalTabs) > button.active,
+#main#main#main :is(.tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters,.personalTabs) > [role="tab"][aria-selected="true"]{
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ text-shadow:none!important;
+}
+#main#main#main :is(
+ [data-reading-tab],[data-personal-tab],[data-school-tab],[data-org-tab],
+ [data-inbox-status],[data-inbox-filter],[data-inbox-tab],
+ [data-content-view],[data-content-tab],[data-school-hub-tab],
+ [data-organizations-tab],[data-professional-tab]
+):is(.active,[aria-selected="true"],[aria-pressed="true"]) *,
+#main#main#main :is(.tabs,.schoolHubNav,.professionalTabsV522,.courseTabsV522,.bookFilters,.personalTabs) > button.active *{
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+}

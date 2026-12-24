@@ -1,0 +1,124 @@
+/* v795 Phase 2F: scoped to the workspace shell and new Design Studio sections. */
+.lh795-glyph{display:inline-block;flex:0 0 24px;width:24px;height:24px;background:currentColor;mask:var(--lh795-icon) center/contain no-repeat;-webkit-mask:var(--lh795-icon) center/contain no-repeat;vertical-align:middle}
+.lh795-glyph[data-icon=search]{width:16px;height:16px;flex-basis:16px}
+.lh795-editor{display:grid;gap:16px;min-width:0;color:var(--lh-ink,var(--ink));font-family:Inter,system-ui,sans-serif}
+.lh795-editor h2{font-size:24px;line-height:1.33;font-weight:600;margin:0}
+.lh795-editor h3{font-size:14px;line-height:20px;font-weight:600;margin:0}
+.lh795-editor .ds748-help{font-size:12px;line-height:18px;color:var(--lh-muted,var(--muted));margin:0}
+.lh795-section{display:grid;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--lh-line,var(--line))}
+.lh795-editor .ds748-text-field{display:grid;gap:4px;margin:0;min-width:0}
+.lh795-editor .ds748-text-field>span{font-size:14px;line-height:20px;font-weight:600}
+.lh795-editor input:not([type=checkbox]),.lh795-editor select{width:100%;min-width:0;height:44px;box-sizing:border-box;border:1px solid var(--lh-line,var(--line));border-radius:8px;background:var(--lh-panel,var(--paper));color:var(--lh-ink,var(--ink));padding:8px 12px;font:inherit}
+.lh795-edit-row{display:flex;align-items:center;gap:6px;min-height:48px;min-width:0;border:1px solid var(--lh-line,var(--line));border-radius:8px;padding:6px;background:var(--lh-panel,var(--paper))}
+.lh795-edit-row .lh795-glyph{width:18px;height:18px;flex-basis:18px}
+.lh795-drag{cursor:grab;color:var(--lh-muted,var(--muted));font-size:14px}
+.lh795-row-name{font-size:13px;font-weight:600;flex:1;min-width:0;overflow-wrap:anywhere}
+.lh795-row-state{font-size:10px;color:var(--lh-muted,var(--muted));flex-shrink:0}
+.lh795-moves{display:flex;gap:2px;flex-shrink:0}
+.lh795-move{border:0;background:transparent;color:var(--lh-muted,var(--muted));width:32px;min-height:40px;padding:0;font:inherit;border-radius:6px}
+.lh795-move:disabled{opacity:.35;cursor:default}
+.lh795-edit-row .ds775-ghost{font-size:12px;padding:4px!important;min-height:40px!important;white-space:nowrap}
+.lh795-edit-row.dragging{opacity:.5}.lh795-edit-row.drop-target{outline:2px solid var(--lh-accent,var(--accent))}
+.lh795-hidden-line{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lh795-toggle-row{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px;line-height:20px}
+.lh795-toggle-row input{width:44px!important;flex:0 0 44px}
+.lh795-logo-row{display:flex;gap:8px;align-items:center}
+.lh795-logo{display:grid;place-items:center;flex:0 0 48px;width:48px;height:48px;overflow:hidden;background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent));font:600 18px/1 Inter,system-ui,sans-serif;border-radius:8px}
+.lh795-logo img{display:block;object-fit:contain;width:100%;height:100%}
+.lh795-logo-actions{display:grid;gap:3px;justify-items:start;min-width:0}
+.lh795-logo-actions small{font-size:11px;color:var(--lh-muted,var(--muted))}
+.lh795-icon-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.lh795-icon-tile{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:64px;min-width:0;background:var(--lh-panel,var(--paper));border:1px solid var(--lh-line,var(--line));color:var(--lh-ink,var(--ink));border-radius:8px;padding:4px;font:400 10px/1.2 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.lh795-icon-tile[aria-pressed=true]{border:2px solid var(--lh-accent,var(--accent));padding:3px}
+.lh795-icon-tile:focus-visible,.lh795-move:focus-visible,.lh795-more-row:focus-visible{outline:2px solid var(--lh-accent,var(--accent));outline-offset:2px}
+.lh795-brand{display:flex;align-items:flex-start;flex-direction:column;gap:8px;min-width:0}
+.lh795-brand-copy{display:grid;gap:4px;min-width:0}.lh795-brand-copy strong{font-size:18px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}.lh795-brand-copy small{font-size:12px;line-height:18px;color:var(--lh-muted,var(--muted));overflow-wrap:anywhere}
+.lh795-brand-compact{flex-direction:row;align-items:center;gap:8px}.lh795-brand-compact .lh795-logo{width:36px;height:36px;flex-basis:36px;font-size:14px}
+body.lh795-workspace .side .brand{padding:0 4px 12px!important;display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;font-size:inherit!important;text-align:left!important}
+body.lh795-workspace .side .brand[hidden]{display:none!important}
+body.lh795-workspace .side .brand:before,body.lh795-workspace .side .brand:after{display:none!important;content:none!important}
+body.lh795-workspace .side .brand small{display:block;margin:0!important;font-weight:400}
+body.lh795-workspace .side .brand [hidden]{display:none!important}
+body.lh795-workspace #desktopNav{display:flex!important;flex-direction:column;gap:3px;overflow-y:auto;min-height:0}
+body.lh795-workspace #desktopNav .lh795-nav-button{display:flex!important;gap:10px;align-items:center;justify-content:flex-start;min-height:44px;flex-shrink:0;text-align:left;padding:8px 10px;color:var(--lh-ink,var(--ink))}
+body.lh795-workspace #desktopNav .lh795-nav-button .txt{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:13px}
+body.lh795-workspace :is(#desktopNav,#mobileNav) .lh795-nav-button::before,body.lh795-workspace :is(#desktopNav,#mobileNav) .lh795-nav-button::after{display:none!important;content:none!important}
+.lh795-nav-caption{display:block;color:var(--lh-muted,var(--muted));font-size:11px;text-transform:uppercase;padding:12px 10px 4px;letter-spacing:.035em}
+.lh795-more-symbol{display:grid;place-items:center;width:24px;height:24px;letter-spacing:1px;font-size:12px}
+.lh795-more-dialog{width:min(420px,calc(100vw - 24px));max-height:min(78dvh,700px);margin:auto;padding:24px;overflow-y:auto;border:1px solid var(--lh-line,var(--line));border-radius:16px;background:var(--lh-panel,var(--paper));color:var(--lh-ink,var(--ink));font-family:Inter,system-ui,sans-serif;box-shadow:0 12px 40px #0002}
+.lh795-more-dialog::backdrop{background:#0005}.lh795-more-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.lh795-more-head h2{font-size:24px;margin:0}.lh795-more-dialog h3{font-size:12px;text-transform:uppercase;color:var(--lh-muted,var(--muted));margin:16px 0 4px}
+.lh795-more-row{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px;border:0;background:transparent;color:inherit;font:500 14px/20px Inter,system-ui,sans-serif;text-align:left;border-radius:8px}
+.lh795-more-row:hover{background:var(--lh-soft,var(--accentSoft))}.lh795-chevron{margin-left:auto;color:var(--lh-muted,var(--muted))}
+.lh795-space-glyph{position:absolute;top:12px;left:12px;color:inherit;z-index:1}.lhHomeFeatureIconV693 .lh795-glyph{width:24px;height:24px}
+#main .ds748-tabs{min-width:0}#main .lh775-studio .ds775-toolbar .ds748-tabs{flex:0 0 100%}
+#main .lh775-studio .ds748-stage.ds775-stage.lh795-personal-preview:not([data-device=mobile]){display:grid;grid-template-columns:minmax(120px,23%) minmax(0,1fr);align-items:stretch}
+#main .lh775-studio .ds748-stage.ds775-stage.lh795-personal-preview[data-sidebar=compact]:not([data-device=mobile]){grid-template-columns:76px minmax(0,1fr)}
+.lh795-preview-rail,.lh795-preview-brand{background:var(--ds-paper);border-right:1px solid var(--ds-line);padding:16px 12px;min-width:0}
+.lh795-preview-rail .lh795-brand-copy strong,.lh795-preview-brand .lh795-brand-copy strong{font-size:16px;color:var(--ds-ink)}
+.lh795-preview-rail .lh795-brand-copy small,.lh795-preview-brand .lh795-brand-copy small{color:var(--ds-muted);font-size:11px}
+.lh795-preview-links,.lh795-preview-menu{display:grid;gap:4px;margin-top:12px;min-width:0}
+.lh795-preview-menu[hidden]{display:none}
+.lh795-preview-link,.lh795-preview-more{display:flex;align-items:center;gap:8px;min-height:38px;padding:8px;border:0;border-radius:6px;color:var(--ds-ink);background:transparent;text-align:left;font-size:12px;min-width:0}
+.lh795-preview-link span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lh795-preview-link .lh795-glyph{width:18px;height:18px;flex-basis:18px}
+.lh795-preview-link:first-child{background:color-mix(in srgb,var(--ds-accent) 12%,var(--ds-paper))}
+.lh795-personal-preview[data-sidebar=compact] .lh795-preview-rail .lh795-brand-copy{display:none}
+.lh795-personal-preview[data-sidebar=compact] .lh795-preview-link{display:grid;justify-items:center;text-align:center;font-size:10px;padding:4px;gap:4px}
+.lh795-personal-preview[data-device=mobile] .lh795-preview-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--ds-paper);border-top:1px solid var(--ds-line);margin:0;padding:6px}
+.lh795-personal-preview[data-device=mobile] .lh795-preview-link,.lh795-personal-preview[data-device=mobile] .lh795-preview-more{display:grid;justify-items:center;text-align:center;font-size:10px;padding:4px;gap:4px}
+.lh795-personal-preview[data-device=mobile] .lh795-preview-menu{background:var(--ds-paper);padding:8px;margin:0}
+#main .lh795-personal-preview .ds748-stage-area{min-width:0;overflow:hidden;padding:16px}
+@media(min-width:761px){
+ body.lh795-workspace.lh795-compact-sidebar .side{width:76px!important;padding:12px 8px!important}
+ body.lh795-workspace.lh795-compact-sidebar .main{margin-left:76px!important}
+ body.lh795-compact-sidebar .side .lh795-brand-copy,body.lh795-compact-sidebar .sideFoot{display:none!important}
+ body.lh795-compact-sidebar #desktopNav .lh795-nav-button{display:grid!important;justify-items:center;justify-content:center!important;gap:4px;padding:8px 2px}
+ body.lh795-compact-sidebar #desktopNav .lh795-nav-button .txt{font-size:10px}
+ body.lh795-compact-sidebar .globalSearchBtn{font-size:10px!important;padding:6px!important;min-width:0}
+ body.lh795-compact-sidebar .globalSearchBtn kbd{display:none}
+}
+@media(min-width:761px) and (max-width:1000px){
+ body.lh795-workspace:not(.lh795-compact-sidebar) .side{width:180px!important;padding:14px 10px!important}
+ body.lh795-workspace:not(.lh795-compact-sidebar) .main{margin-left:180px!important}
+ body.lh795-workspace:not(.lh795-compact-sidebar) .side .brand small{display:block!important}
+}
+@media(max-width:760px){
+ body.lh795-workspace #mobileNav{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ body.lh795-workspace #mobileNav .lh795-nav-button{display:grid!important;justify-items:center;align-content:center;gap:3px;min-width:0;min-height:44px;padding:4px!important}
+ body.lh795-workspace #mobileNav .lh795-nav-button .txt{font-size:10px;white-space:nowrap;display:block}
+ body.lh795-workspace #mobileNav .lh795-glyph{width:20px;height:20px}
+ .lh795-more-dialog{margin:auto auto max(12px,env(safe-area-inset-bottom));max-height:80dvh}
+ #main .lh775-studio .ds748-content:has(.lh795-editor) .ds748-preview{order:1}
+ #main .lh775-studio .ds748-content:has(.lh795-editor) .ds748-editor{order:0}
+ .lh795-edit-row{min-height:56px}
+ .lh795-move{width:36px;min-height:44px}
+}
+@media(max-width:360px){.lh795-icon-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lh795-edit-row{flex-wrap:wrap}}
+
+/* v796: bound the fixed sidebar to the viewport. Only the navigation list
+   scrolls; branding, search, and footer retain their own space. On an unusually
+   short viewport the sidebar itself can also scroll rather than clipping rows. */
+@media(min-width:761px){
+ body.lh795-workspace .app>.side{
+   display:flex!important;flex-direction:column!important;align-items:stretch;
+   height:auto;min-height:0;max-height:100vh;max-height:100dvh;
+   overflow-x:hidden!important;overflow-y:auto!important;
+   overscroll-behavior-y:contain;
+ }
+ body.lh795-workspace .app>.side>.brand,
+ body.lh795-workspace .app>.side>.globalSearchBtn,
+ body.lh795-workspace .app>.side>.sideFoot{flex:0 0 auto;min-width:0}
+ body.lh795-workspace .app>.side>#desktopNav{
+   flex:1 1 0%;min-height:44px!important;min-width:0;
+   max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important;
+   overscroll-behavior-y:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
+   scrollbar-width:thin;scrollbar-color:var(--lh-line,var(--line)) transparent;
+   scroll-behavior:auto;scroll-padding-block:4px;padding-block:4px;
+ }
+ body.lh795-workspace .app>.side>#desktopNav>*{flex-shrink:0}
+ body.lh795-workspace .app>.side>.sideFoot{
+   position:static!important;inset:auto!important;margin-top:12px;
+ }
+ body.lh795-workspace .app>.side>#desktopNav::-webkit-scrollbar{width:6px}
+ body.lh795-workspace .app>.side>#desktopNav::-webkit-scrollbar-thumb{background:var(--lh-line,var(--line));border-radius:6px}
+}

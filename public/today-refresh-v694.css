@@ -1,0 +1,56 @@
+/* Today v694 — updated to align with Life Hub Home while preserving data and actions. */
+#main .today.lhTodayV694{max-width:1460px;margin:0 auto;padding:12px 16px 42px;display:grid;gap:16px;color:#302d37}
+#main .lhTodayV694 .lhTodayHeroV694{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;min-height:176px;padding:29px 32px;border-radius:24px;background:linear-gradient(112deg,#76aead 0%,#b7c5c6 53%,var(--lh-soft,var(--accentSoft)) 100%);color:#fff}
+#main .lhTodayV694 .lhTodayEyebrowV694{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.5;color:var(--lh-accent,var(--accent))}
+#main .lhTodayV694 .lhTodayHeroV694 .lhTodayEyebrowV694{color:#f5ffff}
+#main .lhTodayV694 .lhTodayHeroV694 h1{font-family:var(--font-body,Inter,sans-serif);font-size:35px;letter-spacing:-.038em;font-weight:790;line-height:1.15;margin:7px 0 8px;color:#fff}
+#main .lhTodayV694 .lhTodayHeroV694 p{margin:0;font-size:14px;color:rgba(255,255,255,.94)}
+#main .lhTodayV694 .lhTodayHeroActionsV694{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#main .lhTodayV694 .lhTodayHeroActionsV694 button{min-height:42px;padding:10px 15px;border:1px solid rgba(255,255,255,.7);border-radius:11px;background:#fff;color:var(--lh-accent,var(--accent));font-size:13px;font-weight:760;white-space:nowrap}
+#main .lhTodayV694 .lhTodayHeroActionsV694 button+button{background:rgba(255,255,255,.18);color:#fff}
+#main .lhTodayV694 .lhTodayStatsV694{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#main .lhTodayV694 .lhTodayStatV694{background:#fffdfa;border:1px solid #eee8e9;border-radius:20px;padding:20px;display:flex;align-items:center;gap:16px;min-width:0;box-shadow:0 4px 16px rgba(41,32,42,.035)}
+#main .lhTodayV694 .lhTodayStatIconV694{flex:0 0 49px;width:49px;height:49px;border-radius:15px;background:#f1edf6;color:var(--lh-accent,var(--accent));display:grid;place-items:center;font-size:23px}
+#main .lhTodayV694 .lhTodayStatV694:nth-child(2) .lhTodayStatIconV694{background:#eaf1ed;color:#648980}
+#main .lhTodayV694 .lhTodayStatV694:nth-child(3) .lhTodayStatIconV694{background:#f6efe9;color:#b28d73}
+#main .lhTodayV694 .lhTodayStatV694>div{display:grid;gap:1px;min-width:0}
+#main .lhTodayV694 .lhTodayStatV694 small{font-size:12px;color:#716a75;font-weight:660}
+#main .lhTodayV694 .lhTodayStatV694 strong{font-size:30px;line-height:1.15;font-weight:800;color:#312d37}
+#main .lhTodayV694 .lhTodayStatV694 div>span{font-size:11px;color:#8c858c}
+#main .lhTodayV694 .lhTodayColumnsV694{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(305px,.92fr);align-items:start;gap:16px}
+#main .lhTodayV694 .lhTodayMainV694,#main .lhTodayV694 .lhTodayAsideV694{display:grid;gap:16px;min-width:0}
+#main .lhTodayV694 .lhTodayPanelV694{background:#fffdfa;border:1px solid #eee8e9;border-radius:20px;padding:24px;min-width:0;box-shadow:0 4px 16px rgba(41,32,42,.035)}
+#main .lhTodayV694 .lhTodayPanelHeadingV694,#main .lhTodayV694 .lhTodayHeadingV694{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+#main .lhTodayV694 .lhTodayPanelV694 h2{font:780 20px/1.25 var(--font-body,Inter,sans-serif);letter-spacing:-.025em;color:#33303a;margin:5px 0 5px}
+#main .lhTodayV694 .lhTodayPanelV694 p{font-size:12px;line-height:1.5;color:#837a84;margin:0}
+#main .lhTodayV694 .lhTodayHeadingV694>button,#main .lhTodayV694 .lhTodayNextV694>button{border:0;background:#f3edf6;color:var(--lh-accent,var(--accent));border-radius:10px;padding:9px 11px;font-size:12px;font-weight:740;white-space:nowrap}
+#main .lhTodayV694 .lhTodayTaskRowV694{display:flex;align-items:center;gap:14px;padding:17px 0;border-bottom:1px solid #eee9eb;min-width:0}
+#main .lhTodayV694 .lhTodayTaskRowV694:last-child{border-bottom:0}
+#main .lhTodayV694 .lhTodayTaskRowV694 input{width:20px;height:20px;accent-color:var(--lh-accent,var(--accent));flex:0 0 20px;cursor:pointer}
+#main .lhTodayV694 .lhTodayTaskCopyV694{display:grid;gap:5px;flex:1;min-width:0}
+#main .lhTodayV694 .lhTodayTaskCopyV694 strong,#main .lhTodayV694 .lhTodayAgendaCopyV694 strong{font-size:14px;line-height:1.4;color:#37333e;font-weight:740}
+#main .lhTodayV694 .lhTodayTaskCopyV694 small,#main .lhTodayV694 .lhTodayAgendaCopyV694 small{font-size:11px;color:#847c87;line-height:1.4}
+#main .lhTodayV694 .lhTodayTaskRowV694>button{background:transparent;border:1px solid var(--lh-soft,var(--accentSoft));border-radius:9px;padding:8px 12px;color:var(--lh-accent,var(--accent));font-size:12px;font-weight:720}
+#main .lhTodayV694 .lhTodayAgendaRowV694{display:grid;grid-template-columns:90px 18px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-bottom:1px solid #efe8ec;background:transparent;padding:17px 2px}
+#main .lhTodayV694 .lhTodayAgendaRowV694:last-child{border-bottom:0}
+#main .lhTodayV694 .lhTodayAgendaRowV694 time{font-size:12px;font-weight:780;color:#655b6d}
+#main .lhTodayV694 .lhTodayAgendaDotV694{display:block;width:10px;height:10px;background:color-mix(in srgb,var(--lh-accent,var(--accent)) 37%,var(--lh-panel,var(--paper)));border-radius:50%;box-shadow:0 0 0 4px #f2edf7}
+#main .lhTodayV694 .lhTodayAgendaCopyV694{display:grid;gap:4px;min-width:0}
+#main .lhTodayV694 .lhTodayAgendaRowV694>span:last-child{color:var(--lh-accent,var(--accent));font-size:18px}
+#main .lhTodayV694 .lhTodayNextV694{background:#f3eff5}
+#main .lhTodayV694 .lhTodayNextV694 h2{margin-bottom:15px}
+#main .lhTodayV694 .lhTodayNextTimeV694{font-size:27px;font-weight:810;color:var(--lh-accent,var(--accent));margin:8px 0}
+#main .lhTodayV694 .lhTodayNextV694>strong{display:block;font-size:16px;line-height:1.45;margin-bottom:5px}
+#main .lhTodayV694 .lhTodayNextV694>button{margin-top:15px;background:#fff}
+#main .lhTodayV694 .lhTodayTomorrowV694{display:grid}
+#main .lhTodayV694 .lhTodayTomorrowV694 button{border:0;border-bottom:1px solid #eee9eb;background:transparent;display:flex;justify-content:space-between;gap:12px;padding:12px 0;text-align:left}
+#main .lhTodayV694 .lhTodayTomorrowV694 button:last-child{border:0}
+#main .lhTodayV694 .lhTodayTomorrowV694 button span{font-size:12px;font-weight:700;line-height:1.4}
+#main .lhTodayV694 .lhTodayTomorrowV694 button small{font-size:11px;color:#877b8c;white-space:nowrap}
+#main .lhTodayV694 .lhTodayQuickGridV694{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}
+#main .lhTodayV694 .lhTodayQuickGridV694 button{background:#f3eff6;border:1px solid var(--lh-soft,var(--accentSoft));border-radius:11px;padding:12px 8px;color:var(--lh-accent,var(--accent));font-size:12px;font-weight:760;min-height:43px}
+#main .lhTodayV694 .lhTodayEmptyV694{padding:18px 0;color:#837989;font-size:13px;line-height:1.5}
+#main .lhTodayV694 button:focus-visible{outline:3px solid var(--lh-accent,var(--accent));outline-offset:2px}
+@media(max-width:1000px){#main .lhTodayV694 .lhTodayColumnsV694{grid-template-columns:minmax(0,1fr) minmax(270px,.8fr)}}
+@media(max-width:780px){#main .today.lhTodayV694{padding:10px}#main .lhTodayV694 .lhTodayColumnsV694{grid-template-columns:1fr}#main .lhTodayV694 .lhTodayHeroV694{flex-direction:column;align-items:flex-start;justify-content:center;min-height:175px;padding:22px}#main .lhTodayV694 .lhTodayStatsV694{grid-template-columns:repeat(3,minmax(0,1fr))}#main .lhTodayV694 .lhTodayStatV694{padding:13px;gap:8px}#main .lhTodayV694 .lhTodayStatIconV694{width:35px;height:35px;flex-basis:35px;font-size:18px}#main .lhTodayV694 .lhTodayPanelV694{padding:19px}}
+@media(max-width:520px){#main .lhTodayV694 .lhTodayHeroV694 h1{font-size:29px}#main .lhTodayV694 .lhTodayStatsV694{grid-template-columns:1fr}#main .lhTodayV694 .lhTodayStatV694{padding:13px 17px}#main .lhTodayV694 .lhTodayAgendaRowV694{grid-template-columns:64px 12px minmax(0,1fr) 12px;gap:8px}#main .lhTodayV694 .lhTodayHeadingV694{flex-wrap:wrap}}

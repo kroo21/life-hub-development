@@ -1,0 +1,185 @@
+/* Kitchen v644 — approved Life Hub Figma Recipe Book.
+ * Scoped under Kitchen to avoid altering School, Personal or gradebook UI.
+ */
+#spaceBody.lhk-v644{--lhk-ink:#382e3e;--lhk-muted:#8b8090;--lhk-cream:#f7f4f0;--lhk-lav:var(--lh-soft,var(--accentSoft));--lhk-sage:#deece1;--lhk-green:#507e66;--lhk-line:#efeaf0;color:var(--lhk-ink);}
+#spaceBody.lhk-v644 .lhk-shell{font:400 13px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;color:var(--lhk-ink);background:var(--lhk-cream);border-radius:22px;padding:25px 23px 36px;min-height:700px;overflow:hidden}
+#spaceBody.lhk-v644 .lhk-shell *,#lhk-drawer *{box-sizing:border-box}
+#spaceBody.lhk-v644 .lhk-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin:2px 0 25px}
+#spaceBody.lhk-v644 .lhk-heading h2{font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.2;margin:5px 0 10px;color:var(--lhk-ink)}
+#spaceBody.lhk-v644 .lhk-heading p{font-size:12px;margin:0;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-kicker{font-size:10px;letter-spacing:.08em;color:var(--lhk-green);font-weight:800}
+#spaceBody.lhk-v644 .lhk-add,#lhk-drawer .lhk-add{border:0;border-radius:12px;background:var(--lhk-sage,#deece1);color:var(--lhk-green,#507e66);font:700 12px Inter,system-ui,sans-serif;padding:12px 19px;min-height:42px;cursor:pointer}
+#spaceBody.lhk-v644 .lhk-tabs{display:flex;gap:8px;align-items:center;background:white;border-radius:14px;padding:10px;margin-bottom:15px;overflow-x:auto;scrollbar-width:thin}
+#spaceBody.lhk-v644 .lhk-tabs button{flex:1;min-width:145px;border:0;background:transparent;border-radius:10px;padding:12px 13px;color:var(--lhk-muted);font:600 12px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#spaceBody.lhk-v644 .lhk-tabs button.active{color:var(--lhk-accent,var(--lh-accent,var(--accent)));background:color-mix(in srgb,var(--lhk-accent,var(--lh-accent,var(--accent))) 15%,white)}
+#spaceBody.lhk-v644 .lhk-body{display:flex;flex-direction:column;gap:15px}
+#spaceBody.lhk-v644 .lhk-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;padding:10px;border-radius:14px}
+#spaceBody.lhk-v644 .lhk-search-wrap{display:flex;align-items:center;gap:10px;padding:0 12px;background:#f9f7fa;border-radius:10px;height:43px;flex:1;min-width:200px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-search-wrap input{height:100%;border:0;outline:0;min-width:0;width:100%;background:none;color:var(--lhk-ink);font:400 12px Inter,system-ui,sans-serif}
+#spaceBody.lhk-v644 .lhk-outline,#lhk-drawer .lhk-outline{border:1px solid var(--lhk-line,#efeaf0);background:#f9f7fa;border-radius:10px;padding:10px 12px;min-height:38px;color:#6c6070;font:600 11px Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#spaceBody.lhk-v644 .lhk-toolbar select,#spaceBody.lhk-v644 .lhk-filters select,#lhk-drawer select{border:1px solid #efeaf0;background:#f9f7fa;color:#6c6070;border-radius:10px;padding:10px;font:600 11px Inter,system-ui,sans-serif;min-height:39px}
+#spaceBody.lhk-v644 .lhk-filters{background:#fff;border-radius:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px}
+#spaceBody.lhk-v644 .lhk-filters button{border:0;border-radius:10px;background:#f9f7fa;padding:11px 15px;color:#827888;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}
+#spaceBody.lhk-v644 .lhk-filters button.active,#spaceBody.lhk-v644 .lhk-inline-layout button.active{background:color-mix(in srgb,var(--lhk-accent,var(--lh-accent,var(--accent))) 16%,white);color:var(--lhk-accent,var(--lh-accent,var(--accent)))}
+#spaceBody.lhk-v644 .lhk-inline-layout{display:flex;align-items:center;justify-content:flex-end;gap:7px;font-size:10px;color:var(--lhk-muted);margin-top:-5px}
+#spaceBody.lhk-v644 .lhk-inline-layout button{border:0;border-radius:7px;color:var(--lhk-muted);background:#fff;cursor:pointer;padding:7px 11px;font-size:11px}
+#spaceBody.lhk-v644 .lhk-results-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0 14px}
+#spaceBody.lhk-v644 .lhk-results-heading strong{font-size:18px;font-weight:800}
+#spaceBody.lhk-v644 .lhk-results-heading span{font-size:11px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+#spaceBody.lhk-v644 .lhk-recipe-card{background:white;border-radius:17px;overflow:hidden;min-width:0;box-shadow:0 1px 0 rgba(66,51,70,.02);cursor:pointer;outline-offset:3px}
+#spaceBody.lhk-v644 .lhk-recipe-card:hover{box-shadow:0 9px 24px rgba(52,40,63,.09);transform:translateY(-1px)}
+#spaceBody.lhk-v644 .lhk-recipe-meta{padding:13px 15px 15px;display:flex;flex-direction:column;gap:5px}
+#spaceBody.lhk-v644 .lhk-recipe-meta strong{font-size:14px;line-height:1.3;overflow-wrap:anywhere;font-weight:750}
+#spaceBody.lhk-v644 .lhk-recipe-meta small,#spaceBody.lhk-v644 .lhk-recipe-row small{color:var(--lhk-muted);font-size:11px}
+#spaceBody.lhk-v644 .lhk-recipe-category{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--lhk-muted);text-transform:uppercase;font-size:10px;font-weight:700}
+#spaceBody.lhk-v644 .lhk-heart{border:0;background:none;color:var(--lhk-accent,var(--lh-accent,var(--accent)));font-size:22px;line-height:1;padding:0 4px;cursor:pointer}
+#spaceBody.lhk-v644 .lhk-heart.on{color:#b77e92}
+#spaceBody.lhk-v644 .lhk-photo{width:100%;aspect-ratio:var(--lhk-photo-ratio,4/3);background:#f8e8e0;position:relative;overflow:hidden;display:grid;place-items:center}
+#spaceBody.lhk-v644 .lhk-photo img,#lhk-drawer .lhk-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#spaceBody.lhk-v644 .lhk-photo-fallback,#lhk-drawer .lhk-photo-fallback{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;color:#9b8793;width:100%;height:100%;font-family:Inter,system-ui,sans-serif}
+#spaceBody.lhk-v644 .lhk-photo-fallback span,#lhk-drawer .lhk-photo-fallback span{font-size:32px}
+#spaceBody.lhk-v644 .lhk-photo-fallback small,#lhk-drawer .lhk-photo-fallback small{font-weight:700;font-size:9px;letter-spacing:.05em}
+#spaceBody.lhk-v644 .lhk-photo-sm{height:74px;aspect-ratio:4/3;width:103px;flex:none;border-radius:10px}
+#spaceBody.lhk-v644 .lhk-list{display:flex;flex-direction:column;gap:9px}
+#spaceBody.lhk-v644 .lhk-recipe-row{display:flex;align-items:center;gap:14px;padding:11px;background:white;border-radius:12px;cursor:pointer}
+#spaceBody.lhk-v644 .lhk-recipe-row-title{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+#spaceBody.lhk-v644 .lhk-recipe-row-title strong{font-size:13px}
+#spaceBody.lhk-v644 .lhk-status{font-size:11px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+#spaceBody.lhk-v644 .lhk-board-column{background:#fff;border-radius:16px;padding:16px;min-width:0;display:flex;flex-direction:column;gap:12px}
+#spaceBody.lhk-v644 .lhk-board-column h3{font-size:15px;margin:0;font-weight:800}
+#spaceBody.lhk-v644 .lhk-board-column h3 span{font-size:11px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-board-item{background:#f9f7fa;border-radius:10px;padding:9px;display:flex;gap:10px;align-items:center;cursor:pointer;min-width:0}
+#spaceBody.lhk-v644 .lhk-board-item .lhk-photo{width:88px;height:73px;flex:none}
+#spaceBody.lhk-v644 .lhk-board-item div:last-child{display:flex;min-width:0;flex-direction:column;gap:7px}
+#spaceBody.lhk-v644 .lhk-board-item strong{font-size:12px;overflow-wrap:anywhere}
+#spaceBody.lhk-v644 .lhk-board-item small{font-size:10px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-surface{background:#fff;padding:19px 22px;border-radius:16px}
+#spaceBody.lhk-v644 .lhk-surface h3{font-size:17px;font-weight:800;margin:0 0 6px;color:var(--lhk-ink)}
+#spaceBody.lhk-v644 .lhk-surface>p{font-size:11px;color:var(--lhk-muted);margin:0 0 17px}
+#spaceBody.lhk-v644 .lhk-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#spaceBody.lhk-v644 .lhk-metrics>div{background:#fff;padding:15px;border-radius:13px;display:flex;flex-direction:column;gap:10px}
+#spaceBody.lhk-v644 .lhk-metrics small{font-size:10px;color:var(--lhk-muted);font-weight:800}
+#spaceBody.lhk-v644 .lhk-metrics strong{font-size:25px}
+#spaceBody.lhk-v644 .lhk-basic-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px;border-radius:11px;background:#f9f7fa;margin:8px 0}
+#spaceBody.lhk-v644 .lhk-basic-row>div:first-child{display:flex;flex-direction:column;gap:5px;flex:1;min-width:0}
+#spaceBody.lhk-v644 .lhk-basic-row strong{font-size:12px;font-weight:700}
+#spaceBody.lhk-v644 .lhk-basic-row small{color:var(--lhk-muted);font-size:10px}
+#spaceBody.lhk-v644 .lhk-basic-row label{display:flex;align-items:center;gap:10px;flex:1}
+#spaceBody.lhk-v644 .lhk-pantry-badge{font-size:10px;color:#8a8290;background:#ece8ef;padding:7px 10px;border-radius:999px;white-space:nowrap}
+#spaceBody.lhk-v644 .lhk-pantry-badge.good{color:#507e66;background:#deece1}
+#spaceBody.lhk-v644 .lhk-pantry-badge.warn{color:#aa7054;background:#f8e8e0}
+#spaceBody.lhk-v644 .lhk-done{text-decoration:line-through;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-ready{background:#deece1}
+#spaceBody.lhk-v644 .lhk-ready strong{font-size:12px;color:var(--lhk-green);font-weight:800}
+#spaceBody.lhk-v644 .lhk-make-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#spaceBody.lhk-v644 .lhk-make-card{background:#fff;border-radius:14px;padding:12px;display:flex;gap:14px;min-width:0}
+#spaceBody.lhk-v644 .lhk-make-card>div:last-child{flex:1;min-width:0;display:flex;flex-direction:column;gap:9px}
+#spaceBody.lhk-v644 .lhk-make-card strong{font-size:13px}
+#spaceBody.lhk-v644 .lhk-make-card small{font-size:11px;color:var(--lhk-muted)}
+#spaceBody.lhk-v644 .lhk-progress{height:7px;border-radius:5px;overflow:hidden;background:var(--lh-soft,var(--accentSoft))}
+#spaceBody.lhk-v644 .lhk-progress span{display:block;height:100%;background:#507e66;border-radius:5px}
+#spaceBody.lhk-v644 .lhk-make-actions{display:flex;gap:7px;align-items:center;justify-content:space-between;font-size:11px;color:#507e66}
+#spaceBody.lhk-v644 .lhk-empty{padding:34px 20px;border-radius:14px;background:#fff;color:var(--lhk-muted);text-align:center;font-size:12px}
+#spaceBody.lhk-v644 .lhk-gallery.compact{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#spaceBody.lhk-v644 .lhk-gallery.compact .lhk-recipe-meta{padding:9px}
+#spaceBody.lhk-v644 :is(button,input,select,article[tabindex]):focus-visible,#lhk-drawer :is(button,input,select,textarea):focus-visible{outline:2px solid var(--lhk-accent,var(--lh-accent,var(--accent)));outline-offset:3px}
+/* Fixed, scrollable right-side recipe detail panel */
+#lhk-drawer{position:fixed;inset:0;z-index:120;display:flex;justify-content:flex-end;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#382e3e}
+#lhk-drawer .lhk-scrim{position:absolute;inset:0;background:rgba(35,28,43,.33)}
+#lhk-drawer .lhk-panel{position:relative;width:min(520px,100vw);height:100vh;height:100dvh;display:flex;flex-direction:column;min-height:0;background:white;box-shadow:-18px 0 50px rgba(35,29,43,.12);overflow:hidden;outline:0}
+#lhk-drawer .lhk-panel>header{padding:24px 23px 20px;flex:none;border-bottom:1px solid #efeaf0}
+#lhk-drawer .lhk-panel-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;font-weight:800;letter-spacing:.06em;color:#507e66}
+#lhk-drawer .lhk-panel-top button{border:0;background:#f9f7fa;border-radius:9px;width:35px;height:35px;font-size:22px;color:#776d7b;cursor:pointer}
+#lhk-drawer .lhk-panel h2{font-size:23px;font-weight:800;letter-spacing:-.025em;margin:10px 0 0}
+#lhk-drawer .lhk-panel-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:20px 23px 35px}
+#lhk-drawer .lhk-panel>footer{padding:16px 23px max(17px,env(safe-area-inset-bottom));border-top:1px solid #efeaf0;display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:none}
+#lhk-drawer .lhk-cover-large .lhk-photo{height:230px;width:100%;border-radius:13px;overflow:hidden}
+#lhk-drawer .lhk-recipe-tags{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}
+#lhk-drawer .lhk-recipe-tags span{font-size:10px;color:#675b6e;background:#f9f7fa;border-radius:9px;padding:9px 10px}
+#lhk-drawer .lhk-recipe-quick{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 18px}
+#lhk-drawer .lhk-detail-section{padding:17px 0;border-top:1px solid #efeaf0}
+#lhk-drawer .lhk-detail-section h3{font-size:16px;font-weight:800;margin:0 0 8px}
+#lhk-drawer .lhk-detail-section h3 small{font-size:10px;font-weight:400;color:#8b8090;margin-left:9px}
+#lhk-drawer .lhk-detail-section>p{font-size:11px;color:#8b8090;line-height:1.6}
+#lhk-drawer .lhk-ingredient-line{padding:11px;background:#f9f7fa;border-radius:10px;margin:9px 0;display:flex;align-items:center;gap:9px;font-size:11px}
+#lhk-drawer .lhk-ingredient-line>span{flex:1;display:flex;flex-direction:column;gap:5px}
+#lhk-drawer .lhk-ingredient-line>span small{font-size:10px;color:#8b8090}
+#lhk-drawer .lhk-ingredient-line input{accent-color:#507e66;flex:none}
+#lhk-drawer .lhk-add-shopping{background:#deece1;color:#507e66;border:0;border-radius:10px;padding:12px 13px;font-size:11px;font-weight:700;margin:10px 0;cursor:pointer}
+#lhk-drawer details{font-size:11px;color:#8b8090;margin:10px 0}
+#lhk-drawer .lhk-raw{white-space:pre-wrap;font-size:11px;line-height:1.7}
+#lhk-drawer .lhk-instruction{background:#f9f7fa;border-radius:10px;margin:9px 0;padding:12px;display:flex;gap:12px;align-items:center}
+#lhk-drawer .lhk-instruction span{background:#deece1;color:#507e66;border-radius:8px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:800}
+#lhk-drawer .lhk-instruction p{margin:0;font-size:11px;line-height:1.6}
+#lhk-drawer .lhk-appearance-choices{display:flex;gap:10px;align-items:center}
+#lhk-drawer .lhk-appearance-choices button{border:0;background:#f9f7fa;border-radius:10px;flex:1;padding:18px 9px;color:#6c6070;cursor:pointer}
+#lhk-drawer .lhk-appearance-choices button.active{background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent))}
+#lhk-drawer .lhk-detail-section select{display:block;width:100%;margin:10px 0 18px}
+#lhk-drawer .lhk-setting{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;font-size:12px}
+#lhk-drawer .lhk-muted{font-size:11px;color:#8b8090;line-height:1.6}
+/* Original Recipe add/edit stays the native editor with all fields & cloud saving,
+   transformed to the approved universal right-side Figma presentation. */
+#editorBack.lhk-recipe-editor.show{display:flex!important;align-items:stretch!important;justify-content:flex-end!important;padding:0!important;background:rgba(35,28,43,.33);z-index:113}
+#editorBack.lhk-recipe-editor>.modal{width:min(520px,100vw)!important;max-width:100vw!important;height:100vh!important;height:100dvh!important;max-height:none!important;margin:0!important;padding:0!important;overflow:hidden!important;border-radius:0!important;background:#fff!important;display:flex!important;flex-direction:column}
+#editorBack.lhk-recipe-editor>.modal>.row.between{padding:24px 23px 18px;flex:none;border-bottom:1px solid #efeaf0;margin:0}
+#editorBack.lhk-recipe-editor #editorEyebrow{font-size:10px;font-weight:800;letter-spacing:.07em;color:#507e66}
+#editorBack.lhk-recipe-editor #editorTitle{font-size:23px;margin:8px 0 0;color:#382e3e}
+#editorBack.lhk-recipe-editor #editorForm{display:flex;flex-direction:column;flex:1;min-height:0;margin:0}
+#editorBack.lhk-recipe-editor #editorFields{margin:0!important;padding:18px 22px 30px;overflow-y:auto;flex:1;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:13px}
+#editorBack.lhk-recipe-editor #editorFields .field{min-width:0}
+#editorBack.lhk-recipe-editor #editorFields .field.full{grid-column:1/-1}
+#editorBack.lhk-recipe-editor #editorFields .field label{display:block;color:#6d6271;font-size:11px;font-weight:700;margin:0 0 7px}
+#editorBack.lhk-recipe-editor #editorFields input:not([type=checkbox]),#editorBack.lhk-recipe-editor #editorFields textarea,#editorBack.lhk-recipe-editor #editorFields select{width:100%;max-width:100%;min-width:0;border:1px solid #efeaf0;border-radius:9px;padding:10px;color:#382e3e;background:#f9f7fa;font-size:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif}
+#editorBack.lhk-recipe-editor #editorFields textarea{min-height:92px}
+#editorBack.lhk-recipe-editor #editorAttachments{padding:15px 22px 18px;margin:0!important;max-height:120px;overflow-y:auto}
+#editorBack.lhk-recipe-editor #editorForm>.row.between{padding:16px 22px max(17px,env(safe-area-inset-bottom));flex:none;border-top:1px solid #efeaf0;margin:0!important;background:#fff}
+#editorBack.lhk-recipe-editor .lhk-cover-editor{display:flex;flex-direction:column;gap:9px;padding:0 0 10px}
+#editorBack.lhk-recipe-editor .lhk-cover-editor h3,#editorBack.lhk-recipe-editor .lhk-ingredient-editor h3{font-size:15px;margin:0;color:#382e3e}
+#editorBack.lhk-recipe-editor .lhk-cover-editor p,#editorBack.lhk-recipe-editor .lhk-ingredient-editor p{font-size:11px;color:#8b8090;margin:0;line-height:1.6}
+#editorBack.lhk-recipe-editor .lhk-editor-image{height:160px;position:relative;overflow:hidden;border-radius:11px;background:#f8e8e0;display:grid;place-items:center}
+#editorBack.lhk-recipe-editor .lhk-editor-image img{height:100%;width:100%;object-fit:cover}
+#editorBack.lhk-recipe-editor .lhk-cover-empty{font-size:25px;text-align:center;color:var(--lh-accent,var(--accent));display:flex;flex-direction:column;gap:7px}
+#editorBack.lhk-recipe-editor .lhk-cover-empty small{font-size:10px}
+#editorBack.lhk-recipe-editor .lhk-photo-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#editorBack.lhk-recipe-editor .lhk-outline{border:1px solid #efeaf0;background:#f9f7fa;border-radius:10px;padding:10px;color:#726777;font:600 11px Inter,system-ui,sans-serif;cursor:pointer}
+#editorBack.lhk-recipe-editor .lhk-photo-actions input[type=file]{display:none}
+#editorBack.lhk-recipe-editor .lhk-photo-url-label{font-size:10px;font-weight:700;color:#8b8090}
+#editorBack.lhk-recipe-editor .lhk-photo-feedback{color:#507e66}
+#editorBack.lhk-recipe-editor .lhk-ingredient-editor{display:flex;flex-direction:column;gap:11px;padding:14px 0;border-top:1px solid #efeaf0}
+#editorBack.lhk-recipe-editor .lhk-structured-ingredients{display:flex;flex-direction:column;gap:10px}
+#editorBack.lhk-recipe-editor .lhk-ingredient-editor-head{display:flex;flex-direction:column;gap:5px}
+#editorBack.lhk-recipe-editor .lhk-ingredient-editor-head small{font-size:10px;color:#8b8090}
+#editorBack.lhk-recipe-editor .lhk-structured-row{display:grid;grid-template-columns:65px 90px minmax(0,1fr) 32px;gap:7px}
+#editorBack.lhk-recipe-editor .lhk-structured-row input{width:100%;min-width:0}
+#editorBack.lhk-recipe-editor .lhk-structured-row button{border:0;border-radius:8px;background:#f5e8eb;color:#a25e68}
+#editorBack.lhk-recipe-editor .lhk-needs-review{color:#986c58;font-size:10px}
+@media(max-width:1000px){#spaceBody.lhk-v644 .lhk-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}#spaceBody.lhk-v644 .lhk-board{grid-template-columns:repeat(2,minmax(0,1fr))}#spaceBody.lhk-v644 .lhk-gallery.compact{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){
+ #spaceBody.lhk-v644 .lhk-shell{padding:18px 12px 26px;border-radius:17px;min-height:0}
+ #spaceBody.lhk-v644 .lhk-heading h2{font-size:26px}
+ #spaceBody.lhk-v644 .lhk-heading .lhk-add{font-size:11px;padding:9px 11px}
+ #spaceBody.lhk-v644 .lhk-heading p{font-size:11px}
+ #spaceBody.lhk-v644 .lhk-tabs button{min-width:80px;font-size:10px;padding:10px}
+ #spaceBody.lhk-v644 .lhk-toolbar{gap:7px}
+ #spaceBody.lhk-v644 .lhk-toolbar .lhk-search-wrap{flex-basis:100%}
+ #spaceBody.lhk-v644 .lhk-filters{flex-wrap:nowrap;overflow-x:auto}
+ #spaceBody.lhk-v644 .lhk-filters button{white-space:nowrap}
+ #spaceBody.lhk-v644 .lhk-gallery,#spaceBody.lhk-v644 .lhk-gallery.compact{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #spaceBody.lhk-v644 .lhk-recipe-meta{padding:10px}
+ #spaceBody.lhk-v644 .lhk-recipe-meta strong{font-size:12px}
+ #spaceBody.lhk-v644 .lhk-photo{aspect-ratio:4/3}
+ #spaceBody.lhk-v644 .lhk-board{grid-template-columns:1fr}
+ #spaceBody.lhk-v644 .lhk-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #spaceBody.lhk-v644 .lhk-make-grid{grid-template-columns:1fr}
+ #spaceBody.lhk-v644 .lhk-recipe-row .lhk-status{display:none}
+ #spaceBody.lhk-v644 .lhk-recipe-row .lhk-photo-sm{height:58px;width:77px}
+ #spaceBody.lhk-v644 .lhk-basic-row{flex-wrap:wrap}
+ #lhk-drawer .lhk-panel{width:100vw}
+ #lhk-drawer .lhk-panel>header{padding:17px}
+ #lhk-drawer .lhk-panel-content{padding:16px}
+ #lhk-drawer .lhk-panel>footer{padding:13px 15px max(16px,env(safe-area-inset-bottom))}
+ #editorBack.lhk-recipe-editor>.modal{width:100vw!important}
+ #editorBack.lhk-recipe-editor #editorFields{padding:15px;grid-template-columns:1fr}
+}

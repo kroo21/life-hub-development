@@ -1,0 +1,81 @@
+/* Life Hub Home visual refresh v674.
+   Scoped to the existing iOS-style Home dashboard. Leaves other pages,
+   user-set card covers and backgrounds, and stored layouts unchanged. */
+.iosHome{
+ --ios-card:#fffdfb;
+ --ios-line:#eae5e5;
+ --ios-shadow:0 6px 22px rgba(51,43,49,.055);
+ --ios-shadow-hover:0 11px 26px rgba(51,43,49,.09);
+ --ios-lilac-soft:var(--lh-soft,var(--accentSoft));
+ --ios-home-accent:var(--home-accent,var(--lh-accent,var(--accent)));
+ gap:13px;
+ color:#353139;
+}
+.iosHome .iosHomeGrid{grid-template-columns:minmax(0,1.66fr) minmax(310px,.91fr);gap:13px}
+.iosHome .iosHomeLeft,.iosHome .iosHomeRight{gap:13px}
+.iosHome .iosCard{
+ border:1px solid #e9e4e2;
+ border-radius:17px;
+ padding:17px 18px;
+ box-shadow:0 5px 22px rgba(55,46,51,.055);
+ transition:box-shadow .18s ease,transform .18s ease;
+}
+.iosHome .iosCard:hover{box-shadow:0 9px 26px rgba(55,46,51,.085)}
+.iosHome .iosCardTitle{align-items:center;gap:10px}
+.iosHome .iosCardTitle h2{font-size:17px;line-height:1.15;letter-spacing:-.015em;font-weight:750;color:#332f39}
+.iosHome .iosCardTitle p{font-size:11px;color:#817984;line-height:1.45}
+.iosHome .iosBadgeIcon{width:35px;height:35px;border-radius:11px;background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent));font-size:16px}
+.iosHome .iosCardHeader{margin-bottom:12px}
+.iosHome .iosSpaceGrid{gap:9px}
+.iosHome .iosSpaceTile{min-height:172px;border-radius:14px;box-shadow:inset 0 0 0 1px rgba(80,70,76,.08)}
+.iosHome .iosSpaceCover{height:84px;background-position:center}
+.iosHome .iosSpaceBody{min-height:88px;padding:14px 11px 12px}
+.iosHome .iosSpaceBody strong{font-size:14px;font-weight:750;letter-spacing:-.01em}
+.iosHome .iosSpaceBody span{font-size:10.5px;line-height:1.38;margin-top:5px;color:inherit;opacity:.77}
+.iosHome .iosSpaceIcon{top:67px;left:11px;width:31px;height:31px;font-size:14px;border-radius:9px}
+.iosHome .iosSpaceArrow{font-size:15px;bottom:12px;right:10px;color:inherit;opacity:.7}
+.iosHome .iosUpcomingRow{padding:9px 0;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;border-color:#eee8e4}
+.iosHome .iosDateBadge{width:44px;height:44px;border-radius:11px;background:#f4f0eb}
+.iosHome .iosDateBadge b{font-size:17px}
+.iosHome .iosUpcomingRow .title{font-size:12.5px;font-weight:720;line-height:1.35}
+.iosHome .iosUpcomingRow .meta{font-size:10px}
+.iosHome .iosDuePill{font-size:10px;padding:5px 9px;background:#f2edf9;color:var(--lh-accent,var(--accent))}
+.iosHome .iosBottomGrid{gap:12px}
+.iosHome .iosMiniCard{min-height:201px}
+.iosHome .iosBookBody{grid-template-columns:70px minmax(0,1fr);gap:11px;align-items:start}
+.iosHome .iosBookCover{height:104px;border-radius:10px;overflow:hidden;background:#eee8ea;box-shadow:0 7px 15px rgba(44,34,39,.12)}
+.iosHome .iosBookCover img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.iosHome .iosBookBody b{font-size:12.5px;line-height:1.3;display:block;overflow-wrap:anywhere}
+.iosHome .iosProgress{margin:8px 0;height:5px}
+.iosHome .iosProgress span{background:var(--ios-home-accent,var(--lh-accent,var(--accent)))}
+.iosHome .iosRecipeThumb{height:86px;border-radius:11px;margin:7px 0 9px;overflow:hidden;background:#eee9e3}
+.iosHome .iosRecipeThumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.iosHome .iosTextBtn{color:var(--lh-accent,var(--accent));font-size:11px;font-weight:750;text-align:left;padding:4px 0}
+.iosHome .iosInboxEmpty{border:1px dashed #e2d9d3;border-radius:12px;min-height:113px}
+.iosHome .iosWeekStrip{gap:6px}
+.iosHome .iosWeekDay{border-radius:10px;padding:7px 4px;min-width:0}
+.iosHome .iosWeekDay.today{background:#f0ebf8;border-color:#d1c2e6}
+.iosHome .iosQuickRail button{border-radius:10px;background:#fffdfa;border-color:#e6e0dc;padding:8px 11px;font-size:12px;font-weight:650}
+.iosHome .iosQuickRail button:hover{background:#f5f0f9;border-color:#cabbdc}
+.iosHome .iosHomeTop{border-radius:18px;border:1px solid rgba(96,111,115,.08);box-shadow:0 7px 23px rgba(50,56,57,.08);min-height:164px;padding:24px 26px}
+.iosHome.lhHomeRefreshDefaultHero .iosHomeTop{
+ background:linear-gradient(106deg,#7fadb0 0%,#a6bbc0 46%,#ded1df 100%)!important;
+ color:#fff!important;
+}
+.iosHome.lhHomeRefreshDefaultHero .iosHomeTop:after{display:none!important}
+.iosHome.lhHomeRefreshDefaultHero .iosHomeTop .iosHomeTitle,
+.iosHome.lhHomeRefreshDefaultHero .iosHomeTop .iosHomeGreeting,
+.iosHome.lhHomeRefreshDefaultHero .iosHomeTop .sub{color:#fff!important}
+.iosHome .iosHomeTitle{font-size:clamp(30px,3.3vw,40px);letter-spacing:-.025em}
+.iosHome .iosHomeGreeting{font-size:18px;margin-top:7px}
+.iosHome .iosHomeTop .sub{font-size:12px}
+.iosHome .iosHomeTopActions .btn{background:rgba(255,255,255,.94);border:1px solid rgba(122,106,139,.1);color:#5f5471;border-radius:10px;min-height:35px}
+.iosHome .iosHomeTopActions .btn:hover{background:#fff}
+.iosHome .iosHomeMonthGrid{font-size:9px}
+.iosHome .iosAgendaItem{gap:8px}
+.iosHome .iosAgendaItem b{font-size:11px;line-height:1.35}
+.iosHome .iosAgendaTime{font-size:10px}
+.iosHome .iosMonthGrid{border-color:#e9e2df}
+@media(max-width:1060px){.iosHome .iosHomeGrid{grid-template-columns:minmax(0,1.4fr) minmax(280px,.88fr)}.iosHome .iosSpaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.iosHome .iosHomeGrid,.iosHome .iosBottomGrid{grid-template-columns:1fr}.iosHome .iosSpaceGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.iosHome .iosBookCover{height:128px}.iosHome .iosBookBody{grid-template-columns:85px 1fr}.iosHome .iosRecipeThumb{height:150px}.iosHome .iosHomeTop{padding:72px 20px 22px}.iosHome .iosHomeTopActions{flex-wrap:wrap}.iosHome .iosQuickRail{gap:7px}}
+@media(prefers-reduced-motion:reduce){.iosHome .iosCard{transition:none}}

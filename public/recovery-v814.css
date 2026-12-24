@@ -1,0 +1,22 @@
+/* Existing v775 Settings rows are intentionally unchanged. New recovery dialogs only. */
+.lh814-dialog{width:min(640px,calc(100vw - 28px));max-width:100%;max-height:calc(100dvh - 32px);padding:24px;border:1px solid var(--lh-line,var(--line));border-radius:16px;background:var(--lh-panel,var(--paper));color:var(--lh-ink,var(--ink));box-shadow:0 12px 44px #0002;overflow:auto;overscroll-behavior:contain;font:inherit}
+.lh814-dialog::backdrop{background:#17251f55;backdrop-filter:blur(3px)}
+.lh814-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--lh-line,var(--line))}
+.lh814-head h2{font:700 23px/1.25 var(--font-body,Inter,sans-serif);margin:0}
+.lh814-head .btn{background:transparent;border-color:transparent}
+.lh814-body{display:grid;gap:12px;padding-top:14px;min-width:0}
+.lh814-body h3{font:650 16px/1.3 var(--font-body,Inter,sans-serif);margin:8px 0 0}
+.lh814-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--lh-line,var(--line));min-width:0}
+.lh814-copy{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.lh814-copy strong{font-size:14px}.lh814-copy small,.lh814-message{font-size:12px;line-height:1.55;color:var(--lh-muted,var(--muted));margin:0}
+.lh814-message.warning{color:var(--warn,#9a651d);padding:10px;border-radius:8px;background:color-mix(in srgb,var(--warn,#9a651d) 8%,transparent)}
+.lh814-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;padding-top:8px}
+.lh814-dialog button{flex-shrink:0;min-height:40px}.lh814-dialog .btn.primary{background:var(--lh-accent,var(--accent))!important;color:#fff!important;border-color:transparent!important}
+.lh814-dialog .btn:disabled{opacity:.5;cursor:not-allowed}
+.lh814-choice{display:flex;align-items:flex-start;gap:10px;min-width:0;font-size:14px}
+.lh814-choice input{accent-color:var(--lh-accent,var(--accent));width:18px;height:18px;flex:none}
+.lh814-compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lh814-compare label{padding:12px;border:1px solid var(--lh-line,var(--line));border-radius:9px}
+.lh814-dialog pre{font:inherit;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:200px;overflow:auto;margin:0}
+.lh814-dialog input[type=search]{width:100%;min-height:40px}
+@media(max-width:760px){.lh814-dialog{position:fixed;inset:auto 0 0;margin:0;width:100%;max-width:100%;max-height:calc(100dvh - 30px);border-radius:16px 16px 0 0;padding:16px 16px max(24px,env(safe-area-inset-bottom));box-sizing:border-box}.lh814-compare{grid-template-columns:1fr}.lh814-actions{display:grid;grid-template-columns:1fr}.lh814-actions button{width:100%}.lh814-head h2{font-size:20px}}

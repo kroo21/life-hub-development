@@ -1,0 +1,13 @@
+const test=require('node:test'),assert=require('node:assert/strict'),R=require('../public/career-recovery-v804.js');
+test('career recovery merges missing projects, tasks, guides and attachments without changing existing records',()=>{const s={workProjects:[{id:'p1',name:'Edited'}],tasks:[{id:'t1',spaceId:'professional',title:'Current'}]},old={workProjects:[{id:'p1',name:'Old'},{id:'p2',name:'Restored',attachments:[{key:'attachments/source'}]}],workGuides:[{id:'g1',projectIds:['p2']}],tasks:[{id:'t1',spaceId:'professional',title:'Old'},{id:'t2',spaceId:'professional',projectId:'p2'},{id:'other',spaceId:'school'}]};const before=JSON.stringify(s);assert.equal(R.plan(s,old).additions.workProjects.length,1);assert.equal(JSON.stringify(s),before);R.apply(s,old);assert.equal(s.workProjects[0].name,'Edited');assert.equal(s.workProjects[1].attachments[0].key,'attachments/source');assert.equal(s.tasks.length,2);assert.equal(s.tasks[1].projectId,'p2');assert.equal(s.workGuides[0].projectIds[0],'p2');const merged=JSON.stringify(s);R.apply(s,old);assert.equal(JSON.stringify(s),merged);});
+
+test('same OneNote source key maps recovered task and guide references to existing project IDs',()=>{
+ const current={workProjects:[{id:'local-project',importKey:'source-project',name:'Edited'}],workGuides:[{id:'local-guide',importKey:'source-guide',title:'Edited guide'}],tasks:[]};
+ const old={workProjects:[{id:'old-project',importKey:'source-project',name:'Original'}],workGuides:[{id:'old-guide',importKey:'source-guide',title:'Original guide'},{id:'new-guide',projectIds:['old-project']}],tasks:[{id:'t',spaceId:'professional',projectId:'old-project',guideIds:['old-guide','new-guide']}]};
+ R.apply(current,old);assert.equal(current.workProjects.length,1);assert.equal(current.workProjects[0].name,'Edited');assert.deepEqual(current.workGuides[1].projectIds,['local-project']);assert.equal(current.tasks[0].projectId,'local-project');assert.deepEqual(current.tasks[0].guideIds,['local-guide','new-guide']);
+});
+test('recovery does not restore orphan tasks or confuse a school task with a career task',()=>{
+ const current={tasks:[{id:'collision',spaceId:'school',title:'Keep'}]},old={tasks:[{id:'collision',spaceId:'professional'},{id:'orphan',spaceId:'professional',projectId:'missing'}]};
+ const p=R.apply(current,old);assert.equal(current.tasks.length,1);assert.equal(p.blocked.tasks.length,2);
+});
+test('an existing source archive is not duplicated by bundle ID',()=>{const current={workSourceArchives:[{id:'a',bundleId:'b',pages:[{page:1,text:'original'}]}]},old={workSourceArchives:[{id:'a2',bundleId:'b'}]};R.apply(current,old);assert.equal(current.workSourceArchives.length,1);assert.equal(current.workSourceArchives[0].pages.length,1);});

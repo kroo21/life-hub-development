@@ -1,0 +1,41 @@
+/* Phase 4 uses the existing Life Hub design tokens and native dialog layout. */
+.lh802-tools,.lh802-card{min-width:0;border:1px solid var(--lh-line,var(--line));border-radius:var(--lh-radius-12,12px);background:var(--lh-panel,var(--paper));padding:16px;display:grid;gap:12px;align-content:start}
+.lh802-tools{margin-top:16px}.lh802-tools h3,.lh802-card h3{margin:0;font:600 18px/26px Inter,system-ui,sans-serif}
+.lh802-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0;justify-content:space-between}
+.lh802-row>.lh802-row{flex:1;min-width:0}.lh802-copy{min-width:0;flex:1;display:grid;gap:4px;overflow-wrap:anywhere}.lh802-copy strong,.lh802-widget-row strong{font-size:14px;line-height:20px}
+.lh802-copy small,.lh802-widget-row small{font-size:12px;line-height:18px;color:var(--lh-muted,var(--muted));overflow-wrap:anywhere}
+.lh802-card>.lh802-row{padding:8px 0;border-bottom:1px solid var(--lh-line,var(--line))}
+.lh802-dialog{width:min(760px,100%)}.lh802-dialog .lh800-body{gap:16px}.lh802-dialog .lh800-head h2{overflow-wrap:anywhere;white-space:normal}
+.lh802-field{display:grid;gap:8px;min-width:0;font-size:14px;color:var(--lh-muted,var(--muted))}
+.lh802-field :is(input,textarea,select){font:inherit;font-size:16px;color:var(--lh-ink,var(--ink));min-height:44px;min-width:0;width:100%;border:0;border-bottom:1px solid var(--lh-line,var(--line));border-radius:0;background:transparent;padding:8px 0;box-shadow:none}
+.lh802-field textarea{min-height:90px;resize:vertical}.lh802-check{display:flex;align-items:center;gap:8px;min-height:44px}
+.lh802-note{padding:12px;border-radius:8px;background:color-mix(in srgb,#527da8 12%,var(--lh-panel,var(--paper)));font-size:14px;line-height:22px;overflow-wrap:anywhere;margin:0}
+.lh802-widget-row{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere;padding:8px 0;border-bottom:1px solid var(--lh-line,var(--line))}
+.lh802-tools button,.lh802-dialog button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:600px){.lh802-dialog{width:100%}.lh802-tools .lh802-row{justify-content:flex-start}.lh802-tools button{flex:1 1 140px}}
+
+/* v815: keep new opt-in study scheduling checkboxes compact and in theme. */
+.lh802-study-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;color:var(--lh-ink,var(--ink))}
+.lh802-study-toggle input[type="checkbox"]{flex:0 0 20px;inline-size:20px;width:20px;min-inline-size:20px;min-width:20px;block-size:20px;height:20px;min-height:20px;margin:0;padding:0;border:1px solid var(--lh-line,var(--line));accent-color:var(--accent)}
+
+/* Phase 4 (4D-05 / 4E / 4F / 4G): Figma info, warning, weights & optional widget grid. */
+.lh802-banner{padding:12px;border-radius:var(--lh-radius-8,8px);display:grid;gap:4px;font-size:14px;line-height:22px;overflow-wrap:anywhere;margin:0}
+.lh802-banner strong{font-size:14px;line-height:20px}
+.lh802-banner p{margin:0;color:var(--lh-ink,var(--ink))}
+.lh802-info{background:var(--lh-info-bg,#e8f0f7)}.lh802-info strong{color:var(--lh-info,#365f83)}
+.lh802-warn{background:var(--lh-warning-bg,#f9eedc)}.lh802-warn strong{color:var(--lh-warning,#80521a)}
+.lh802-weight-row{display:grid;grid-template-columns:minmax(0,1fr) 110px auto;gap:8px;align-items:end;padding:6px 0;border-bottom:1px solid var(--lh-line,var(--line))}
+.lh802-widget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:8px}
+@media(max-width:600px){.lh802-weight-row{grid-template-columns:minmax(0,1fr) 88px auto}}
+
+/* Phase 4A-10 & 4G-02: weekly study bars, goal progress & per-widget settings */
+.lh802-week-bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:8px 0}
+.lh802-bar-btn{display:grid;gap:4px;justify-items:center;padding:6px 4px;border:1px solid transparent;border-radius:8px;background:transparent;color:inherit;cursor:pointer;min-height:44px}
+.lh802-bar-btn:hover,.lh802-bar-btn:focus-visible{border-color:var(--lh-line,var(--line));background:var(--lh-soft,rgba(0,0,0,.04))}
+.lh802-bar-track{width:100%;max-width:34px;height:72px;border-radius:6px;background:var(--lh-soft,rgba(0,0,0,.06));display:flex;align-items:flex-end;overflow:hidden}
+.lh802-bar-fill{width:100%;border-radius:6px;background:var(--lh-accent,var(--accent,#89613f))}
+.lh802-goal-row{display:grid;gap:6px;padding:6px 0}
+.lh802-progress-track{height:7px;border-radius:4px;background:var(--lh-soft,rgba(0,0,0,.08));overflow:hidden}
+.lh802-progress-fill{height:100%;border-radius:4px;background:var(--lh-accent,var(--accent,#89613f))}
+.lh802-widget-head{align-items:center;justify-content:space-between;border-bottom:1px solid var(--lh-line,var(--line));padding-bottom:8px}
+.lh802-widget-borderless{border-color:transparent;box-shadow:none}

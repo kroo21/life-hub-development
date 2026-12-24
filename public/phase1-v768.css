@@ -1,0 +1,45 @@
+/* Phase 1 — approved Figma direct-edit panels and agenda. */
+.lhp768-dialog{box-sizing:border-box;width:min(540px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:24px;border:1px solid var(--uc-line,var(--line,#e2dbd2));border-radius:24px;background:var(--uc-paper,var(--paper,#fffdfa));color:var(--uc-ink,var(--ink,#292521));font-family:Inter,system-ui,sans-serif;font-size:13px;box-shadow:0 22px 70px #0002;z-index:10000}
+.lhp768-dialog::backdrop{background:rgba(35,31,26,.32)}
+.lhp768-dialog[open]{display:flex;flex-direction:column;gap:14px}
+.lhp768-dialog *{box-sizing:border-box}
+.lhp768-dialog h2{font-size:26px;line-height:1.22;letter-spacing:-.025em;margin:0;font-weight:750}
+.lhp768-dialog p{margin:0;line-height:1.5}
+.lhp768-dialog hr{width:100%;border:0;border-top:1px solid var(--uc-line,var(--line,#e2dbd2));margin:0}
+.lhp768-dialog .btn{min-height:40px;padding:9px 16px;border:1px solid var(--uc-line,var(--line,#e2dbd2));border-radius:10px;background:var(--uc-paper,var(--paper,#fffdfa));color:var(--uc-ink,var(--ink,#292521));font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.lhp768-dialog .btn.primary,.lhp768-sync .btn.primary{background:var(--uc-accent,var(--accent,#9b705b));border-color:var(--uc-accent,var(--accent,#9b705b));color:#fff!important;-webkit-text-fill-color:#fff!important}
+.lhp768-dialog .btn:disabled{opacity:.45;cursor:not-allowed}
+.lhp768-head,.lhp768-info,.lhp768-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lhp768-footer{justify-content:flex-end}
+.lhp768-kicker{font-size:10px;font-weight:700;letter-spacing:.03em;color:var(--uc-muted,var(--muted,#756f69))}
+.lhp768-muted,.lhp768-info>span,.lhp768-copy small,.lhp768-copy>span:not(.lhp768-type){color:var(--uc-muted,var(--muted,#756f69))}
+.lhp768-info strong{text-align:right;overflow-wrap:anywhere;max-width:68%}
+.lhp768-date-line{display:flex;align-items:center;gap:16px}
+.lhp768-date,#main .lhc-agenda-date .lhc-date-badge{display:flex!important;flex-direction:column;align-items:center;justify-content:center;flex:0 0 68px!important;width:68px!important;height:68px!important;min-height:68px!important;max-height:68px!important;border-radius:12px!important;background:color-mix(in srgb,var(--uc-accent,var(--accent,#9b705b)) 13%,var(--paper,#fffdfa));color:var(--ink,#292521);gap:1px}
+.lhp768-date small,#main .lhc-agenda-date .lhc-date-badge small{font-size:10px;line-height:1.2;font-weight:600;color:var(--muted,#756f69)}
+.lhp768-date strong{font-size:24px;line-height:1.2}
+.lhp768-copy{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.lhp768-type{color:#526f59;font-size:12px;font-weight:600}
+.lhp768-wide{width:min(868px,calc(100vw - 24px))}
+.lhp768-weights{width:min(624px,calc(100vw - 24px))}
+.lhp768-list{display:grid;gap:12px;min-width:0}
+.lhp768-weight-row,.lhp768-class-row{display:grid;grid-template-columns:minmax(0,1fr) 122px 76px;gap:12px;align-items:center;min-width:0}
+.lhp768-class-row{grid-template-columns:minmax(0,1.6fr) minmax(132px,1fr) minmax(0,1.1fr)}
+.lhp768-class-card{min-height:70px;border:1px solid var(--uc-line,var(--line,#e2dbd2));border-radius:10px;padding:10px}
+.lhp768-dialog input,.lhp768-dialog select{min-width:0;width:100%;height:40px;padding:8px 12px;background:var(--uc-paper,var(--paper,#fffdfa));border:1px solid var(--uc-line,var(--line,#e2dbd2));border-radius:9px;color:var(--uc-ink,var(--ink,#292521));font:500 13px Inter,system-ui,sans-serif}
+.lhp768-percent{display:flex;align-items:center;gap:5px}.lhp768-percent input{flex:1}
+.lhp768-remove.btn{border:0;background:transparent;color:#a44c45;padding:4px}
+.lhp768-notice,.lhp768-protect{border-radius:10px;padding:12px;display:grid;gap:8px;background:#f5ecdd;color:#91632f}
+.lhp768-notice[hidden]{display:none}
+.lhp768-notice.is-good{background:#e8eee5;color:#526f59}
+.lhp768-protect{background:var(--uc-paper,var(--paper,#fffdfa));border:1px solid var(--uc-line,var(--line,#e2dbd2));color:var(--ink,#292521)}
+.lhp768-total{font-size:24px}
+.lhp768-sync{display:grid;gap:12px;padding:24px;border:1px solid var(--uc-line,var(--line,#e2dbd2));border-radius:18px;background:var(--uc-paper,var(--paper,#fffdfa));max-width:700px;margin:0 0 16px}
+.lhp768-sync h3{font-size:22px;margin:0}
+.lhp768-sync .lhp768-info{min-height:44px}
+#main .lhc-agenda-list{display:grid;gap:10px}
+#main .lhc-agenda-list .lhc-event-row{border:1px solid var(--lhc-line);border-radius:12px;min-height:64px;align-items:center;padding:10px 12px 10px 16px;background:var(--lhc-paper)}
+#main .lhc-agenda-date{align-items:flex-start}
+#main .lhc-agenda-group{grid-template-columns:82px minmax(0,1fr);gap:14px}
+#main .lhc-agenda-date-label{display:none}
+@media(max-width:600px){.lhp768-dialog{padding:18px;gap:12px;border-radius:18px}.lhp768-dialog h2{font-size:23px}.lhp768-class-row{grid-template-columns:1fr}.lhp768-class-row.lhp768-muted{display:none}.lhp768-weight-row{grid-template-columns:minmax(0,1fr) 87px 60px;gap:6px}.lhp768-sync{padding:16px}#main .lhc-agenda-group{grid-template-columns:68px minmax(0,1fr);gap:8px}#main .lhc-agenda-list .lhc-event-row{grid-template-columns:minmax(0,1fr) 9px;gap:3px}#main .lhc-agenda-list .lhc-event-row-time{grid-column:1/-1}}

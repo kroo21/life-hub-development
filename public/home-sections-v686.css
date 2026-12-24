@@ -1,0 +1,118 @@
+/* Visible second-stage homepage sections refresh; loaded after all legacy styles.
+   Backgrounds on saved cards and image covers intentionally remain user-controlled. */
+#main .iosHome.lhHomeV675 .iosCard[data-home-card]{
+  position:relative;
+  border-radius:24px!important;
+  padding:25px 25px 27px!important;
+  border:1px solid rgba(107,82,119,.13)!important;
+  box-shadow:0 12px 32px rgba(44,37,51,.075)!important;
+}
+#main .iosHome.lhHomeV675 .lhCardToplineV686{
+  display:flex;align-items:center;gap:8px;justify-content:space-between;
+  border-bottom:1px solid rgba(104,87,113,.12);
+  padding:0 0 13px;margin:0 0 19px;min-height:20px;
+  font-size:10px;line-height:1.3;font-weight:850;letter-spacing:.13em;color:var(--lh-accent,var(--accent));
+}
+#main .iosHome.lhHomeV675 .lhCardToplineMarkV686{
+  font-size:15px;line-height:1;color:color-mix(in srgb,var(--lh-accent,var(--accent)) 37%,var(--lh-panel,var(--paper)));
+}
+#main .iosHome.lhHomeV675 .iosCardHeader{margin-bottom:21px!important}
+#main .iosHome.lhHomeV675 .iosCardTitle{align-items:flex-start!important}
+#main .iosHome.lhHomeV675 .iosCardTitle h2{
+  font-size:24px!important;line-height:1.2!important;letter-spacing:-.04em!important;
+}
+#main .iosHome.lhHomeV675 .iosCardTitle p{
+  font-size:12px!important;line-height:1.5!important;margin-top:6px!important;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="focus"] .iosSpaceGrid{gap:13px!important}
+#main .iosHome.lhHomeV675 .iosSpaceTileWrap{position:relative}
+#main .iosHome.lhHomeV675 .iosSpaceTile{
+  min-height:230px!important;border-radius:20px!important;
+  box-shadow:0 9px 19px rgba(39,33,47,.10)!important;
+}
+#main .iosHome.lhHomeV675 .iosSpaceCover{height:122px!important}
+#main .iosHome.lhHomeV675 .iosSpaceBody{min-height:108px!important;padding:20px 15px 16px!important}
+#main .iosHome.lhHomeV675 .iosSpaceBody strong{font-size:16px!important}
+#main .iosHome.lhHomeV675 .iosSpaceBody span{font-size:11.5px!important}
+#main .iosHome.lhHomeV675 .iosSpaceIcon{
+  top:100px!important;left:15px!important;
+  width:39px!important;height:39px!important;border-radius:12px!important;
+}
+#main .iosHome.lhHomeV675 .lhSpaceOrdinalV686{
+  position:absolute;z-index:2;top:12px;right:13px;
+  border-radius:8px;padding:4px 7px;
+  font-size:10px;line-height:1;font-weight:850;letter-spacing:.04em;
+  background:rgba(255,255,255,.86);color:var(--lh-ink,var(--ink));
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="professionalFollowup"] .lhCardToplineV686{
+  color:#916778;
+}
+#main .iosHome.lhHomeV675 .lhHomeSectionSummaryV686{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#f7f1f8;border:1px solid #eee6f0;border-radius:14px;
+  padding:11px 14px;margin-bottom:10px;
+}
+#main .iosHome.lhHomeV675 .lhHomeSectionSummaryV686 strong{
+  color:var(--lh-accent,var(--accent));font-size:12px;font-weight:800;white-space:nowrap;
+}
+#main .iosHome.lhHomeV675 .lhHomeSectionSummaryV686 span{
+  color:#756b7c;font-size:11px;text-align:right;
+}
+#main .iosHome.lhHomeV675 .iosUpcomingRow{
+  padding:16px 2px!important;min-height:81px!important;
+  border-bottom:1px solid #eee9ed!important;
+}
+#main .iosHome.lhHomeV675 .iosUpcomingRow .title{font-size:14px!important}
+#main .iosHome.lhHomeV675 .iosDateBadge{
+  border-radius:14px!important;width:51px!important;height:55px!important;
+  background:var(--lh-soft,var(--accentSoft))!important;
+}
+#main .iosHome.lhHomeV675 .iosDuePill{border-radius:100px!important}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="calendar"]{
+  border:1px solid #e2e8e5!important;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="calendar"] .lhCardToplineV686{
+  color:#537f7d;border-color:#e3ece9;
+}
+#main .iosHome.lhHomeV675 .lhHomeCalendarIntroV686{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:#eef6f2;border-radius:13px;padding:11px 12px;margin-bottom:15px;
+}
+#main .iosHome.lhHomeV675 .lhHomeCalendarIntroV686 strong{
+  color:#355d55;font-size:12px;text-align:right;
+}
+#main .iosHome.lhHomeV675 .lhHomeCalendarLiveV686{
+  color:#4e7770;font-size:11px;font-weight:750;white-space:nowrap;
+  display:inline-flex;align-items:center;gap:8px;
+}
+#main .iosHome.lhHomeV675 .lhHomeCalendarLiveV686 i{
+  display:inline-block;background:#60ad8d;border-radius:50%;width:8px;height:8px;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="calendar"] .iosMonthGrid{
+  border-radius:17px!important;overflow:hidden;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="calendar"] .iosDayAgenda{
+  padding-top:6px;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="calendar"] .iosAgendaItem{
+  padding:10px 0;
+}
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="week"] .lhCardToplineV686,
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="currentBook"] .lhCardToplineV686,
+#main .iosHome.lhHomeV675 .iosCard[data-home-card="kitchenPick"] .lhCardToplineV686{
+  color:#6b8888;
+}
+@media(max-width:760px){
+  #main .iosHome.lhHomeV675 .iosCard[data-home-card]{padding:19px 17px 21px!important;border-radius:19px!important}
+  #main .iosHome.lhHomeV675 .lhCardToplineV686{margin-bottom:15px}
+  #main .iosHome.lhHomeV675 .iosCardTitle h2{font-size:21px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceGrid{gap:9px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceTile{min-height:205px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceCover{height:98px!important}
+  #main .iosHome.lhHomeV675 .iosSpaceIcon{top:78px!important}
+  #main .iosHome.lhHomeV675 .lhHomeSectionSummaryV686 span{display:none}
+  #main .iosHome.lhHomeV675 .lhHomeCalendarIntroV686{flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  #main .iosHome.lhHomeV675 .iosSpaceTile{transition:none!important}
+}

@@ -1,0 +1,54 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const read=n=>fs.readFileSync(path.join(__dirname,'../public',n),'utf8');
+test('v813: shared workspace and library selections use the contrast color of their fill',()=>{
+ const css=read('workspace-chrome-v813.css');
+ const rule=css.slice(0,css.indexOf('}',css.indexOf('html body #main#main'))+1);
+ for(const selector of ['.lhp-tabs','.schoolHubNav','.lhcw-tabs','.lhk-tabs','.lhe803-tabs','.lh807-tabs','.tabs','.bookFilters'])assert.ok(rule.includes(selector),selector);
+ assert.match(rule,/color:var\(--lh-chrome-on\)!important/);
+ assert.match(rule,/-webkit-text-fill-color:currentColor!important/);
+ assert.match(css,/--lh-chrome-on:var\(--uc-page-on-accent,var\(--uc-on-accent/);
+ assert.match(css,/--lh-chrome-on:contrast-color\(var\(--lh-accent,var\(--accent\)\)\)/);
+ assert.match(css,/\.schoolHubNav,.v630-tab-filters\)>button.active\{[^}]*color:var\(--v630-selection-on/);
+ assert.match(css,/justify-content:flex-end!important/);
+});
+test('v813: contextual help and notifications use the visible page header',()=>{
+ const js=read('contextual-help-v773.js'),notifications=read('notification-experience-v733.js');
+ for(const selector of ['.v630-titlebar','.lhp-header','.lhcw-header','.lhk-heading','.lh812-title-row','.topbar','.lhc-page-heading'])assert.ok(js.includes(selector),selector);
+ assert.match(js,/attach\(pageHeader,generic\)/);
+ assert.match(js,/schoolCustomize\)actions\.append\(schoolCustomize\)/);
+ assert.match(js,/legacy\.querySelector\('\[data-add-class\]'\)\?\.click\(\)/);
+ assert.match(js,/legacy\.querySelector\('\[data-add-task\]'\)\?\.click\(\)/);
+ assert.ok(notifications.includes('#main .lh813-header > .lh813-actions'));
+});
+test('v813: guide steps keep instructions, meaningful titles, checklist and editing hooks',()=>{
+ const js=read('career-work-v650.js');
+ const render=js.split('\n').filter(l=>/^function (?:stepEdit810|guideStep813)\(/.test(l)).join('\n');
+ assert.ok(render.includes('function guideStep813'));
+ const escH=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+ const btn=(s,attrs,cls)=>'<button class="'+cls+'" '+attrs+'>'+escH(s)+'</button>';
+ const link=(url,label)=>url?'<a href="'+escH(url)+'">'+escH(label)+'</a>':'';
+ const state={settings:{guideRunsV810:{'g|p':['one']}}};
+ const step=new Function('escH','btn','link','state','guideRunProject810',render+'\nreturn guideStep813;')(escH,btn,link,state,'p');
+ const g={id:'g',steps:[{id:'one',title:'Step 1',description:'Use the approved seed & reference.',url:'https://example.com/ref'},{id:'two',title:'Check geometry',description:'Review the design.'}]};
+ const before=JSON.stringify(g),first=step(g,g.steps[0],0),second=step(g,g.steps[1],1);
+ assert.match(first,/lh813-guide-step/);
+ assert.match(first,/Use the approved seed &amp; reference/);
+ assert.match(first,/lh813-title-pencil/);
+ assert.match(first,/data-cw-step810/);
+ assert.match(first,/data-cw-run-step810[^>]*checked/);
+ assert.match(first,/data-dir="-1"[^>]*disabled/);
+ assert.match(second,/Check geometry/);
+ assert.match(second,/data-dir="1"[^>]*disabled/);
+ assert.equal(JSON.stringify(g),before);
+});
+test('v813: current page chrome assets are included and precached',()=>{
+ const index=read('index.html'),sw=read('sw.js');
+ assert.ok(index.includes('/workspace-chrome-v813.css?v=813'));
+ assert.ok(sw.includes('/workspace-chrome-v813.css?v=813'));
+ assert.ok(sw.includes('-v812-v813'));
+ const assets=[...index.matchAll(/(?:src|href)="([^"]+[?&]chrome=813(?:&[^"]+)?)"/g)].map(m=>m[1]);assert.equal(assets.length,4);
+ for(const asset of assets)assert.ok(sw.includes(asset),asset);
+});

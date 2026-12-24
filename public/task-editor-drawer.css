@@ -1,0 +1,389 @@
+/* Figma Task System / 05 · Full task editor, v6.3.6
+   The existing Life Hub editor form and save logic are retained. Only task/orgTask
+   use this right drawer; all other entity editors keep their original dialogs. */
+#editorBack.lhh-task-editor.show{
+  display:flex;
+  align-items:stretch;
+  justify-content:flex-end;
+  padding:0;
+  background:rgba(39,32,48,.34);
+  /* Preserve native modal stacking: later attachment dialogs open above the drawer. */
+  z-index:100;
+}
+#editorBack.lhh-task-editor>.modal{
+  width:min(510px,100vw);
+  height:100vh;
+  height:100dvh;
+  min-height:0;
+  max-height:none;
+  margin:0;
+  padding:0;
+  overflow:hidden;
+  border:0;
+  border-radius:0;
+  background:#fff;
+  color:#382e3e;
+  box-shadow:-22px 0 65px rgba(29,24,38,.14);
+  display:flex;
+  flex-direction:column;
+  font-family:Inter,ui-sans-serif,system-ui,sans-serif;
+  animation:lhh-editor-appear .2s ease-out;
+}
+@keyframes lhh-editor-appear{
+  from{transform:translateX(28px);opacity:.76}
+  to{transform:translateX(0);opacity:1}
+}
+#editorBack.lhh-task-editor .lhh-editor-heading{
+  flex:0 0 auto;
+  gap:12px;
+  align-items:flex-start;
+  padding:26px 28px 18px;
+  margin:0;
+  border-bottom:1px solid #eee8ee;
+  background:#fff;
+}
+#editorBack.lhh-task-editor #editorEyebrow{
+  color:var(--lhh-editor-accent,#588879);
+  font-size:10px;
+  line-height:1.4;
+  font-weight:800;
+  letter-spacing:.11em;
+  margin:0 0 7px;
+}
+#editorBack.lhh-task-editor #editorTitle{
+  font-family:Inter,system-ui,sans-serif;
+  font-weight:800;
+  font-size:20px;
+  line-height:1.3;
+  margin:0;
+  color:#382e3e;
+  overflow-wrap:anywhere;
+}
+#editorBack.lhh-task-editor .lhh-editor-subtitle{
+  color:#8b8090;
+  font-size:11px;
+  line-height:1.5;
+  margin:7px 0 0;
+}
+#editorBack.lhh-task-editor .lhh-editor-heading>.iconBtn{
+  flex:0 0 auto;
+  width:40px;
+  height:40px;
+  font-size:20px;
+  background:#f8f6f9;
+  color:#695f72;
+  border:0;
+  border-radius:11px;
+  box-shadow:none;
+  margin:0;
+}
+#editorBack.lhh-task-editor #editorForm{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  min-height:0;
+  margin:0;
+}
+#editorBack.lhh-task-editor .lhh-editor-scroll{
+  padding:18px 28px 30px;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  min-height:0;
+  flex:1;
+  scrollbar-gutter:stable;
+}
+#editorBack.lhh-task-editor .lhh-editor-field-groups{
+  display:flex;
+  flex-direction:column;
+  gap:19px;
+  margin:0;
+}
+#editorBack.lhh-task-editor .lhh-editor-section{
+  min-width:0;
+  margin:0;
+}
+#editorBack.lhh-task-editor .lhh-editor-section:not(:first-child){
+  border-top:1px solid #f0ebf0;
+  padding-top:17px;
+}
+#editorBack.lhh-task-editor .lhh-editor-section h3,
+#editorBack.lhh-task-editor .lhh-editor-section summary,
+#editorBack.lhh-task-editor .lhh-editor-checklist h3{
+  font-size:14px;
+  line-height:1.4;
+  font-weight:800;
+  color:#382e3e;
+  margin:0 0 5px;
+  font-family:Inter,system-ui,sans-serif;
+}
+#editorBack.lhh-task-editor .lhh-editor-section summary{
+  cursor:pointer;
+  padding:3px 0;
+}
+#editorBack.lhh-task-editor .lhh-editor-description{
+  color:#8a8090;
+  font-size:11px;
+  margin:0 0 12px;
+  line-height:1.5;
+}
+#editorBack.lhh-task-editor .lhh-editor-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px 11px;
+}
+#editorBack.lhh-task-editor .lhh-editor-grid>.field{
+  margin:0;
+  min-width:0;
+}
+#editorBack.lhh-task-editor .lhh-editor-grid>.field.full,
+#editorBack.lhh-task-editor .lhh-editor-section-main .lhh-editor-grid>.field{
+  grid-column:1/-1;
+}
+#editorBack.lhh-task-editor .field label{
+  display:block;
+  color:#504552;
+  font-size:11px;
+  font-weight:750;
+  margin:0 0 7px;
+}
+#editorBack.lhh-task-editor .field input,
+#editorBack.lhh-task-editor .field textarea,
+#editorBack.lhh-task-editor .field select{
+  display:block;
+  width:100%;
+  min-width:0;
+  min-height:38px;
+  background:#f9f7fa;
+  border:1px solid transparent;
+  border-radius:11px;
+  padding:10px 12px;
+  font-size:12px;
+  font-family:inherit;
+  font-weight:450;
+  color:#413748;
+  box-shadow:none;
+  line-height:1.4;
+}
+#editorBack.lhh-task-editor .field textarea{
+  min-height:93px;
+  resize:vertical;
+}
+#editorBack.lhh-task-editor .field input:disabled,
+#editorBack.lhh-task-editor .field select:disabled{
+  background:#eeebf0;
+  color:#85798a;
+  opacity:.9;
+  cursor:not-allowed;
+}
+#editorBack.lhh-task-editor .field input:focus-visible,
+#editorBack.lhh-task-editor .field textarea:focus-visible,
+#editorBack.lhh-task-editor .field select:focus-visible,
+#editorBack.lhh-task-editor button:focus-visible,
+#editorBack.lhh-task-editor summary:focus-visible{
+  outline:2px solid var(--lhh-editor-selected,#426f62);
+  outline-offset:2px;
+}
+#editorBack.lhh-task-editor .lhh-editor-checklist{
+  border-top:1px solid #f0ebf0;
+  margin-top:21px;
+  padding-top:20px;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-head p{
+  color:#8b8190;
+  font-size:11px;
+  margin:4px 0 13px;
+}
+#editorBack.lhh-task-editor .lhh-editor-progress{
+  height:6px;
+  overflow:hidden;
+  border-radius:99px;
+  background:#e9e4ed;
+  margin:0 0 13px;
+}
+#editorBack.lhh-task-editor .lhh-editor-progress span{
+  display:block;
+  background:var(--lhh-editor-accent,#588879);
+  height:100%;
+  border-radius:99px;
+  transition:width .2s ease;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-items{
+  border-radius:13px;
+  padding:10px 12px;
+  background:#f9f7fa;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:32px;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row label{
+  flex:1;
+  min-width:0;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  cursor:pointer;
+  font-size:12px;
+  color:#4e4552;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row input{
+  width:17px;
+  height:17px;
+  accent-color:var(--lhh-editor-accent,#588879);
+  cursor:pointer;
+  flex:none;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row span{
+  overflow-wrap:anywhere;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row input:checked+span{
+  text-decoration:line-through;
+  color:#998f9d;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row button{
+  border:0;
+  background:transparent;
+  color:#94899b;
+  font-size:17px;
+  border-radius:8px;
+  padding:5px 9px;
+  cursor:pointer;
+}
+#editorBack.lhh-task-editor .lhh-editor-check-row button:hover{
+  background:#f7e8e9;
+  color:#b66e62;
+}
+#editorBack.lhh-task-editor .lhh-editor-empty{
+  margin:0;
+  padding:9px 0;
+  font-size:11px;
+  color:#877c8c;
+}
+#editorBack.lhh-task-editor .lhh-editor-add{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:12px;
+}
+#editorBack.lhh-task-editor .lhh-editor-add input{
+  flex:1;
+  width:0;
+  min-width:0;
+  background:#fff;
+  border:1px solid #ebe5ed;
+  border-radius:10px;
+  padding:10px 11px;
+  color:#382e3e;
+  font-family:inherit;
+  font-size:11px;
+}
+#editorBack.lhh-task-editor .lhh-editor-add button{
+  flex:0 0 auto;
+  border:0;
+  border-radius:10px;
+  background:#e2efe7;
+  color:#426e57;
+  padding:10px 11px;
+  font-size:11px;
+  font-weight:750;
+  cursor:pointer;
+}
+#editorBack.lhh-task-editor .lhh-editor-attachments{
+  margin-top:20px;
+}
+#editorBack.lhh-task-editor #editorAttachments{
+  margin:0!important;
+}
+#editorBack.lhh-task-editor .editorAttachmentBox{
+  background:#f9f7fa;
+  border:1px solid #f0eaf0;
+  border-radius:12px;
+  padding:14px;
+  color:#4e4552;
+}
+#editorBack.lhh-task-editor .editorAttachmentBox+.editorAttachmentBox{margin-top:10px}
+#editorBack.lhh-task-editor .editorAttachmentBox .row{
+  gap:10px;
+  align-items:start;
+}
+#editorBack.lhh-task-editor .editorAttachmentBox .btn{
+  background:#e6efe9;
+  color:#4e775f;
+  border-radius:9px;
+  font-weight:750;
+}
+#editorBack.lhh-task-editor .lhh-editor-preserve{
+  margin:17px 0 0;
+  color:#948999;
+  font-size:10px;
+  line-height:1.55;
+}
+#editorBack.lhh-task-editor .lhh-editor-footer{
+  flex:0 0 auto;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  padding:15px 28px 22px;
+  border-top:1px solid #eee8ee;
+  background:#fff;
+  margin:0;
+}
+#editorBack.lhh-task-editor .lhh-editor-footer>.row{
+  gap:10px;
+  margin-left:auto;
+  flex-wrap:nowrap;
+  display:flex;
+}
+#editorBack.lhh-task-editor .lhh-editor-footer button{
+  border:0;
+  border-radius:11px;
+  padding:12px 15px;
+  font-size:12px;
+  font-weight:800;
+  background:#f7f5f8;
+  color:#756b79;
+  min-height:42px;
+  cursor:pointer;
+  line-height:1.2;
+  box-shadow:none;
+}
+#editorBack.lhh-task-editor .lhh-editor-footer .btn.primary{
+  background:var(--lhh-editor-accent,#588879);
+  color:var(--lhh-editor-on,#fff);
+}
+#editorBack.lhh-task-editor .lhh-editor-footer #editorDelete:not(.hidden){
+  background:#fff0f0;
+  color:#ad4c4c;
+}
+@media(max-width:620px){
+  #editorBack.lhh-task-editor>.modal{width:100vw;max-width:none}
+  #editorBack.lhh-task-editor .lhh-editor-heading{padding:18px 17px 14px}
+  #editorBack.lhh-task-editor .lhh-editor-scroll{padding:12px 17px 20px}
+  #editorBack.lhh-task-editor .lhh-editor-footer{padding:11px 16px max(16px,env(safe-area-inset-bottom))}
+  #editorBack.lhh-task-editor .lhh-editor-grid{gap:11px 9px}
+  #editorBack.lhh-task-editor .lhh-editor-footer #editorDelete{padding:11px 10px}
+}
+@media(max-width:360px){
+  #editorBack.lhh-task-editor .lhh-editor-grid{grid-template-columns:1fr}
+  #editorBack.lhh-task-editor .lhh-editor-footer>.row{width:100%}
+  #editorBack.lhh-task-editor .lhh-editor-footer>.row>button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+  #editorBack.lhh-task-editor>.modal{animation:none}
+  #editorBack.lhh-task-editor .lhh-editor-progress span{transition:none}
+}
+
+/* v712: create/edit record forms are centered; keep native editor and save handlers. */
+#editorBack.lhh-task-editor.show{align-items:center;justify-content:center;padding:20px}
+#editorBack.lhh-task-editor>.modal{width:min(900px,100%);height:auto;max-height:calc(100dvh - 40px);border:1px solid #eae4ed;border-radius:24px;box-shadow:0 18px 65px rgba(29,24,38,.16);animation:none}
+#editorBack.lhh-task-editor .lhh-editor-field-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;align-items:start}
+#editorBack.lhh-task-editor .lhh-editor-section{padding:15px;border:1px solid #eae4ed;border-radius:16px}
+#editorBack.lhh-task-editor .lhh-editor-section-main{grid-column:1/-1}
+@media(max-width:700px){#editorBack.lhh-task-editor.show{padding:8px}#editorBack.lhh-task-editor>.modal{max-height:calc(100dvh - 16px);border-radius:18px}#editorBack.lhh-task-editor .lhh-editor-field-groups{grid-template-columns:1fr}}

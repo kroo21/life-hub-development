@@ -1,0 +1,62 @@
+/* v752 — Liquid-glass styling for all Space cards, including legacy render fallbacks.
+   Reference: existing approved #lhSpacesGlassV736 .sg-tile. Cards retain per-Space colors,
+   cover images, descriptions, accessibility and original click handlers. */
+#main .spaceGrid .spaceCard{
+  --sg-tint:color-mix(in srgb,var(--space-color,var(--accent)) 35%,#fff);
+  --sg-second:color-mix(in srgb,var(--space-color,var(--accent)) 17%,#fff);
+  position:relative;isolation:isolate;overflow:hidden;
+  min-width:0;min-height:164px;
+  padding:20px 22px!important;
+  border:1px solid color-mix(in srgb,#fff 82%,var(--line))!important;
+  border-left:1px solid color-mix(in srgb,#fff 82%,var(--line))!important;
+  border-radius:25px!important;
+  background:
+    linear-gradient(24deg,rgba(255,255,255,.36) 14%,transparent 39%,transparent 73%,rgba(255,255,255,.20) 94%),
+    linear-gradient(151deg,rgba(255,255,255,.84) 9%,var(--sg-second) 49%,var(--sg-tint) 100%)!important;
+  color:var(--ink);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.75),inset 0 -2px 7px rgba(111,91,102,.08),0 8px 20px -5px rgba(73,56,78,.13)!important;
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);
+  backdrop-filter:blur(12px) saturate(1.2);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+#main .spaceGrid .spaceCard:hover{
+  transform:translateY(-3px);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.82),0 14px 30px -7px rgba(73,56,78,.20)!important;
+}
+#main .spaceGrid .spaceCard .spaceIconBubble{
+  border:1px solid rgba(255,255,255,.72);
+  background:color-mix(in srgb,var(--space-color,var(--accent)) 16%,rgba(255,255,255,.68));
+  border-radius:16px;box-shadow:inset 0 1px 2px rgba(255,255,255,.52);
+}
+#main .spaceGrid .spaceCard .spaceName{
+  font-family:var(--font-body,Inter,system-ui,sans-serif);
+  font-size:19px;line-height:1.2;letter-spacing:-.02em;font-weight:750;
+  overflow-wrap:anywhere;
+}
+#main .spaceGrid .spaceCard .spaceDesc{
+  color:var(--muted);font-size:12px;line-height:1.5;
+  overflow-wrap:anywhere;
+}
+#main .spaceGrid.list .spaceCard{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;gap:16px;min-height:108px;
+}
+#main .spaceGrid.list .spaceCard .spaceName{margin-top:0}
+#main .spaceGrid .spaceCard:focus-visible,
+#main #lhSpacesGlassV736 .sg-tile:focus-visible{
+  outline:3px solid var(--accent);outline-offset:3px;
+}
+@media(prefers-reduced-motion:reduce){
+ #main .spaceGrid .spaceCard{transition:none}
+ #main .spaceGrid .spaceCard:hover{transform:none}
+}
+@media(max-width:610px){
+ #main .spaceGrid .spaceCard{padding:17px 18px!important;border-radius:21px!important}
+}
+/* The approved v736 glass surface remains the source of truth when the modern
+   renderer is active; this strengthens its consistent rounded edge and hover. */
+#main #lhSpacesGlassV736 .sg-tile{
+  border-radius:25px;
+  border:1px solid var(--sg-edge);
+  box-shadow:inset 0 1.5px 2.5px rgba(255,255,255,.65),inset 0 -2px 5px rgba(137,123,155,.1),0 8px 19px -5px var(--sg-shadow);
+}

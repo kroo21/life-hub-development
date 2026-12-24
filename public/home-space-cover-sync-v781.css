@@ -1,0 +1,9 @@
+/* Identical artwork to Spaces; Home retains its existing layout and task counts. */
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover .lhHomeFeatureCoverV693{opacity:1!important;filter:none!important;transform:none!important;background-repeat:no-repeat!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover .lhHomeFeatureCoverV693 img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover:after{background:none!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover.lh781-photo:after{background:linear-gradient(transparent 15%,rgba(15,12,19,var(--lh781-overlay,.68)) 100%)!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover .lhHomeFeatureContentV693{background:transparent!important;backdrop-filter:none!important;border:0!important;text-shadow:none!important;color:var(--ink)!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover .lhHomeFeatureContentV693 :is(strong,span,b,small){color:inherit!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover.lh781-photo .lhHomeFeatureContentV693{color:white!important;text-shadow:0 1px 3px #0007!important}
+#main .iosHome.lhHomeV675 .iosSpaceTile.lh781-shared-cover.lh781-hide-copy .lhHomeFeatureContentV693{visibility:hidden}

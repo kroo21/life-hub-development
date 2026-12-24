@@ -1,0 +1,101 @@
+/* v751 Figma Settings navigation: rounded unified main rail, soft segmented subnav. */
+#main .lh744-fidelity.lh751-navigation{
+ --lh751-rail:#ede9e3;--lh751-sub:#f3f0ec;
+ --lh751-selected:var(--uc-accent,var(--accent,#9d7358));
+}
+#main .lh751-navigation .lhSettingsCategoryNavV696.lh751-primary-rail{
+ display:grid!important;grid-template-columns:repeat(var(--lh751-count,4),minmax(0,1fr))!important;
+ align-items:stretch;gap:5px!important;
+ position:relative;isolation:isolate;
+ margin:18px 0 14px!important;
+ border:1px solid var(--lh744-border,#e4ded8)!important;
+ background:var(--lh751-rail)!important;
+ border-radius:21px!important;padding:6px!important;min-width:0;
+ overflow-x:auto;scrollbar-width:thin;
+ view-transition-name:lh751-main-rail;
+}
+#main .lh751-navigation .lh751-primary-rail::before{
+ content:"";position:absolute;z-index:0;
+ top:6px;bottom:6px;left:6px;
+ width:calc((100% - 12px - (var(--lh751-count,4) - 1)*5px)/var(--lh751-count,4));
+ border-radius:16px;
+ background:var(--lh751-selected);
+ transform:translateX(calc(var(--lh751-index,0)* (100% + 5px)));
+ transition:transform .27s cubic-bezier(.2,.75,.25,1);
+ pointer-events:none;
+}
+#main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696,
+#main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696.active{
+ min-width:0!important;min-height:56px!important;
+ border:0!important;border-radius:16px!important;
+ background:transparent!important;box-shadow:none!important;
+ justify-content:center!important;align-items:center!important;
+ padding:9px 7px!important;text-align:center!important;
+ z-index:1;position:relative;
+}
+#main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696 strong{
+ color:var(--lh744-text,#282521)!important;
+ font-size:12px!important;line-height:1.35!important;
+ font-weight:750!important;
+}
+#main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696.active strong{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696:hover:not(.active){
+ background:color-mix(in srgb,var(--lh751-selected) 10%,transparent)!important;
+}
+#main .lh751-navigation .lh751-secondary-rail{
+ display:grid!important;grid-template-columns:repeat(var(--lh751-tabs,4),minmax(0,1fr));
+ gap:6px!important;padding:6px!important;
+ background:var(--lh751-sub)!important;
+ border:1px solid var(--lh744-border,#e4ded8)!important;
+ border-radius:16px!important;margin:10px 0 18px!important;
+ min-width:0;overflow-x:auto;scrollbar-width:thin;
+}
+#main .lh751-navigation .lh751-secondary-rail[hidden]{display:none!important}
+#main .lh751-navigation .lh751-subnav-label{
+ font-size:10px;letter-spacing:.09em;color:var(--lh744-muted,#77716d);
+ font-weight:800;margin:15px 2px 6px;
+}
+#main .lh751-navigation .lh751-secondary-rail button,
+#main .lh751-navigation .lh751-secondary-rail button.active{
+ flex:1!important;width:auto!important;min-width:0!important;min-height:45px!important;
+ border:1px solid transparent!important;border-radius:11px!important;
+ justify-content:center!important;align-items:center!important;
+ text-align:center!important;padding:9px 10px!important;
+ background:transparent!important;box-shadow:none!important;
+}
+#main .lh751-navigation .lh751-secondary-rail button strong{
+ color:var(--lh744-muted,#77716d)!important;
+ font-size:12px!important;font-weight:700!important;
+}
+#main .lh751-navigation .lh751-secondary-rail button.active{
+ background:var(--lh744-surface,#fff)!important;
+ border-color:var(--lh744-border,#e4ded8)!important;
+ box-shadow:0 1px 4px rgb(0 0 0 / .04)!important;
+}
+#main .lh751-navigation .lh751-secondary-rail button.active strong{
+ color:var(--lh751-selected)!important;
+}
+#main .lh751-navigation .lhSettingsMainV696 .lhSettingsFeatureV696{display:none!important}
+#main .lh751-navigation .lhSettingsControlsHeadingV696{display:none!important}
+#main .lh751-navigation .lh751-appearance-main>.lhSettingsCategoryHeadingV696{display:none!important}
+#main .lh751-navigation .lh751-appearance-main .lh744-breadcrumb{margin-bottom:4px}
+#main .lh751-navigation .lhSettingsMainV696 .lhSettingsDetailGridV696{margin:0!important}
+#main .lh751-navigation .lhSettingsMainV696 .lhSettingsControlsV696{min-width:0}
+#main .lh751-navigation .lhSettingsMainV696 .lh751-section-heading{
+ margin:4px 0 14px!important;min-height:0!important;
+}
+@media(max-width:1050px){
+ #main .lh751-navigation .lh751-primary-rail{
+  grid-template-columns:repeat(var(--lh751-count,4),minmax(140px,1fr))!important;
+ }
+ #main .lh751-navigation .lh751-primary-rail::before{display:none}
+ #main .lh751-navigation .lh751-primary-rail .lhSettingsCategoryButtonV696.active{
+  background:var(--lh751-selected)!important;
+ }
+ #main .lh751-navigation .lh751-secondary-rail{grid-auto-flow:column;grid-auto-columns:minmax(138px,1fr);grid-template-columns:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #main .lh751-navigation .lh751-primary-rail::before{transition:none!important}
+}
