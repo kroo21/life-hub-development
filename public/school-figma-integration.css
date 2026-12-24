@@ -11,7 +11,7 @@
 #spaceBody.v630-school .schoolHubNav button.active{background:var(--lh-soft,var(--accentSoft));color:var(--lh-accent,var(--accent))}
 #spaceBody.v630-school #schoolHubBody{max-width:1115px;margin:0 auto}
 #spaceBody.v630-focused #schoolHubBody{max-width:850px}
-#spaceBody.v630-wide #schoolHubBody{max-width:none}
+#spaceBody.v630-wide #schoolHubBody,#main[data-uc-width=wide] #spaceBody.v630-school #schoolHubBody,body[data-ds-width=wide] #spaceBody.v630-school #schoolHubBody{max-width:none}
 #spaceBody.v630-school .v630-welcome{background:linear-gradient(105deg,#efe4ed 0%,#efe4ed 72%,var(--lh-soft,var(--accentSoft)) 72%);padding:28px;border-radius:22px;min-height:145px;margin-bottom:17px}
 #spaceBody.v630-school .v630-welcome h2{margin:10px 0 7px;font-size:clamp(22px,3vw,28px);color:var(--lh-ink,var(--ink));font-weight:800}
 #spaceBody.v630-school .v630-welcome p{font-size:13px;color:#7a677b;margin:0}
