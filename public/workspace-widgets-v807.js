@@ -57,9 +57,14 @@ function editorialCover(kind,kicker,title,description,actions=[]){
  if(kicker)copy.append(el('span','lh831-kicker',kicker));
  copy.append(el('h2','',title),el('p','',description));
  if(actions.length){const row=el('div','lh831-editorial-actions');row.append(...actions);copy.append(row);}
- const image=el('img');image.alt='';image.width=1120;image.height=['career','organizations'].includes(kind)?359:630;image.decoding='async';
- image.onerror=()=>{image.remove();art.classList.add('is-fallback');};image.src='/illustrations/workspace-'+kind+'.webp';
- art.append(image);cover.append(copy,art);return cover;
+ const customCover=header?.coverMode!=='none'?(root.LifeHubHeadersV803?.safeCover?.(header?.cover)||''):'';
+ cover.append(copy);
+ if(header?.coverMode!=='none'){
+  const image=el('img');image.alt='';image.width=1120;image.height=['career','organizations'].includes(kind)?359:630;image.decoding='async';
+  image.onerror=()=>{image.remove();art.classList.add('is-fallback');};image.src=customCover||'/illustrations/workspace-'+kind+'.webp';
+  art.append(image);cover.append(art);
+ }
+ return cover;
 }
 function mountLandingCover(host,kind){
  if(!host||host.querySelector('[data-cover="'+kind+'"]'))return;
