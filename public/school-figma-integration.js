@@ -83,6 +83,7 @@
     const url=String(value||'').trim();
     if(/^https:\/\/[^\s"'<>]+$/i.test(url))return url;
     if(/^\/api\/files\/download\?key=attachments(?:%2f|\/)[a-zA-Z0-9%._/-]+$/i.test(url))return url;
+    if(/^data:image\/(?:png|jpeg|webp|gif|avif);base64,[a-z0-9+/=]+$/i.test(url))return url;
     return '';
   }
   function courseConfig(c,override){
@@ -210,7 +211,7 @@
     '<div class="v630-dialog-heading"><div><small>PERSONALIZE YOUR COURSES</small><h2 id="v632-title">Customize course card</h2><p>'+esc(course.name||'Course')+'</p></div><button class="v630-dialog-close" type="button" aria-label="Close card editor">×</button></div>'+
     '<div class="v630-dialog-content">'+
     '<h3>Live preview</h3><div class="v632-card-preview" inert>'+courseCard(course,0)+'</div>'+
-    '<h3>Cover style</h3>'+window.LifeHubColorPresetsV704.markup(draft.primary)+'<label class="v632-form-line">Style <select data-v632-mode><option value="gradient">Gradient</option><option value="solid">Solid color</option><option value="photo">Cover image</option></select></label>'+
+    '<h3>Top cover</h3>'+window.LifeHubColorPresetsV704.markup(draft.primary)+'<label class="v632-form-line">Style <select data-v632-mode><option value="gradient">Gradient</option><option value="solid">Solid color</option><option value="photo">Cover image</option></select></label>'+
     '<div class="v632-color-grid"><label>Primary color<div class="v632-color-controls"><input type="color" data-v632-picker="primary"><input type="text" maxlength="7" data-v632-hex="primary" aria-label="Primary color hex"></div></label>'+
     '<label>Secondary color<div class="v632-color-controls"><input type="color" data-v632-picker="secondary"><input type="text" maxlength="7" data-v632-hex="secondary" aria-label="Secondary color hex"></div></label></div>'+
     '<div class="v632-photo-settings"><label class="v632-field">Image URL (HTTPS)<input type="url" data-v632-image-url placeholder="https://..."></label>'+
@@ -219,7 +220,7 @@
     '<label>Position<select data-v632-position><option value="center">Center</option><option value="top">Top</option><option value="bottom">Bottom</option><option value="left">Left</option><option value="right">Right</option></select></label></div>'+
     '<label class="v632-field">Dark overlay <span data-v632-overlay-label></span><input type="range" min="0" max="70" step="5" data-v632-overlay></label>'+
     '<p class="v632-help">Uploaded images stay in your existing private Life Hub file storage.</p></div>'+
-    '<h3>Card Body</h3>'+
+    '<h3>Bottom card background</h3>'+
     '<div class="v633-body-picker"><div class="v633-body-swatches">'+['#f6f1ec','#e8f1ea','#e7edf6','#f7e8df','#f5eafa','#fff7df','#e6e9ed'].map(hex=>'<button type="button" data-v633-body-swatch="'+hex+'" aria-label="Set lower card color to '+hex+'" style="background:'+hex+'"></button>').join('')+'</div>'+
     '<div class="v632-color-controls"><label>Lower card color <input type="color" data-v633-body-picker aria-label="Pick lower course card color"></label>'+
     '<label>Hex <input type="text" maxlength="7" data-v633-body-hex aria-label="Lower card color hex"></label></div>'+
@@ -365,12 +366,23 @@
         fd.append('file',photoFile);
         fd.append('ownerKind','school-course-cover');
         fd.append('ownerId',course.id);
-        const response=await fetch('/api/files/upload',{method:'POST',body:fd});
-        if(response.status===401)throw new Error('Sign in again to upload the image.');
-        const result=await response.json().catch(()=>({}));
-        if(!response.ok)throw new Error(result.error||'Image upload failed.');
-        const uploaded=safeCoursePhoto(result.attachment&&result.attachment.url);
-        if(!uploaded)throw new Error('The uploaded image URL was not valid.');
+        let uploaded='';
+        try{
+          const response=await fetch('/api/files/upload',{method:'POST',body:fd});
+          if(response.ok){
+            const result=await response.json().catch(()=>({}));
+            uploaded=safeCoursePhoto(result.attachment&&result.attachment.url);
+          }
+        }catch(_e){}
+        if(!uploaded){
+          uploaded=await new Promise((resolve,reject)=>{
+            const r=new FileReader();
+            r.onload=()=>resolve(safeCoursePhoto(String(r.result||'')));
+            r.onerror=()=>reject(new Error('Could not read the selected image.'));
+            r.readAsDataURL(photoFile);
+          });
+        }
+        if(!uploaded)throw new Error('The uploaded image could not be saved.');
         draft.photo=uploaded;
       }
       state.settings=state.settings||{};
