@@ -9,4 +9,5 @@ function setup(){
  vm.createContext(ctx);vm.runInContext(code,ctx);return {ctx,calls};
 }
 test('existing school and course tasks use assignment details',()=>{const {ctx,calls}=setup();for(const id of ['a','c'])assert.equal(ctx.openEditor('task',id),true);assert.deepEqual(calls.map(c=>c.slice(0,3)),[['drawer','task:a','school'],['drawer','task:c','school']]);});
-test('creation, professional tasks and other entities preserve native editor',()=>{const {ctx,calls}=setup();const defaults={spaceId:'school'};ctx.openEditor('task',null,defaults);ctx.openEditor('task','b');ctx.openEditor('note','a');assert.deepEqual(calls,[['native','task',null,defaults],['native','task','b'],['native','note','a']]);});
+test('new school/course assignment creation routes to assignment details',()=>{const {ctx,calls}=setup();const defaults={spaceId:'school'};assert.equal(ctx.openEditor('task',null,defaults),true);assert.deepEqual(calls,[['drawer','task:new','school',{defaults}]]);});
+test('professional tasks and other entities preserve native editor',()=>{const {ctx,calls}=setup();ctx.openEditor('task',null,{spaceId:'professional'});ctx.openEditor('task','b');ctx.openEditor('note','a');assert.deepEqual(calls,[['native','task',null,{spaceId:'professional'}],['native','task','b'],['native','note','a']]);});
