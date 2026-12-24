@@ -228,7 +228,8 @@ function end(e){
 function tile(c,hidden=false){const n=el('article','lh784-tile');n.dataset.layoutId=c.id;n.tabIndex=0;n.classList.toggle('lh785-selected',selected===c.id);n.setAttribute('aria-label',hidden?c.name+', hidden; press Enter or use Unhide card to restore':c.name+'; use arrow keys to move, Home or End to jump, Shift plus arrow keys to resize, Delete to hide');n.style.gridColumn='span '+value.sizes[c.id].w;n.style.minHeight=hidden?'0':c.id.startsWith('image-')?value.sizes[c.id].h*46+'px':value.sizes[c.id].h===c.h?'0':value.sizes[c.id].h*46+'px';if(hidden){n.classList.add('lh799-hidden-card');n.append(el('strong','',c.name));const restore=btn('Unhide card',()=>{selected=c.id;statusText='Restored '+c.name;change(M.move(value,c.id,null,true,cards,cols(d)));});restore.classList.add('lh799-visibility');restore.setAttribute('aria-label','Unhide '+c.name);n.append(restore);}else n.append(renderCardContent(c));
  const grip=el('div','lh784-grip');grip.setAttribute('aria-label','Drag '+c.name);grip.textContent='⋮⋮';n.append(grip);n.onpointerdown=e=>{if(e.target.closest('.lh784-handle,.lh799-visibility'))return;selected=c.id;n.focus({preventScroll:true});shell.querySelectorAll('.lh784-tile').forEach(x=>x.classList.toggle('lh785-selected',x===n));if(e.pointerType!=='touch'||e.target.closest('.lh784-grip'))begin(e,'move',c.id);};
  n.onfocus=()=>{selected=c.id;shell.querySelectorAll('.lh784-tile').forEach(x=>x.classList.toggle('lh785-selected',x===n));};
- if(!hidden){for(const edge of ['n','s','e','w','ne','nw','se','sw']){const h=el('span','lh784-handle lh784-'+edge);h.onpointerdown=e=>begin(e,'resize',c.id,edge);n.append(h);}}
+ if(!hidden&&!c.pinned&&d!=='mobile'){const sizeBar=el('div','lh785-size-pills');const curW=value.sizes[c.id]?.w||6;for(const [lbl,wVal] of [['S',4],['M',6],['L',8],['Full',12]]){const sb=btn(lbl,()=>{change(M.resize(value,c.id,wVal,value.sizes[c.id]?.h||2,cards,cols));});sb.className='lh785-size-pill'+(curW===wVal?' active':'');sizeBar.append(sb);}n.append(sizeBar);}
+if(!hidden){for(const edge of ['n','s','e','w','ne','nw','se','sw']){const h=el('span','lh784-handle lh784-'+edge);h.onpointerdown=e=>begin(e,'resize',c.id,edge);n.append(h);}}
  n.onkeydown=e=>{
   if(e.target.closest('.lh799-visibility'))return;
   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Delete','Backspace','Home','End','Enter'].includes(e.key))return;
@@ -313,9 +314,10 @@ function open(page,config={}){
  activeLayoutPage=page;
  session=editor(host,{page,d,scope,source,initial:config.initial,images:config.images||state.settings.imageCardsV790,onCancel:()=>close(),onAdd:config.onAdd?(l,dirty,dev)=>{close(true);config.onAdd(l,dirty,dev);}:undefined,onApply:(l,dirty)=>{if(dirty){commit(page,d,l,scope);save();config.onApplied?.(d);}close();if(dirty)toast('Layout saved')}});host.querySelector('.lh784-toolbar button:not(:disabled)')?.focus({preventScroll:true});return true;
 }
-window.LifeHubVisualLayout={catalog,read,commit,editor,open,aliases,device,apply,scopeFor,studioCards,studioLayout,studioPreset,studioPresets,studioCanvas};const previous=render;render=function(){
+window.LifeHubVisualLayout={catalog,read,commit,editor,open,aliases,device,apply,scopeFor,studioCards,studioLayout,studioPreset,studioPresets,studioCanvas};if(typeof renderToday==="function"){const prevToday=renderToday;renderToday=function(){if(layoutEditorActive&&currentPage()===activeLayoutPage&&document.querySelector("#main .lh785-direct"))return;return prevToday.apply(this,arguments);};}
+const previous=render;render=function(){
  // Rendering unrelated widgets while editing must not destroy the live layout editor.
- if(layoutEditorActive&&currentPage()===activeLayoutPage)return;
+ if(layoutEditorActive&&currentPage()===activeLayoutPage&&document.querySelector("#main .lh785-direct"))return;
  if(layoutEditorActive){disposeOpenLayout?.();const host=document.querySelector('#main .lh785-direct');host?.remove();const main=document.getElementById('main');main?.querySelectorAll(':scope > [hidden]').forEach(n=>{n.hidden=false;n.style.removeProperty('display');});}
  const r=previous.apply(this,arguments);apply();return r;
 };const main=document.getElementById('main');if(main){let scheduled=false;new MutationObserver(()=>{if(scheduled)return;scheduled=true;queueMicrotask(()=>{scheduled=false;apply()})}).observe(main,{childList:true,subtree:true});}apply();

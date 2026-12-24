@@ -79,3 +79,10 @@ html body #main .lhSettingsV696:has(.lh785-studio-layout) .lhSettingsMainV696{di
 /* P0: Keep resize grips inside the mobile tile hit area, above the grid layer. */
 .lh784-tile .lh784-handle{z-index:12;pointer-events:auto}
 @media(max-width:760px){.lh784-tile .lh784-n{top:4px}.lh784-tile .lh784-s{bottom:4px}.lh784-tile .lh784-e{right:4px}.lh784-tile .lh784-w{left:4px}.lh784-tile .lh784-ne{top:4px;right:4px}.lh784-tile .lh784-nw{top:4px;left:4px}.lh784-tile .lh784-se{bottom:4px;right:4px}.lh784-tile .lh784-sw{bottom:4px;left:4px}}
+
+/* Simplified iOS-style floating size pills (S / M / L / Full) */
+.lh785-editor .lh784-handle{display:none!important}
+.lh785-size-pills{position:absolute;top:8px;left:8px;z-index:6;display:flex;gap:3px;padding:3px;background:var(--lh785-panel,#fffdfa);border:1px solid var(--lh785-line,#e4ddd4);border-radius:999px;box-shadow:0 4px 12px rgba(0,0,0,.08);opacity:0;transition:opacity 150ms}
+.lh785-editor .lh784-tile:hover .lh785-size-pills,.lh785-editor .lh785-selected .lh785-size-pills,.lh785-editor .lh784-tile:focus-within .lh785-size-pills{opacity:1}
+.lh785-size-pill{border:0;background:transparent;color:var(--lh785-muted,#736b64);font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;cursor:pointer;line-height:1}
+.lh785-size-pill.active{background:var(--lh785-accent,#588879);color:var(--ds-on-accent,#fff)}
