@@ -22,7 +22,7 @@
 .lhh-widget .lhh-header p{font-size:11px;color:var(--lhh-muted);margin:0}
 .lhh-widget .lhh-header-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 .lhh-widget .lhh-header-actions button,.lhh-widget .lhh-detail-actions button,.lhh-widget .lhh-add-subtask button{border:0;border-radius:10px;padding:10px 12px;font-size:11px;font-weight:700;background:var(--v630-accent-soft,#eaf1ec);color:var(--lhh-accent)}
-.lhh-widget .lhh-header-actions .lhh-primary,.lhh-widget .lhh-detail-actions .lhh-primary,.lhh-widget .lhh-add-subtask button{background:var(--lhh-accent);color:var(--v630-accent-on,#fff)}
+.lhh-widget .lhh-header-actions .lhh-primary,.lhh-widget .lhh-detail-actions .lhh-primary,.lhh-widget .lhh-add-subtask button{background:var(--lhh-accent);color:#fff!important}
 .lhh-widget .lhh-find{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
 .lhh-widget .lhh-find>input{flex:1 1 180px;min-width:0;border:1px solid var(--lhh-line);background:#f9f7fa;padding:11px 12px;border-radius:11px;font-size:12px;color:var(--lhh-ink)}
 .lhh-widget .lhh-filters{display:flex;flex-wrap:wrap;gap:3px}

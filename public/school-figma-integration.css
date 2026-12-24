@@ -589,3 +589,4 @@
 #spaceBody.v630-school .v634-scholar-focus:focus-visible{outline:2px solid var(--v630-selection,var(--lh-accent,var(--accent)));outline-offset:2px}
 #spaceBody.v630-school :is(.v634-pipeline-item,.v634-deadline-row,.v634-table-actions,.v634-upcoming-item) .v634-scholar-focus{margin:4px 5px 4px 0}
 @media(max-width:600px){#spaceBody.v630-school .v634-scholar-focus{min-height:40px}}
+#spaceBody.v630-school .v630-day.today,#spaceBody.v630-school .v630-primary,#spaceBody.v630-school .v711-action.primary,.btn.primary,.uc-primary{color:#fff!important}
